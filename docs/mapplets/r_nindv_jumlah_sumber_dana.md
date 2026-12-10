@@ -1,0 +1,54 @@
+# Mapplet `r_nindv_jumlah_sumber_dana`
+
+> One mapplet: inputs, outputs, transformations and output lineage.
+
+| Field | Value |
+|---|---|
+| Document | MDM_BSI-MPL-r_nindv_jumlah_sumber_dana |
+| Version | 1.0 |
+| Status | Generated |
+| Generated | 2026-12-10 |
+| Source | MDM_BSI.xml |
+| Audience | MDM / ETL / data-quality developers and team leads |
+| Classification | Internal use |
+
+| Attribute | Value |
+|---|---|
+| Folder | MDM_DQ_Reusable_Rules |
+| Used by | m_prf_view_customer_360_bak, mpl_rules |
+| Inputs | Tipe_Nasabah, Jumlah_Sumber_Dana |
+| Outputs | Output, Output_Lama |
+
+## Data flow
+
+```mermaid
+flowchart LR
+  nExpression["Expression<br/>Expression"]
+  ninput["input<br/>MappletInput"]
+  noutput["output<br/>MappletOutput"]
+  nExpression --> noutput
+  ninput --> nExpression
+```
+
+## Transformations
+
+| Name | Type | Detail |
+|---|---|---|
+| Expression | Expression | 2 output expressions |
+
+## Expressions
+
+| Transformation | Port | Expression |
+|---|---|---|
+| Expression | Output | 'IIF(Tipe_Nasabah !='R', IIF(ISNULL(Jumlah_Sumber_Dana)=0 AND NOT IN(Jumlah_Sumber_Dana, '25', '10', '11', '12', '30'), 'TRUE', 'FALSE'),'OTHERS')' |
+| Expression | Output_Lama | 'IIF(Tipe_Nasabah !='R', IIF(ISNULL(Jumlah_Sumber_Dana)=0 AND NOT IN(Jumlah_Sumber_Dana, '25', '10', '11', '12', '30'), 'TRUE', 'FALSE'),'OTHERS')' |
+
+## Output lineage
+
+| Output | Source inputs | Logic |
+|---|---|---|
+| Output | (from mapplet input ports) | Expression.Output = IIF(Tipe_Nasabah !='R', IIF(ISNULL(Jumlah_Sumber_Dana)=0 AND NOT IN(Jumlah_Sumber_Dana, '25', '10', '11', '12', '30'), 'TRUE', 'FALSE'),'OTHERS') |
+| Output_Lama | (from mapplet input ports) | Expression.Output_Lama = IIF(Tipe_Nasabah !='R', IIF(ISNULL(Jumlah_Sumber_Dana)=0 AND NOT IN(Jumlah_Sumber_Dana, '25', '10', '11', '12', '30'), 'TRUE', 'FALSE'),'OTHERS') |
+
+---
+_MDM_BSI-MPL-r_nindv_jumlah_sumber_dana | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

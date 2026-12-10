@@ -1,0 +1,239 @@
+# Workflow `wf_ref_mdm_dq`
+
+> One workflow: tasks, variables and sequence flows.
+
+| Field | Value |
+|---|---|
+| Document | MDM_BSI-WF-wf_ref_mdm_dq |
+| Version | 1.0 |
+| Status | Generated |
+| Generated | 2026-12-10 |
+| Source | MDM_BSI.xml |
+| Audience | MDM / ETL / data-quality developers and team leads |
+| Classification | Internal use |
+
+| Attribute | Value |
+|---|---|
+| Folder | Data_Reference |
+| In application(s) | App_Main_Process |
+| Tasks | Start 1, End 1, ParallelAndGateway 1, Mapping 26, ExclusiveGateway 1, Assignment 1 |
+| Sequence flows | 54 |
+
+## Flow
+
+```mermaid
+flowchart TD
+  nStart_Event(("Start_Event"))
+  nEnd_Event(("End_Event"))
+  nInclusive_Gateway{{"Inclusive_Gateway"}}
+  nm_ref_province[["m_ref_province"]]
+  nm_ref_district[["m_ref_district"]]
+  nm_ref_business_type[["m_ref_business_type"]]
+  nm_ref_contact_relation[["m_ref_contact_relation"]]
+  nm_ref_country[["m_ref_country"]]
+  nm_ref_economy_sector[["m_ref_economy_sector"]]
+  nm_ref_education[["m_ref_education"]]
+  nm_ref_gender[["m_ref_gender"]]
+  nm_ref_jobtitle[["m_ref_jobtitle"]]
+  nm_ref_lbus_type[["m_ref_lbus_type"]]
+  nm_ref_legal_type[["m_ref_legal_type"]]
+  nm_ref_position[["m_ref_position"]]
+  nm_ref_range_of_fund[["m_ref_range_of_fund"]]
+  nExclusive_Gateway{"Exclusive_Gateway"}
+  nm_jenis_product[["m_jenis_product"]]
+  nm_ref_customer_approve[["m_ref_customer_approve"]]
+  nm_ref_employer_business[["m_ref_employer_business"]]
+  nm_ref_guarantor_code[["m_ref_guarantor_code"]]
+  nm_ref_religion[["m_ref_religion"]]
+  nm_ref_risk_level[["m_ref_risk_level"]]
+  nm_ref_sector[["m_ref_sector"]]
+  nm_ref_sub_district[["m_ref_sub_district"]]
+  nm_ref_source_of_fund[["m_ref_source_of_fund"]]
+  nm_ref_marital_status[["m_ref_marital_status"]]
+  nat_get_status("at_get_status")
+  nm_write_status[["m_write_status"]]
+  nm_ref_sid_relation_bank[["m_ref_sid_relation_bank"]]
+  nm_ref_management_board[["m_ref_management_board"]]
+  nStart_Event --> nInclusive_Gateway
+  nInclusive_Gateway -->|default| nm_ref_business_type
+  nInclusive_Gateway --> nm_ref_contact_relation
+  nInclusive_Gateway --> nm_ref_country
+  nInclusive_Gateway --> nm_ref_district
+  nInclusive_Gateway --> nm_ref_economy_sector
+  nInclusive_Gateway --> nm_ref_education
+  nInclusive_Gateway --> nm_ref_gender
+  nInclusive_Gateway --> nm_ref_jobtitle
+  nInclusive_Gateway --> nm_ref_lbus_type
+  nInclusive_Gateway --> nm_ref_legal_type
+  nInclusive_Gateway --> nm_ref_position
+  nInclusive_Gateway --> nm_ref_province
+  nInclusive_Gateway --> nm_ref_range_of_fund
+  nInclusive_Gateway --> nm_jenis_product
+  nInclusive_Gateway --> nm_ref_customer_approve
+  nInclusive_Gateway --> nm_ref_sub_district
+  nInclusive_Gateway --> nm_ref_employer_business
+  nInclusive_Gateway --> nm_ref_sector
+  nInclusive_Gateway --> nm_ref_risk_level
+  nInclusive_Gateway --> nm_ref_religion
+  nInclusive_Gateway --> nm_ref_guarantor_code
+  nInclusive_Gateway --> nm_ref_marital_status
+  nInclusive_Gateway --> nm_ref_source_of_fund
+  nInclusive_Gateway --> nm_ref_sid_relation_bank
+  nInclusive_Gateway --> nm_ref_management_board
+  nm_ref_province --> nExclusive_Gateway
+  nm_ref_district --> nExclusive_Gateway
+  nm_ref_business_type --> nExclusive_Gateway
+  nm_ref_contact_relation --> nExclusive_Gateway
+  nm_ref_country --> nExclusive_Gateway
+  nm_ref_economy_sector --> nExclusive_Gateway
+  nm_ref_education --> nExclusive_Gateway
+  nm_ref_gender --> nExclusive_Gateway
+  nm_ref_jobtitle --> nExclusive_Gateway
+  nm_ref_lbus_type --> nExclusive_Gateway
+  nm_ref_legal_type --> nExclusive_Gateway
+  nm_ref_position --> nExclusive_Gateway
+  nm_ref_range_of_fund --> nExclusive_Gateway
+  nExclusive_Gateway --> nat_get_status
+  nm_jenis_product --> nExclusive_Gateway
+  nm_ref_customer_approve --> nExclusive_Gateway
+  nm_ref_employer_business --> nExclusive_Gateway
+  nm_ref_guarantor_code --> nExclusive_Gateway
+  nm_ref_religion --> nExclusive_Gateway
+  nm_ref_risk_level --> nExclusive_Gateway
+  nm_ref_sector --> nExclusive_Gateway
+  nm_ref_sub_district --> nExclusive_Gateway
+  nm_ref_source_of_fund --> nExclusive_Gateway
+  nm_ref_marital_status --> nExclusive_Gateway
+  nat_get_status --> nm_write_status
+  nm_write_status --> nEnd_Event
+  nm_ref_sid_relation_bank --> nExclusive_Gateway
+  nm_ref_management_board --> nExclusive_Gateway
+```
+
+## Variables
+
+| Name | Type | Initial value |
+|---|---|---|
+| v_status_1 | integer |  |
+| v_status_2 | integer |  |
+| v_status_3 | integer |  |
+| v_status_4 | integer |  |
+| v_status_5 | integer |  |
+| v_status_6 | integer |  |
+| v_status_7 | integer |  |
+| v_status_8 | integer |  |
+| v_status_9 | integer |  |
+| v_status_10 | integer |  |
+| v_status_11 | integer |  |
+| v_status_12 | integer |  |
+| v_status_13 | integer |  |
+| v_status_14 | integer |  |
+| v_status_15 | integer |  |
+| v_status_16 | integer |  |
+| v_status_17 | integer |  |
+| v_status_18 | integer |  |
+| v_status_19 | integer |  |
+| v_status_20 | integer |  |
+| v_status_21 | integer |  |
+| v_status_22 | integer |  |
+| v_status_23 | integer |  |
+| v_status_24 | integer |  |
+| v_status | string | Please enter default value |
+
+## Tasks
+
+| Task | Type | Detail |
+|---|---|---|
+| Start_Event | Start |  |
+| End_Event | End |  |
+| Inclusive_Gateway | ParallelAndGateway |  |
+| m_ref_province | Mapping | runs mapping 'm_ref_province' |
+| m_ref_district | Mapping | runs mapping 'm_ref_district' |
+| m_ref_business_type | Mapping | runs mapping 'm_ref_business_type' |
+| m_ref_contact_relation | Mapping | runs mapping 'm_ref_contact_relation' |
+| m_ref_country | Mapping | runs mapping 'm_ref_country' |
+| m_ref_economy_sector | Mapping | runs mapping 'm_ref_economy_sector' |
+| m_ref_education | Mapping | runs mapping 'm_ref_education' |
+| m_ref_gender | Mapping | runs mapping 'm_ref_gender' |
+| m_ref_jobtitle | Mapping | runs mapping 'm_ref_jobtitle' |
+| m_ref_lbus_type | Mapping | runs mapping 'm_ref_lbus_type' |
+| m_ref_legal_type | Mapping | runs mapping 'm_ref_legal_type' |
+| m_ref_position | Mapping | runs mapping 'm_ref_position' |
+| m_ref_range_of_fund | Mapping | runs mapping 'm_ref_range_of_fund' |
+| Exclusive_Gateway | ExclusiveGateway |  |
+| m_jenis_product | Mapping | runs mapping 'm_jenis_product' |
+| m_ref_customer_approve | Mapping | runs mapping 'm_ref_customer_approve' |
+| m_ref_employer_business | Mapping | runs mapping 'm_ref_employer_business' |
+| m_ref_guarantor_code | Mapping | runs mapping 'm_ref_guarantor_code' |
+| m_ref_religion | Mapping | runs mapping 'm_ref_religion' |
+| m_ref_risk_level | Mapping | runs mapping 'm_ref_risk_level' |
+| m_ref_sector | Mapping | runs mapping 'm_ref_sector' |
+| m_ref_sub_district | Mapping | runs mapping 'm_ref_sub_district' |
+| m_ref_source_of_fund | Mapping | runs mapping 'm_ref_source_of_fund' |
+| m_ref_marital_status | Mapping | runs mapping 'm_ref_marital_status' |
+| at_get_status | Assignment | 'DECODE($var:v_status_1,0,'m_ref_marital_status FAILED','m_ref_marital_status SUCCESS')\\|\\|';'\\|\\|DECODE($var:v_status_2,0,'m_ref_source_of_fund FAILED','m_ref_source_of_fund SUCCESS')\\|\\|';'\\|\\|DECODE($var:v_status_3,0,'m_ref_sub_district FAILED','m_ref_sub_district SUCCESS')\\|\\|';'\\|\\|DECODE($var:v...' |
+| m_write_status | Mapping | runs mapping 'm_write_status' |
+| m_ref_sid_relation_bank | Mapping | runs mapping 'm_ref_sid_relation_bank' |
+| m_ref_management_board | Mapping | runs mapping 'm_ref_management_board' |
+
+## Sequence flows
+
+| From | To | Condition | Default |
+|---|---|---|---|
+| Start_Event | Inclusive_Gateway |  |  |
+| Inclusive_Gateway | m_ref_business_type |  | yes |
+| Inclusive_Gateway | m_ref_contact_relation |  |  |
+| Inclusive_Gateway | m_ref_country |  |  |
+| Inclusive_Gateway | m_ref_district |  |  |
+| Inclusive_Gateway | m_ref_economy_sector |  |  |
+| Inclusive_Gateway | m_ref_education |  |  |
+| Inclusive_Gateway | m_ref_gender |  |  |
+| Inclusive_Gateway | m_ref_jobtitle |  |  |
+| Inclusive_Gateway | m_ref_lbus_type |  |  |
+| Inclusive_Gateway | m_ref_legal_type |  |  |
+| Inclusive_Gateway | m_ref_position |  |  |
+| Inclusive_Gateway | m_ref_province |  |  |
+| Inclusive_Gateway | m_ref_range_of_fund |  |  |
+| Inclusive_Gateway | m_jenis_product |  |  |
+| Inclusive_Gateway | m_ref_customer_approve |  |  |
+| Inclusive_Gateway | m_ref_sub_district |  |  |
+| Inclusive_Gateway | m_ref_employer_business |  |  |
+| Inclusive_Gateway | m_ref_sector |  |  |
+| Inclusive_Gateway | m_ref_risk_level |  |  |
+| Inclusive_Gateway | m_ref_religion |  |  |
+| Inclusive_Gateway | m_ref_guarantor_code |  |  |
+| Inclusive_Gateway | m_ref_marital_status |  |  |
+| Inclusive_Gateway | m_ref_source_of_fund |  |  |
+| Inclusive_Gateway | m_ref_sid_relation_bank |  |  |
+| Inclusive_Gateway | m_ref_management_board |  |  |
+| m_ref_province | Exclusive_Gateway |  |  |
+| m_ref_district | Exclusive_Gateway |  |  |
+| m_ref_business_type | Exclusive_Gateway |  |  |
+| m_ref_contact_relation | Exclusive_Gateway |  |  |
+| m_ref_country | Exclusive_Gateway |  |  |
+| m_ref_economy_sector | Exclusive_Gateway |  |  |
+| m_ref_education | Exclusive_Gateway |  |  |
+| m_ref_gender | Exclusive_Gateway |  |  |
+| m_ref_jobtitle | Exclusive_Gateway |  |  |
+| m_ref_lbus_type | Exclusive_Gateway |  |  |
+| m_ref_legal_type | Exclusive_Gateway |  |  |
+| m_ref_position | Exclusive_Gateway |  |  |
+| m_ref_range_of_fund | Exclusive_Gateway |  |  |
+| Exclusive_Gateway | at_get_status |  |  |
+| m_jenis_product | Exclusive_Gateway |  |  |
+| m_ref_customer_approve | Exclusive_Gateway |  |  |
+| m_ref_employer_business | Exclusive_Gateway |  |  |
+| m_ref_guarantor_code | Exclusive_Gateway |  |  |
+| m_ref_religion | Exclusive_Gateway |  |  |
+| m_ref_risk_level | Exclusive_Gateway |  |  |
+| m_ref_sector | Exclusive_Gateway |  |  |
+| m_ref_sub_district | Exclusive_Gateway |  |  |
+| m_ref_source_of_fund | Exclusive_Gateway |  |  |
+| m_ref_marital_status | Exclusive_Gateway |  |  |
+| at_get_status | m_write_status |  |  |
+| m_write_status | End_Event |  |  |
+| m_ref_sid_relation_bank | Exclusive_Gateway |  |  |
+| m_ref_management_board | Exclusive_Gateway |  |  |
+
+---
+_MDM_BSI-WF-wf_ref_mdm_dq | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

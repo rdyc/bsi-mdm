@@ -1,0 +1,65 @@
+# Mapplet `r_nindv_jenis_identitas_pengurus_penanggungjawab`
+
+> One mapplet: inputs, outputs, transformations and output lineage.
+
+| Field | Value |
+|---|---|
+| Document | MDM_BSI-MPL-r_nindv_jenis_identitas_pengurus_penanggungjawab |
+| Version | 1.0 |
+| Status | Generated |
+| Generated | 2026-12-10 |
+| Source | MDM_BSI.xml |
+| Audience | MDM / ETL / data-quality developers and team leads |
+| Classification | Internal use |
+
+| Attribute | Value |
+|---|---|
+| Folder | MDM_DQ_Reusable_Rules |
+| Used by | m_prf_view_customer_360_bak, mpl_rules |
+| Inputs | Jenis_Identitas_pengurus, Kewarganegaraan_Pengurus, Tipe_Nasabah |
+| Outputs | Output, Output_Lama |
+
+## Data flow
+
+```mermaid
+flowchart LR
+  nExpression["Expression<br/>Expression"]
+  nLookup_C_BO_LEGAL_TYPE["Lookup_C_BO_LEGAL_TYPE<br/>Lookup"]
+  ninput["input<br/>MappletInput"]
+  noutput["output<br/>MappletOutput"]
+  nExpression --> noutput
+  nLookup_C_BO_LEGAL_TYPE --> nExpression
+  ninput --> nLookup_C_BO_LEGAL_TYPE
+```
+
+## Transformations
+
+| Name | Type | Detail |
+|---|---|---|
+| Expression | Expression | 2 output expressions |
+| Lookup_C_BO_LEGAL_TYPE | Lookup | 'C_BO_LEGAL_TYPE' @ CMX_ORS; cond 'DESCRIPTION = Jenis_Identitas_pengurus'; multi-match=returnAny; persistent cache=true |
+
+## Expressions
+
+| Transformation | Port | Expression |
+|---|---|---|
+| Expression | Output | 'IIF(Tipe_Nasabah !='R', IIF( ISNULL(Jenis_Identitas_pengurus) = 0 AND ( UPPER(Jenis_Identitas_pengurus) = 'KTP' AND UPPER(Kewarganegaraan_Pengurus) = 'WNA' ) AND ( UPPER(Jenis_Identitas_pengurus) != 'KTP' AND UPPER(Kewarganegaraan_Pengurus) = 'WNI'), 'TRUE', 'FALSE' ),'OTHERS')' |
+| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R', IIF( ISNULL(Jenis_Identitas_pengurus) = 0 AND ( ( UPPER(LTRIM(RTRIM(Jenis_Identitas_pengurus))) = 'KTP' AND UPPER(LTRIM(RTRIM(Kewarganegaraan_Pengurus))) = 'WNI' ) OR ( UPPER(LTRIM(RTRIM(Jenis_Identitas_pengurus))) != 'KTP' AND UPPER(LTRIM(RTRIM(Kewarganegaraan_Pengurus))) = 'WNA' ) ), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+
+## Output lineage
+
+| Output | Source inputs | Logic |
+|---|---|---|
+| Output | (from mapplet input ports) | Expression.Output = IIF(Tipe_Nasabah !='R', IIF( ISNULL(Jenis_Identitas_pengurus) = 0 AND ( UPPER(Jenis_Identitas_pengurus) = 'KTP' AND UPPER(Kewarganegaraan_Pengurus) = 'WNA' ) AND ( UPPER(Jenis_Identitas_pengurus) != 'KTP' AND UPPER(Kewarganegaraan_Pengurus) = 'WNI'), 'TRUE', 'FALSE' ),'OTHERS') |
+| Output_Lama | (from mapplet input ports) | Expression.Output_Lama = IIF( UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R', IIF( ISNULL(Jenis_Identitas_pengurus) = 0 AND ( ( UPPER(LTRIM(RTRIM(Jenis_Identitas_pengurus))) = 'KTP' AND UPPER(LTRIM(RTRIM(Kewarganegaraan_Pengurus))) = 'WNI' ) OR ( UPPER(LTRIM(RTRIM(Jenis_Identitas_pengurus))) != 'KTP' AND UPPER(LTRIM(RTRIM(Kewarganegaraan_Pengurus))) = 'WNA' ) ), 'TRUE', 'FALSE' ), 'OTHERS' ) |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-22 | Low | Persistent lookup cache on CMX_ORS reference tables |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
+
+---
+_MDM_BSI-MPL-r_nindv_jenis_identitas_pengurus_penanggungjawab | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

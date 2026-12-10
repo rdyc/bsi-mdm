@@ -1,0 +1,63 @@
+# Mapplet `r_nindv_sumber_dana_bo`
+
+> One mapplet: inputs, outputs, transformations and output lineage.
+
+| Field | Value |
+|---|---|
+| Document | MDM_BSI-MPL-r_nindv_sumber_dana_bo |
+| Version | 1.0 |
+| Status | Generated |
+| Generated | 2026-12-10 |
+| Source | MDM_BSI.xml |
+| Audience | MDM / ETL / data-quality developers and team leads |
+| Classification | Internal use |
+
+| Attribute | Value |
+|---|---|
+| Folder | MDM_DQ_Reusable_Rules |
+| Used by | m_prf_view_customer_360_bak, mpl_rules |
+| Inputs | Sumber_dana_BO, Tipe_Nasabah |
+| Outputs | Output |
+
+## Data flow
+
+```mermaid
+flowchart LR
+  nExpression["Expression<br/>Expression"]
+  nLookup_C_BO_SOURCE_OF_FUND["Lookup_C_BO_SOURCE_OF_FUND<br/>Lookup"]
+  ninput["input<br/>MappletInput"]
+  noutput["output<br/>MappletOutput"]
+  nExpression --> noutput
+  nLookup_C_BO_SOURCE_OF_FUND --> nExpression
+  ninput --> nLookup_C_BO_SOURCE_OF_FUND
+```
+
+## Transformations
+
+| Name | Type | Detail |
+|---|---|---|
+| Expression | Expression | 1 output expressions |
+| Lookup_C_BO_SOURCE_OF_FUND | Lookup | 'C_BO_SOURCE_OF_FUND' @ CMX_ORS; cond 'DESCRIPTION = Sumber_dana_BO'; multi-match=returnAny; persistent cache=true |
+
+## Expressions
+
+| Transformation | Port | Expression |
+|---|---|---|
+| Expression | Output | 'IIF( Tipe_Nasabah !='R', IIF(ISNULL(Sumber_dana_BO) = 1, 'FALSE', 'TRUE') , 'OTHERS' )' |
+
+## Output lineage
+
+| Output | Source inputs | Logic |
+|---|---|---|
+| Output | (from mapplet input ports) | Expression.Output = IIF( Tipe_Nasabah !='R', IIF(ISNULL(Sumber_dana_BO) = 1, 'FALSE', 'TRUE') , 'OTHERS' ) |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-22 | Low | Persistent lookup cache on CMX_ORS reference tables |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
+
+---
+_MDM_BSI-MPL-r_nindv_sumber_dana_bo | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

@@ -1,0 +1,72 @@
+# Mapplet `r_indv_status_perkawinan`
+
+> One mapplet: inputs, outputs, transformations and output lineage.
+
+| Field | Value |
+|---|---|
+| Document | MDM_BSI-MPL-r_indv_status_perkawinan |
+| Version | 1.0 |
+| Status | Generated |
+| Generated | 2026-12-10 |
+| Source | MDM_BSI.xml |
+| Audience | MDM / ETL / data-quality developers and team leads |
+| Classification | Internal use |
+
+| Attribute | Value |
+|---|---|
+| Folder | MDM_DQ_Reusable_Rules |
+| Used by | m_prf_view_customer_360_bak, mpl_rules |
+| Inputs | Status_Perkawinan, Tipe_Nasabah, Jenis_Identitas, Tgl_Lahir |
+| Outputs | Output, Output_lama |
+
+## Data flow
+
+```mermaid
+flowchart LR
+  nExpression["Expression<br/>Expression"]
+  nExpression1["Expression1<br/>Expression"]
+  nLookup_C_BO_MARITAL_STATUS["Lookup_C_BO_MARITAL_STATUS<br/>Lookup"]
+  ninput["input<br/>MappletInput"]
+  noutput["output<br/>MappletOutput"]
+  nExpression --> noutput
+  nExpression1 --> nLookup_C_BO_MARITAL_STATUS
+  nLookup_C_BO_MARITAL_STATUS --> nExpression
+  ninput --> nExpression1
+```
+
+## Transformations
+
+| Name | Type | Detail |
+|---|---|---|
+| Lookup_C_BO_MARITAL_STATUS | Lookup | 'C_BO_MARITAL_STATUS' @ CMX_ORS; cond 'DESCRIPTION = Status_Perkawinan'; multi-match=returnAny; persistent cache=true |
+| Expression | Expression | 2 output expressions |
+| Expression1 | Expression | 4 output expressions |
+
+## Expressions
+
+| Transformation | Port | Expression |
+|---|---|---|
+| Expression | Output | 'IIF ( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R' , IIF ( INSTR( UPPER(LTRIM(RTRIM(Jenis_Identitas))) , 'NOMOR INDU') = 0 AND ISNULL(LTRIM(RTRIM(Status_Perkawinan))) = 0 AND UPPER(LTRIM(RTRIM(Status_Perkawinan))) <> 'LAINNYA' AND (DATE_DIFF(SYSDATE, Tgl_Lahir, 'YYYY') >= 10 OR UPPER(LTRIM(RTRIM(Status_Perkawinan))) = 'SINGLE') , 'TRUE' , 'FALSE' ) , 'OTHERS')' |
+| Expression | Output_lama | 'IIF ( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R', IIF ( INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0 AND ISNULL(Status_Perkawinan) = 0 , 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression1 | Tgl_Lahir | 'Tgl_Lahir' |
+| Expression1 | out_status_perkawinan | 'UPPER(status_perkawinan)' |
+| Expression1 | out_tipe_nasabah | 'UPPER(tipe_nasabah)' |
+| Expression1 | out_jenis_identitas | 'UPPER(jenis_identitas)' |
+
+## Output lineage
+
+| Output | Source inputs | Logic |
+|---|---|---|
+| Output | (from mapplet input ports) | Expression1.out_tipe_nasabah = UPPER(tipe_nasabah); Expression1.out_jenis_identitas = UPPER(jenis_identitas); Expression1.Tgl_Lahir = Tgl_Lahir |
+| Output_lama | (from mapplet input ports) | Expression1.out_status_perkawinan = UPPER(status_perkawinan); Expression1.out_tipe_nasabah = UPPER(tipe_nasabah); Expression1.out_jenis_identitas = UPPER(jenis_identitas) |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-22 | Low | Persistent lookup cache on CMX_ORS reference tables |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
+
+---
+_MDM_BSI-MPL-r_indv_status_perkawinan | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

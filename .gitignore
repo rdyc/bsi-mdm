@@ -1,0 +1,23 @@
+# Informatica exports. They hold a clear-text password in the workflow variable v_pwd (finding F-01).
+# Never commit them. Keep them in src/ locally and share them through a protected location.
+src/*.xml
+
+# Regenerated on every run of run_all.py (about 27 MB). Rebuild with: python run_all.py
+tools/tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Excel lock and temp files (created while the workbook is open) and the fallback copy
+~$*
+*_NEW.xlsx
+
+# Left behind if the PDF step fails (the HTML is normally deleted after the PDF is written)
+docs/*.html
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
