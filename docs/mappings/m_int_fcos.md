@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_fcos |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,10 +49,10 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_CUST | Source | 'CUST' @ HASANAH_CARD_FCOS, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_HC_FCOS | Target | 'REPL_HC_FCOS' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_fcos','m_int_fcos', 'IN PROGRESS');' |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_CUST | Source | `CUST` @ HASANAH_CARD_FCOS, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_HC_FCOS | Target | `REPL_HC_FCOS` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_fcos','m_int_fcos', 'IN PROGRESS');` |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
 
 ## Source SQL overrides
 
@@ -262,12 +262,12 @@ WHEN
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''10'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''FCOS'' |
-| Expression1 | TABLE_NAME | string(255) | ''CUST'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'10'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'FCOS'` |
+| Expression1 | TABLE_NAME | string(255) | `'CUST'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_HC_FCOS`
 
@@ -398,7 +398,7 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

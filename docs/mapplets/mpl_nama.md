@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nama |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,9 +40,36 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUTPUT_NAMA_PASANGAN | 'REPLACESTR(1,REG_REPLACE(UPPER(Nama_Pasangan),'[\r\n\t\!@#$%&*()?/]',''), '�', '')' |
-| Expression | OUTPUT_NAMA_IDENTITAS | 'REPLACESTR(1,REG_REPLACE(UPPER(NAMA_IDENTITAS),'[\r\n\t\!@#$%&*()?/]',''), '�', '')' |
-| Expression | OUTPUT_NAMA_PENGURUS | 'LTRIM(REG_REPLACE(UPPER(NAMA_PENGURUS),'[\r\n\t\!@#$%&*()?/]',' '))' |
+| Expression | OUTPUT_NAMA_PASANGAN | see **E1** below |
+| Expression | OUTPUT_NAMA_IDENTITAS | see **E2** below |
+| Expression | OUTPUT_NAMA_PENGURUS | `LTRIM(REG_REPLACE(UPPER(NAMA_PENGURUS),'[\r\n\t\!@#$%&*()?/]',' '))` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REPLACESTR(
+    1,
+    REG_REPLACE(UPPER(Nama_Pasangan), '[\r\n\t\!@#$%&*()?/]', ''),
+    '�',
+    ''
+)
+```
+
+**E2**
+
+```sql
+REPLACESTR(
+    1,
+    REG_REPLACE(UPPER(NAMA_IDENTITAS), '[\r\n\t\!@#$%&*()?/]', ''),
+    '�',
+    ''
+)
+```
+
 
 ## Output lineage
 
@@ -56,7 +83,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-08 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
+| F-09 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

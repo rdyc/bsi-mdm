@@ -2,18 +2,24 @@
 
 Guide for AI agents working in `bsi-mdm/`. Read `README.md` first for what the project is.
 
+The XML files are **Informatica Data Quality (IDQ) / Developer** exports (serialization spec 14.0). `src/MDM_BSI.xml` is the current export and `docs/` is built from it; `src/MDM_BSI_UAT.xml` is an earlier one. `run_all.py` still defaults to the UAT file, so pass `--xml src/MDM_BSI.xml` or you will overwrite `docs/` with the older results.
+
 ## Ground rules
 
-1. **Everything in `src/` is read-only input** (`MDM_BSI_UAT.xml`, `IDQ_Cleansing/*.dic`, `Data_Reference/*.dic`). Never modify or move it. The scripts expect these exact paths.
+1. **Everything in `src/` is read-only input** (`MDM_BSI.xml`, `MDM_BSI_UAT.xml`, `IDQ_Cleansing/*.dic`, `Data_Reference/*.dic`). Never modify or move it. The scripts expect these exact paths.
 2. **Everything in `docs/` is generated, except nothing.** Do not hand-edit it. Change the script in `tools/` and regenerate. `gen_docs.py` deletes every `*.md` in the `docs/` root and the `mappings/`, `mapplets/`, `workflows/` subfolders on each run, so hand-written notes placed there will be lost. Put hand-written files at the `bsi-mdm/` level or elsewhere (not in `src/`).
 3. **Never write the real password into any file.** `v_pwd` in the workflow variables holds a clear-text password. `imx.py` masks it at parse time (`***MASKED***`). Do not print it, and do not search the XML for its value. After any change, check the outputs: search `docs/` and `tools/tmp/` for the string the workflow variable `v_pwd` is set to (read it from the XML into a variable and compare, do not echo it).
 4. **Static analysis only.** Do not claim anything about runtime behaviour, database contents or product behaviour unless you verified it. Mark such claims *Needs verification*.
 5. **Verify before you assert.** Every finding rule was checked by hand against the raw XML. Do the same for new ones, and expect false positives (see "Lessons" below).
 6. **Do not run Python with `-I`.** It hides the local `imx.py` and imports fail.
 
+## When someone asks how to act on a finding
+
+The docs only describe the export. Fixes are made in Informatica Developer, and the project is exported again (see "Working on the findings" in `README.md`). Do not tell people to edit `docs/`, and do not create "fix files" in `docs/` or `src/`. Point them to `FIX_LOG.md` (hand-written, at the `bsi-mdm/` level, never touched by `run_all.py`) or to the team's issue tracker. Refer to findings by title and object, never by `F-nn`, because the numbers shift. Never put a password value in any file or ticket.
+
 ## Pipeline
 
-**Normal route: `python run_all.py`** from `bsi-mdm/` (Windows, Linux, macOS). It runs the four steps below in order from `tools/` and stops at the first failure. Options: `--xml PATH` (export, default `src/MDM_BSI_UAT.xml`), `--out DIR` (output, default `docs`), `--dic DIR` (dictionary folders, default the folder of `--xml`), `--no-pdf`, `--verify`, `--force`. Relative paths count from the current directory and are made absolute before the steps run. `--out` is protected because `gen_docs.py` deletes `*.md` in it. Use it after any change. The steps below are for debugging one stage.
+**Normal route: `python run_all.py`** from `bsi-mdm/` (Windows, Linux, macOS). It runs the four steps below in order from `tools/`, then `check_sync.py`, and stops at the first failure. Options: `--xml PATH` (export, default `src/MDM_BSI_UAT.xml`), `--out DIR` (output, default `docs`), `--dic DIR` (dictionary folders, default the folder of `--xml`), `--no-pdf`, `--verify`, `--force`. Relative paths count from the current directory and are made absolute before the steps run. `--out` is protected because `gen_docs.py` deletes `*.md` in it. Use it after any change. The steps below are for debugging one stage.
 
 Run from `tools/`. Each step reads the previous step's output. Order matters.
 
@@ -39,7 +45,12 @@ Takes about 30 seconds in total. Needs Python 3 and `openpyxl`.
 | `extract.py` | Builds `model.json` from the parser: inventory, target columns with sources and logic, per-transformation summaries. |
 | `sqlorder.py` | Parses the select list of SQL overrides (used by `findings.py`). |
 | `findings.py` | Rules engine. One `add(...)` call per finding. Findings are sorted by severity and numbered `F-01...` at the end of the run. |
+| `perf_rules.py` | Performance and design rules. Called from `findings.py` (it shares `add`). |
+| `wf_rules.py` | Workflow rules: recovery and restart clash, recovery not enabled, command output cap, unused variables. Called from `findings.py`. |
 | `gen_docs.py` | Writes the Markdown set and `09_MDM_BSI_Specification.xlsx`. |
+| `troubleshoot.py` | Builds `docs/11_Troubleshooting_Guide.md` (symptoms, how failure is signalled, start-up, recovery, each workflow step by step, table lookup). Called from `gen_docs.py`. Everything in it is read from the model. |
+| `check_sync.py` | Compares counts in `README.md`, `docs/` and the workbook with `model.json` and `findings.json`; the last step of `run_all.py`. Exit 1 lists the stale values. When you add a number to a hand-written file, add a check here. |
+| `exprfmt.py` | Lays out long transformation-language expressions over several lines (breaks at `AND`, `OR`, `\|\|` and argument lists). Changes whitespace only; `format_expr()` falls back to the original text if the token check fails. Used by `gen_docs.py` for the "Long expressions" code blocks (over 80 characters). |
 | `carbon.py` | Shared style: Carbon colours, severity scheme, Markdown page template (control block, contents, footer, callouts) and the PDF stylesheet. Imported by `gen_docs.py` and `report_pdf.py`. |
 | `report_pdf.py` | Writes the PDF report. Looks finding IDs up by title (`fid(...)`), so a renumbering does not break cross-references. |
 | `verify_raw.py` | Independent re-read of the raw XML to confirm a few claims. |
@@ -83,7 +94,10 @@ To change the look, edit `carbon.py` (colours, CSS, page template) and rerun `py
 - Primary key columns are in the `columns` attribute (space separated) of `uniqueKeys/UniqueKey`, not `column`.
 - Connection **credentials are not exported**, only names and types. The Joiner join type is not exported.
 - A lookup to a reference table has no inline `anonymousDso`; resolve it through `refTables`.
-- `Stg_Bsi_Dev` (name) and `Stg_Bsi_Uat` (id) are the same connection.
+- In `MDM_BSI_UAT.xml`, `Stg_Bsi_Dev` (name) and `Stg_Bsi_Uat` (id) are the same connection. `MDM_BSI.xml` has no such pair (the staging connection is `Stg_Connection`).
+- Informatica allows two objects with one name: `MDM_BSI.xml` has six mappings called `Mapping` and three called `Mapping1`. `gen_docs.py` gives each its own page (`page()`), so never build a page path from the name alone.
+- A workflow can name an application or workflow that the export does not define (see the finding "infacmd calls name an application or a workflow that is not in this export"). Check names against `apps` and `workflows` in the model, not against assumptions.
+- The count of element types is computed by `extract.py` (`meta.elementTypes`); the UAT file has 248, `MDM_BSI.xml` has 230.
 
 - Profiles keep their rules in `ProfileDefinition/DerivedFieldSet` (name, `ruleMapplet` id, `ruleFieldBindings`, `ruleOutputs`). A binding's name can differ from the mapplet it points to; compare by id, not by name.
 - Session settings are on the workflow `anonymousTask/mappingTaskConfig`, not on the mapping. Pushdown (`OptimizerConfig/pushdownType`) is on the mapping's `characteristics/Characteristic/configs`.
@@ -91,7 +105,7 @@ To change the look, edit `carbon.py` (colours, CSS, page template) and rerun `py
 
 ## Coverage of the XML
 
-248 element types exist. About 160 are never named in `imx.py` or `extract.py`; most are port/field definitions read through their owning transformation, or uniform session settings. Before claiming an area is fine, check that a rule actually reads it. `tools/scratch_exploration/probe_unread*.py` and `probe_profiles*.py` show how the unread types were checked.
+The export has 230 element types (the earlier UAT file has 248). About 160 are never named in `imx.py` or `extract.py`; most are port/field definitions read through their owning transformation, or uniform session settings. Before claiming an area is fine, check that a rule actually reads it. `tools/scratch_exploration/probe_unread*.py` and `probe_profiles*.py` show how the unread types were checked.
 
 ## Lessons: false positives already ruled out
 
@@ -107,8 +121,8 @@ Do not report these again without new evidence.
 
 ## Known gaps
 
-- Nothing was run. The positional-binding finding (F-05) and the max-data-errors behaviour need a test load.
+- Nothing was run. The positional-binding finding (SQL override column order) and the max-data-errors behaviour need a test load.
 - Lineage through expressions is name-based. Long multi-step logic is shown as text.
 - The XML does not say who exported it, when, or from which host.
 - `run_all.py` was tested on Windows only. The browser lookup for Linux and macOS is written but was not run there.
-- Hard-coded 1.9 MB `src/IDQ_Cleansing` and counts in prose (231 mappings, 36 findings) go stale after a new export. Re-read them from `tmp/model.json` and `tmp/findings.json`.
+- Counts in prose (mappings, findings, element types, file sizes) go stale after a new export. Re-read them from `tmp/model.json` and `tmp/findings.json`, and check every number a rule or page prints against the model: several typed-in numbers were wrong for `MDM_BSI.xml` and were replaced by computed values.

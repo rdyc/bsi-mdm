@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-CopyOf_m_int_appel_ikurma1 |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -56,15 +56,15 @@ flowchart LR
 |---|---|---|
 | Expression | Expression | 1 output expressions |
 | Union | Union | 2 input groups + output |
-| Read_LAS_T_APLIKASI_Individu | Source | 'LAS_T_APLIKASI' @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
-| Read_LAS_T_APLIKASI_Badan_Usaha | Source | 'LAS_T_APLIKASI' @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
-| Read_APP_STATUS_WEBSERVICE | Source | 'APP_STATUS_WEBSERVICE' @ ikurma_Amanah, 42 ports |
-| Joiner | Joiner | join 'CIF = CIF1' (join type is not present in the export; default = Normal) |
-| Filter | Filter | 'ISNULL(RETURN_LD)=0' |
-| Read_APP_STATUS_WEBSERVICE1 | Source | 'APP_STATUS_WEBSERVICE' @ ikurma_Amanah, 42 ports |
-| Joiner1 | Joiner | join 'CIF = CIF1' (join type is not present in the export; default = Normal) |
-| Filter1 | Filter | 'ISNULL(RETURN_LD)=0' |
-| Write_REPL_APPEL_CAIR | Target | 'REPL_APPEL_CAIR' @ Stg_Connection; load=Normal |
+| Read_LAS_T_APLIKASI_Individu | Source | `LAS_T_APLIKASI` @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
+| Read_LAS_T_APLIKASI_Badan_Usaha | Source | `LAS_T_APLIKASI` @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
+| Read_APP_STATUS_WEBSERVICE | Source | `APP_STATUS_WEBSERVICE` @ ikurma_Amanah, 42 ports |
+| Joiner | Joiner | join `CIF = CIF1` (join type is not present in the export; default = Normal) |
+| Filter | Filter | `ISNULL(RETURN_LD)=0` |
+| Read_APP_STATUS_WEBSERVICE1 | Source | `APP_STATUS_WEBSERVICE` @ ikurma_Amanah, 42 ports |
+| Joiner1 | Joiner | join `CIF = CIF1` (join type is not present in the export; default = Normal) |
+| Filter1 | Filter | `ISNULL(RETURN_LD)=0` |
+| Write_REPL_APPEL_CAIR | Target | `REPL_APPEL_CAIR` @ Stg_Connection; load=Normal |
 
 ## Source SQL overrides
 
@@ -340,7 +340,7 @@ SELECT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_APPEL_CAIR`
 
@@ -457,8 +457,8 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

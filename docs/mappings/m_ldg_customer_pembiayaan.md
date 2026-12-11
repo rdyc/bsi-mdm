@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ldg_customer_pembiayaan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_C_LDG_CUSTOMER_PMBYN | Target | 'C_LDG_CUSTOMER_PMBYN' @ CMX_ORS; load=Normal; truncate |
-| Read_C_LDG_CUSTOMER_PMBYN_STG | Source | 'C_LDG_CUSTOMER_PMBYN_STG' @ Stg_Connection, 70 ports |
+| Write_C_LDG_CUSTOMER_PMBYN | Target | `C_LDG_CUSTOMER_PMBYN` @ CMX_ORS; load=Normal; truncate |
+| Read_C_LDG_CUSTOMER_PMBYN_STG | Source | `C_LDG_CUSTOMER_PMBYN_STG` @ Stg_Connection, 70 ports |
 
 ## Target `C_LDG_CUSTOMER_PMBYN`
 
@@ -124,7 +124,7 @@ DB columns: 72, mapped: 70, primary key: **none defined**
 | ID | Severity | Title |
 |---|---|---|
 | F-02 | High | Name titles (GELAR_DEPAN / GELAR_BELAKANG) are lost between STG and the MDM landing tables |
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

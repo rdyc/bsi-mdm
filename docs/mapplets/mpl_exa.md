@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_exa |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -44,23 +44,23 @@ flowchart LR
 |---|---|---|
 | Standardizer | TokenStandardiser | Standardizer1: PROVINSI_PENGURUS -> PROVINSI_PENGURUS via Reference_Prov_Sem; Standardizer2: KOTA_PENGURUS -> KOTA_PENGURUS via Reference_Kota_Sem |
 | Expression | Expression | 4 output expressions |
-| Lookup_MASTER_T24_BUSINESS_TYPE | Lookup | 'MASTER_T24_BUSINESS_TYPE' @ EXA; cond 'ID = BENTUK_BADAN_USAHA'; multi-match=returnAny; persistent cache=false |
-| Lookup_MASTER_T24_EMPLOYERSBUSS | Lookup | 'MASTER_T24_EMPLOYERSBUSS' @ EXA; cond 'ID = BIDANG_USAHA_BD'; multi-match=returnAny; persistent cache=false |
+| Lookup_MASTER_T24_BUSINESS_TYPE | Lookup | `MASTER_T24_BUSINESS_TYPE` @ EXA; cond `ID = BENTUK_BADAN_USAHA`; multi-match=returnAny; persistent cache=false |
+| Lookup_MASTER_T24_EMPLOYERSBUSS | Lookup | `MASTER_T24_EMPLOYERSBUSS` @ EXA; cond `ID = BIDANG_USAHA_BD`; multi-match=returnAny; persistent cache=false |
 
 ## Expressions
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | PROVINSI_PENGURUS | 'PROVINSI_PENGURUS' |
-| Expression | O_KOTA_PENGURUS | 'RTRIM(LTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\\|]','')))' |
-| Expression | O_BENTUK_BADAN_USAHA | 'UPPER(BENTUK_BADAN_USAHA)' |
-| Expression | O_BIDANG_USAHA_BD | 'UPPER(BIDANG_USAHA_BD)' |
+| Expression | PROVINSI_PENGURUS | `PROVINSI_PENGURUS` |
+| Expression | O_KOTA_PENGURUS | `RTRIM(LTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\|]','')))` |
+| Expression | O_BENTUK_BADAN_USAHA | `UPPER(BENTUK_BADAN_USAHA)` |
+| Expression | O_BIDANG_USAHA_BD | `UPPER(BIDANG_USAHA_BD)` |
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| KOTA_PENGURUS | (from mapplet input ports) | Expression.O_KOTA_PENGURUS = RTRIM(LTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\\|]',''))); Standardizer.KOTA_PENGURUS <- Standardizer2 Replace Reference Table Matches with Valid Values,ref:U:8kA_u-SWEfGnjRHgG3Dqbg |
+| KOTA_PENGURUS | (from mapplet input ports) | Expression.O_KOTA_PENGURUS = RTRIM(LTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\|]',''))); Standardizer.KOTA_PENGURUS <- Standardizer2 Replace Reference Table Matches with Valid Values,ref:U:8kA_u-SWEfGnjRHgG3Dqbg |
 | PROVINSI_PENGURUS | (from mapplet input ports) | Expression.PROVINSI_PENGURUS = PROVINSI_PENGURUS; Standardizer.PROVINSI_PENGURUS <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:yAU-COSWEfGnjRHgG3Dqbg |
 
 ---

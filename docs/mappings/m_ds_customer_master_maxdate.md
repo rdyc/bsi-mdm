@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_customer_master_maxdate |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -44,22 +44,22 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 | Aggregator | Aggregator | 1 aggregate ports |
 | Expression | Expression | 1 output expressions |
-| Read_T_MAX_UPDATE_CORE | Source | 'T_MAX_UPDATE_CORE' @ Stg_Connection, 2 ports |
+| Read_T_MAX_UPDATE_CORE | Source | `T_MAX_UPDATE_CORE` @ Stg_Connection, 2 ports |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression1 | ID | string(10) | ''1A'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''Core Banking'' |
-| Expression1 | TABLE_NAME | string(255) | ''DS_CUSTOMER_MASTER'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression | GROUPING | string(10) | ''A'' |
+| Expression1 | ID | string(10) | `'1A'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'Core Banking'` |
+| Expression1 | TABLE_NAME | string(255) | `'DS_CUSTOMER_MASTER'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression | GROUPING | string(10) | `'A'` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 

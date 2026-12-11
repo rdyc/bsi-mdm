@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_bidangusaha_jenisaktivitas_jeniskegiatan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,47 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF(Tipe_Nasabah != 'R', IIF( ISNULL(bidang_usaha_bd) = 1 OR (bidang_usaha_bd <> '9999' AND bidang_usaha_bd <> '1390'), 'FALSE', 'TRUE'),'OTHERS')' |
-| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) != 'R', IIF( ISNULL(bidang_usaha_bd) = 0 AND NOT IN(UPPER(LTRIM(RTRIM(bidang_usaha_bd))), 'SARANA LAINNYA', 'LAINNYA'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah != 'R',
+    IIF(
+        ISNULL(bidang_usaha_bd) = 1
+        OR (bidang_usaha_bd <> '9999' AND bidang_usaha_bd <> '1390'),
+        'FALSE',
+        'TRUE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) != 'R',
+    IIF(
+        ISNULL(bidang_usaha_bd) = 0
+        AND NOT IN(
+            UPPER(LTRIM(RTRIM(bidang_usaha_bd))),
+            'SARANA LAINNYA',
+            'LAINNYA'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

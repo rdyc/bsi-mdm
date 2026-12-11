@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ldg_supercif_tabungan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_C_LDG_SUPERCIF_TABGIRO | Target | 'C_LDG_SUPERCIF_TABGIRO' @ CMX_ORS; load=Normal; truncate |
-| Read_C_LDG_SUPERCIF_TABGIRO_STG | Source | 'C_LDG_SUPERCIF_TABGIRO_STG' @ Stg_Connection, 7 ports |
+| Write_C_LDG_SUPERCIF_TABGIRO | Target | `C_LDG_SUPERCIF_TABGIRO` @ CMX_ORS; load=Normal; truncate |
+| Read_C_LDG_SUPERCIF_TABGIRO_STG | Source | `C_LDG_SUPERCIF_TABGIRO_STG` @ Stg_Connection, 7 ports |
 
 ## Target `C_LDG_SUPERCIF_TABGIRO`
 

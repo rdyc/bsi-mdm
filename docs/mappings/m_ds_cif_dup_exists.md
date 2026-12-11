@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_cif_dup_exists |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -38,8 +38,8 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 1 output expressions |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal; truncate |
-| Read_P_GLOBAL_PARAM | Source | 'P_GLOBAL_PARAM' @ Stg_Connection, 1 ports; **SQL override** (SEMI) |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal; truncate |
+| Read_P_GLOBAL_PARAM | Source | `P_GLOBAL_PARAM` @ Stg_Connection, 1 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -54,7 +54,7 @@ SELECT VALUE_1 FROM P_GLOBAL_PARAM WHERE PARAM_NAME='SUPERCIF RUN ONLY ONCE'
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | OUTPUT | integer(10) | 'IIF(VALUE_1='N',0,1)' |
+| Expression | OUTPUT | integer(10) | `IIF(VALUE_1='N',0,1)` |
 
 ## Target `DUMMY_TARGET`
 

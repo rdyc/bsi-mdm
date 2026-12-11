@@ -1,0 +1,68 @@
+# ---- workflow and task settings (everything the export stores about how a workflow runs) ----
+def wf_settings_rows(wf):
+    """Workflow-level settings: recovery, log level, user parameters, counts of what it contains."""
+    ch = wf['chars'][0] if wf.get('chars') else {}
+    rows = [['Recovery (enableRecovery)', ch.get('enableRecovery') or '(not set)'],
+            ['Auto-recovery (enableAutoRecovery)', ch.get('enableAutoRecovery') or '(not set)'],
+            ['Log level', ch.get('loglevel') or '(not set)'],
+            ['First task', wf.get('first') and next((t['name'] for t in wf['tasks'] if t['id'] == wf['first']), wf['first'])],
+            ['Variables / parameters', '%d / %d' % (len(wf['vars']), len(wf.get('params') or []))]]
+    for p in wf.get('params') or []:
+        rows.append(['Parameter %s' % p['name'], 'type %s, precision %s, default `%s`' % (p['type'], p['precision'], p['default'])])
+    return rows
+
+
+def task_settings_rows(wf):
+    """Per-task settings, collapsed: a value shared by all tasks of one type is shown once, the exceptions per task."""
+    rows = []
+    T = wf['tasks']
+    # end mode
+    for t in T:
+        if t.get('endMode'): rows.append([t['name'], 'End mode', t['endMode']])
+    # mapping-task session settings: show the common set once, then the tasks that differ
+    mt = [t for t in T if t.get('cfg')]
+    if mt:
+        keys = sorted({k for t in mt for k in t['cfg'] if k not in ('sessionLogFileName', '_empty')})
+        common = {k: collections.Counter(t['cfg'].get(k) for t in mt).most_common(1)[0][0] for k in keys}
+        rows.append(['(all %d mapping tasks)' % len(mt), 'Session settings', '; '.join('%s=%s' % (k, str(v).split(':')[-1]) for k, v in common.items())])
+        for t in mt:
+            diff = {k: t['cfg'].get(k) for k in keys if t['cfg'].get(k) != common[k]}
+            if diff: rows.append([t['name'], 'Session settings differ', '; '.join('%s=%s' % kv for kv in diff.items())])
+        empty = collections.Counter(tuple(t['cfg'].get('_empty', [])) for t in mt)
+        if empty: rows.append(['(all %d mapping tasks)' % len(mt), 'Empty session boxes', '; '.join(', '.join(k) or '(none)' for k in empty)])
+        logn = [t for t in mt if t['cfg'].get('sessionLogFileName') != t['name']]
+        if logn: rows.append(['(%d mapping tasks)' % len(logn), 'Session log name differs from the task name', ', '.join('%s -> %s' % (t['name'], t['cfg'].get('sessionLogFileName')) for t in logn[:4]) + (' ...' if len(logn) > 4 else '')])
+    for t in mt:
+        if t.get('notes'):
+            for k, v in t['notes'].items():
+                if k != 'isSetToAutoDeploy': rows.append([t['name'], k, v])
+    # command-task settings
+    ct = [t for t in T if t.get('cmdCfg') is not None]
+    if ct:
+        keys = sorted({k for t in ct for k in t['cmdCfg']})
+        common = {k: collections.Counter(t['cmdCfg'].get(k) for t in ct).most_common(1)[0][0] for k in keys}
+        rows.append(['(all %d command tasks)' % len(ct), 'Command settings', '; '.join('%s=%s' % (k, v if v is not None else '(empty)') for k, v in common.items())])
+        for t in ct:
+            diff = {k: t['cmdCfg'].get(k) for k in keys if t['cmdCfg'].get(k) != common[k]}
+            if diff: rows.append([t['name'], 'Command settings differ', '; '.join('%s=%s' % kv for kv in diff.items())])
+    return rows
+
+
+def task_binding_rows(wf, cap=400):
+    """Bindings per task. Identical (direction, name, value) rows inside one workflow are merged and counted."""
+    rows = []; seen = collections.OrderedDict()
+    for t in wf['tasks']:
+        for b in t['bindings']:
+            k = ('in', b['target'], b['value'], b['kind'])
+            seen.setdefault(k, []).append(t['name'])
+        for o in t['outBindings']:
+            k = ('out', o['output'], o['to'], o['source'])
+            seen.setdefault(k, []).append(t['name'])
+    for (d, name, val, kind), tasks in seen.items():
+        who = tasks[0] if len(tasks) == 1 else '%s and %d more' % (tasks[0], len(tasks) - 1)
+        rows.append([who, 'input' if d == 'in' else 'output', name, val if val is not None else '', kind])
+    if len(rows) > cap:
+        extra = len(rows) - cap; rows = rows[:cap]; rows.append(['...', '', '', '%d more rows in the workbook (sheet Task_Bindings)' % extra, ''])
+    return rows
+
+

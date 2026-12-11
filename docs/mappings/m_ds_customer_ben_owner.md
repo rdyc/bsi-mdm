@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_customer_ben_owner |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CUSTOMER_BEN_OWNER | Source | 'CUSTOMER_BEN_OWNER' @ DWH, 18 ports |
-| Write_DS_CUSTOMER_BEN_OWNER_CLONE | Target | 'DS_CUSTOMER_BEN_OWNER_CLONE' @ Stg_Connection; load=Normal; truncate |
+| Read_CUSTOMER_BEN_OWNER | Source | `CUSTOMER_BEN_OWNER` @ DWH, 18 ports |
+| Write_DS_CUSTOMER_BEN_OWNER_CLONE | Target | `DS_CUSTOMER_BEN_OWNER_CLONE` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `DS_CUSTOMER_BEN_OWNER_CLONE`
 

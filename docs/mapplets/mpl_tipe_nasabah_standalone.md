@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_tipe_nasabah_standalone |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,7 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_TIPE_NASABAH | 'UPPER(Tipe_Nasabah)' |
+| Expression | O_TIPE_NASABAH | `UPPER(Tipe_Nasabah)` |
 
 ## Output lineage
 

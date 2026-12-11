@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_hist_surrounding |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Independent, App_Main_Process |
 | Tasks | Start 1, End 1, Mapping 15, ParallelAndGateway 1, ExclusiveGateway 1 |
 | Sequence flows | 32 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | true |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 0 / 0 |
 
 ## Flow
 
@@ -82,23 +92,40 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| m_repl_hist_nos_gadai | Mapping | runs mapping 'm_repl_hist_nos_gadai' |
+| m_repl_hist_nos_gadai | Mapping | runs mapping `m_repl_hist_nos_gadai` |
 | Inclusive_Gateway | ParallelAndGateway |  |
-| m_repl_hist_nos_classic_cilem | Mapping | runs mapping 'm_repl_hist_nos_classic_cilem' |
+| m_repl_hist_nos_classic_cilem | Mapping | runs mapping `m_repl_hist_nos_classic_cilem` |
 | Exclusive_Gateway | ExclusiveGateway |  |
-| m_repl_hist_nos_prapen | Mapping | runs mapping 'm_repl_hist_nos_prapen' |
-| m_repl_hist_nos_migol | Mapping | runs mapping 'm_repl_hist_nos_migol' |
-| m_repl_hist_nos_migol_top_up | Mapping | runs mapping 'm_repl_hist_nos_migol_top_up' |
-| m_repl_hist_sla_realtime | Mapping | runs mapping 'm_repl_hist_sla_realtime' |
-| m_repl_hist_nos_medina | Mapping | runs mapping 'm_repl_hist_nos_medina' |
-| m_repl_hist_hc_asscend | Mapping | runs mapping 'm_repl_hist_hc_asscend' |
-| m_repl_hist_hc_fcos | Mapping | runs mapping 'm_repl_hist_hc_fcos' |
-| m_repl_hist_appik | Mapping | runs mapping 'm_repl_hist_appik' |
-| m_repl_hist_byond | Mapping | runs mapping 'm_repl_hist_byond' |
-| m_repl_hist_wise | Mapping | runs mapping 'm_repl_hist_wise' |
-| m_repl_hist_exa | Mapping | runs mapping 'm_repl_hist_exa' |
-| m_repl_hist_bsi_smart | Mapping | runs mapping 'm_repl_hist_bsi_smart' |
-| m_repl_hist_jfast | Mapping | runs mapping 'm_repl_hist_jfast' |
+| m_repl_hist_nos_prapen | Mapping | runs mapping `m_repl_hist_nos_prapen` |
+| m_repl_hist_nos_migol | Mapping | runs mapping `m_repl_hist_nos_migol` |
+| m_repl_hist_nos_migol_top_up | Mapping | runs mapping `m_repl_hist_nos_migol_top_up` |
+| m_repl_hist_sla_realtime | Mapping | runs mapping `m_repl_hist_sla_realtime` |
+| m_repl_hist_nos_medina | Mapping | runs mapping `m_repl_hist_nos_medina` |
+| m_repl_hist_hc_asscend | Mapping | runs mapping `m_repl_hist_hc_asscend` |
+| m_repl_hist_hc_fcos | Mapping | runs mapping `m_repl_hist_hc_fcos` |
+| m_repl_hist_appik | Mapping | runs mapping `m_repl_hist_appik` |
+| m_repl_hist_byond | Mapping | runs mapping `m_repl_hist_byond` |
+| m_repl_hist_wise | Mapping | runs mapping `m_repl_hist_wise` |
+| m_repl_hist_exa | Mapping | runs mapping `m_repl_hist_exa` |
+| m_repl_hist_bsi_smart | Mapping | runs mapping `m_repl_hist_bsi_smart` |
+| m_repl_hist_jfast | Mapping | runs mapping `m_repl_hist_jfast` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 15 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 15 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| m_repl_hist_nos_gadai and 14 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
 
 ## Sequence flows
 

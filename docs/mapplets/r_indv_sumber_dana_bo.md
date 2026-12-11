@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_sumber_dana_bo |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -36,14 +36,39 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Lookup_C_BO_SOURCE_OF_FUND | Lookup | 'C_BO_SOURCE_OF_FUND' @ CMX_ORS; cond 'DESCRIPTION = Sumber_Dana_BO'; multi-match=returnAny; persistent cache=true |
+| Lookup_C_BO_SOURCE_OF_FUND | Lookup | `C_BO_SOURCE_OF_FUND` @ CMX_ORS; cond `DESCRIPTION = Sumber_Dana_BO`; multi-match=returnAny; persistent cache=true |
 | Expression | Expression | 1 output expressions |
 
 ## Expressions
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF (Tipe_Nasabah = 'R', IIF( (UPPER(Jenis_Pekerjaan) = 'PELAJAR/MAHASISWA' OR UPPER(Jenis_Pekerjaan) = 'IBU RUMAH TANGGA' OR UPPER(Jenis_Pekerjaan) = 'ORANG TANPA PEKERJAAN' ) = 1 AND ISNULL(Sumber_Dana_BO) = 0 AND ISNULL(Jenis_Pekerjaan) = 0 , 'TRUE' , 'FALSE') , 'OTHERS')' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF (
+    Tipe_Nasabah = 'R',
+    IIF(
+        (
+            UPPER(Jenis_Pekerjaan) = 'PELAJAR/MAHASISWA'
+            OR UPPER(Jenis_Pekerjaan) = 'IBU RUMAH TANGGA'
+            OR UPPER(Jenis_Pekerjaan) = 'ORANG TANPA PEKERJAAN'
+        ) = 1
+        AND ISNULL(Sumber_Dana_BO) = 0
+        AND ISNULL(Jenis_Pekerjaan) = 0,
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 
@@ -55,7 +80,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-22 | Low | Persistent lookup cache on CMX_ORS reference tables |
+| F-26 | Low | Persistent lookup cache on CMX_ORS reference tables |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

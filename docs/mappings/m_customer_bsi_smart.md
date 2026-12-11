@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_customer_bsi_smart |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_customer | Source | 'customer' @ BSI_SMART, 49 ports |
-| Write_CUSTOMER_BSI_SMART | Target | 'CUSTOMER_BSI_SMART' @ Stg_Connection; load=Normal; truncate |
+| Read_customer | Source | `customer` @ BSI_SMART, 49 ports |
+| Write_CUSTOMER_BSI_SMART | Target | `CUSTOMER_BSI_SMART` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `CUSTOMER_BSI_SMART`
 

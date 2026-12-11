@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_recover |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Recover_Data |
 | Tasks | Start 1, End 1, Mapping 10, ParallelAndGateway 2, ExclusiveGateway 2 |
 | Sequence flows | 18 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | (not set) |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 0 / 0 |
 
 ## Flow
 
@@ -65,20 +75,37 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| m_CORE_BANKING | Mapping | runs mapping 'm_CORE_BANKING' |
-| m_wise_clone_rec | Mapping | runs mapping 'm_wise_clone_rec' |
-| m_int_nos_migol_top_up_rec | Mapping | runs mapping 'm_int_nos_migol_top_up_rec' |
-| m_NOS_CLASSIC_MIGOL_TOPUP | Mapping | runs mapping 'm_NOS_CLASSIC_MIGOL_TOPUP' |
-| m_int_wise | Mapping | runs mapping 'm_int_wise' |
-| m_WISE | Mapping | runs mapping 'm_WISE' |
-| m_cust_all_rec | Mapping | runs mapping 'm_cust_all_rec' |
-| m_cust_all_to_ldg_core_banking | Mapping | runs mapping 'm_cust_all_to_ldg_core_banking' |
-| m_cust_all_to_ldg_nos_rec | Mapping | runs mapping 'm_cust_all_to_ldg_nos_rec' |
-| m_cust_all_to_ldg_wise | Mapping | runs mapping 'm_cust_all_to_ldg_wise' |
+| m_CORE_BANKING | Mapping | runs mapping `m_CORE_BANKING` |
+| m_wise_clone_rec | Mapping | runs mapping `m_wise_clone_rec` |
+| m_int_nos_migol_top_up_rec | Mapping | runs mapping `m_int_nos_migol_top_up_rec` |
+| m_NOS_CLASSIC_MIGOL_TOPUP | Mapping | runs mapping `m_NOS_CLASSIC_MIGOL_TOPUP` |
+| m_int_wise | Mapping | runs mapping `m_int_wise` |
+| m_WISE | Mapping | runs mapping `m_WISE` |
+| m_cust_all_rec | Mapping | runs mapping `m_cust_all_rec` |
+| m_cust_all_to_ldg_core_banking | Mapping | runs mapping `m_cust_all_to_ldg_core_banking` |
+| m_cust_all_to_ldg_nos_rec | Mapping | runs mapping `m_cust_all_to_ldg_nos_rec` |
+| m_cust_all_to_ldg_wise | Mapping | runs mapping `m_cust_all_to_ldg_wise` |
 | Inclusive_Gateway2 | ParallelAndGateway |  |
 | Exclusive_Gateway | ExclusiveGateway |  |
 | Inclusive_Gateway | ParallelAndGateway |  |
 | Exclusive_Gateway1 | ExclusiveGateway |  |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 10 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 10 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| m_CORE_BANKING and 9 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
 
 ## Sequence flows
 
@@ -102,6 +129,14 @@ flowchart TD
 | Inclusive_Gateway | m_cust_all_to_ldg_nos_rec |  | yes |
 | Inclusive_Gateway | m_cust_all_to_ldg_wise |  |  |
 | Exclusive_Gateway1 | m_cust_all_to_ldg_core_banking |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-37 | Low | Recovery is not enabled on 16 of 49 workflows |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_recover | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

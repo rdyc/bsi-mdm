@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_count_dwh_clone |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,9 +37,9 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CLONE_DWH_STATUS | Source | 'CLONE_DWH_STATUS' @ Stg_Connection, 2 ports; **SQL override** (SEMI) |
+| Read_CLONE_DWH_STATUS | Source | `CLONE_DWH_STATUS` @ Stg_Connection, 2 ports; **SQL override** (SEMI) |
 | Expression | Expression | 0 output expressions |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal; truncate |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal; truncate |
 
 ## Source SQL overrides
 
@@ -66,7 +66,7 @@ DB columns: 2, mapped: 1, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

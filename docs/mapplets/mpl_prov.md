@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_prov |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -51,22 +51,37 @@ flowchart LR
 | Parser1 | Parser | Parser (pattern) |
 | Labeler | Labeler | Labeler (token) |
 | Expression | Expression | 2 output expressions |
-| Lookup_Reference_Kota_Provinsi | Lookup | 'Reference_Kota_Provinsi' @ Ref_Connection; cond 'city_name = KABUPATEN'; multi-match=returnAny; persistent cache=false |
+| Lookup_Reference_Kota_Provinsi | Lookup | `Reference_Kota_Provinsi` @ Ref_Connection; cond `city_name = KABUPATEN`; multi-match=returnAny; persistent cache=false |
 
 ## Expressions
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression1 | OUT_PROVINSI | 'IIF(ISNULL(PROVINSI) OR LTRIM(PROVINSI) = '', REG_REPLACE(UPPER(ALAMAT),'PROV.','PROVINSI'), UPPER(PROVINSI))' |
-| Expression1 | KABUPATEN | 'KABUPATEN' |
-| Expression | OUT_PROVINSI | 'REG_REPLACE(UPPER(PROVINSI),'[\\|;!@#$%&*()?/]','')' |
-| Expression | ALAMAT | 'LTRIM(REPLACESTR(1,Overflow, ';', ''))' |
+| Expression1 | OUT_PROVINSI | see **E1** below |
+| Expression1 | KABUPATEN | `KABUPATEN` |
+| Expression | OUT_PROVINSI | `REG_REPLACE(UPPER(PROVINSI),'[\|;!@#$%&*()?/]','')` |
+| Expression | ALAMAT | `LTRIM(REPLACESTR(1,Overflow, ';', ''))` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    ISNULL(PROVINSI) OR LTRIM(PROVINSI) = '',
+    REG_REPLACE(UPPER(ALAMAT), 'PROV.', 'PROVINSI'),
+    UPPER(PROVINSI)
+)
+```
+
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| OUT_PROVINSI | (from mapplet input ports) | Expression.OUT_PROVINSI = REG_REPLACE(UPPER(PROVINSI),'[\\|;!@#$%&*()?/]','') |
+| OUT_PROVINSI | (from mapplet input ports) | Expression.OUT_PROVINSI = REG_REPLACE(UPPER(PROVINSI),'[\|;!@#$%&*()?/]','') |
 | ALAMAT | (from mapplet input ports) | Expression.ALAMAT = LTRIM(REPLACESTR(1,Overflow, ';', '')) |
 | O_ALAMAT | (from mapplet input ports) |  |
 

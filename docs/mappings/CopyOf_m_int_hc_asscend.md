@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-CopyOf_m_int_hc_asscend |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -50,13 +50,13 @@ flowchart LR
 |---|---|---|
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Write_REPL_HC_ASSCEND | Target | 'REPL_HC_ASSCEND' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_hc_asscend','m_int_hc_asscend', 'IN ...' |
-| Read_SCMCUSTPHC | Source | 'SCMCUSTPHC1' @ HASANAH_CARD_ASCEND, 101 ports; **SQL override** (SEMI) |
-| mpl_fraction_time | Mapplet | mapplet 'mpl_fraction_time' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Write_REPL_HC_ASSCEND | Target | `REPL_HC_ASSCEND` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_hc_asscend','m_int_hc_asscend', 'IN ...` |
+| Read_SCMCUSTPHC | Source | `SCMCUSTPHC1` @ HASANAH_CARD_ASCEND, 101 ports; **SQL override** (SEMI) |
+| mpl_fraction_time | Mapplet | mapplet `mpl_fraction_time` |
 | Expression2 | Expression | 2 output expressions |
-| Filter | Filter | 'o_date>TO_DATE($P_UPDATED_AT,'YYYYMMDDHH24MISS')' |
+| Filter | Filter | `o_date>TO_DATE($P_UPDATED_AT,'YYYYMMDDHH24MISS')` |
 
 ## Source SQL overrides
 
@@ -209,13 +209,13 @@ FROM
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression1 | ID | string(10) | ''9'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''Asscend'' |
-| Expression1 | TABLE_NAME | string(255) | ''SCMCUSTPHC'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression2 | o_cust_date_maint | string(255) | 'iif(is_number(CUST_DATE_MAINT)=1,CUST_DATE_MAINT,'0')' |
-| Expression2 | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression1 | ID | string(10) | `'9'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'Asscend'` |
+| Expression1 | TABLE_NAME | string(255) | `'SCMCUSTPHC'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression2 | o_cust_date_maint | string(255) | `iif(is_number(CUST_DATE_MAINT)=1,CUST_DATE_MAINT,'0')` |
+| Expression2 | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -346,8 +346,8 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-13 | Medium | Unconnected input ports feed downstream logic (always NULL) |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-14 | Medium | Unconnected input ports feed downstream logic (always NULL) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

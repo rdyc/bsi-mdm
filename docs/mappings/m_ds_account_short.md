@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_account_short |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_DS_ACCOUNT_SHORT | Source | 'DS_ACCOUNT_SHORT' @ DWH, 63 ports |
-| Write_DS_ACCOUNT_SHORT_CLONE | Target | 'VW_DS_ACCOUNT_SHORT_CLONE' @ Stg_Connection; load=Normal; truncate |
+| Read_DS_ACCOUNT_SHORT | Source | `DS_ACCOUNT_SHORT` @ DWH, 63 ports |
+| Write_DS_ACCOUNT_SHORT_CLONE | Target | `VW_DS_ACCOUNT_SHORT_CLONE` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `VW_DS_ACCOUNT_SHORT_CLONE`
 

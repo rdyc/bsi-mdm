@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_customer_master_part_except |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,17 +40,17 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 3 output expressions |
-| Read_DS_CUSTOMER_MASTER | Source | 'DS_CUSTOMER_MASTER' @ DWH, 133 ports |
-| Filter | Filter | 'Anomali='NOT OK'' |
-| Write_DS_CUST_MSTR_EXCEPT | Target | 'DS_CUST_MSTR_EXCEPT' @ Stg_Connection; load=Normal; truncate |
+| Read_DS_CUSTOMER_MASTER | Source | `DS_CUSTOMER_MASTER` @ DWH, 133 ports |
+| Filter | Filter | `Anomali='NOT OK'` |
+| Write_DS_CUST_MSTR_EXCEPT | Target | `DS_CUST_MSTR_EXCEPT` @ Stg_Connection; load=Normal; truncate |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | BATCH_NO | integer(10) | 'ABS(MOD(CRC32(CUSTOMER_CODE),40)) --MOD(ABS(CRC32(CUSTOMER_CODE)),40)' |
-| Expression | BATCH_NO1 | integer(10) | 'ABS(MOD(CRC32(CUSTOMER_CODE),40)) --MOD(ABS(CRC32(CUSTOMER_CODE)),40)' |
-| Expression | Anomali | string(10) | 'IIF(BATCH_NO1>=0 AND BATCH_NO1<=39,'OK','NOT OK')' |
+| Expression | BATCH_NO | integer(10) | `ABS(MOD(CRC32(CUSTOMER_CODE),40)) --MOD(ABS(CRC32(CUSTOMER_CODE)),40)` |
+| Expression | BATCH_NO1 | integer(10) | `ABS(MOD(CRC32(CUSTOMER_CODE),40)) --MOD(ABS(CRC32(CUSTOMER_CODE)),40)` |
+| Expression | Anomali | string(10) | `IIF(BATCH_NO1>=0 AND BATCH_NO1<=39,'OK','NOT OK')` |
 
 ## Target `DS_CUST_MSTR_EXCEPT`
 
@@ -68,8 +68,8 @@ DB columns: 3, mapped: 3, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

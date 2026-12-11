@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nomor_identitas_standalone |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,7 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_NOMOR_IDENTITAS | 'REG_REPLACE(NOMOR_IDENTITAS,'[^0-9]','')' |
+| Expression | O_NOMOR_IDENTITAS | `REG_REPLACE(NOMOR_IDENTITAS,'[^0-9]','')` |
 
 ## Output lineage
 

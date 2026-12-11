@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_call_sp_sync_depo_financing |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_DUMMY_SOURCE | Source | 'DUMMY_SOURCE' @ Stg_Connection, 1 ports |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_SYNC_DEPO_FINANCING()' |
+| Read_DUMMY_SOURCE | Source | `DUMMY_SOURCE` @ Stg_Connection, 1 ports |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_SYNC_DEPO_FINANCING()` |
 
 ## Target `DUMMY_TARGET`
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ref_source_of_fund |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_C_BO_SOURCE_OF_FUND | Source | 'C_BO_SOURCE_OF_FUND' @ CMX_ORS, 20 ports; filter '"C_BO_SOURCE_OF_FUND"."HUB_STATE_IND" = 1' |
-| Write_C_BO_SOURCE_OF_FUND_DQ | Target | 'C_BO_SOURCE_OF_FUND_DQ' @ Stg_Connection; load=Normal; truncate |
+| Read_C_BO_SOURCE_OF_FUND | Source | `C_BO_SOURCE_OF_FUND` @ CMX_ORS, 20 ports; filter `"C_BO_SOURCE_OF_FUND"."HUB_STATE_IND" = 1` |
+| Write_C_BO_SOURCE_OF_FUND_DQ | Target | `C_BO_SOURCE_OF_FUND_DQ` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `C_BO_SOURCE_OF_FUND_DQ`
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_wise_belum_cair |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_WISE_BELUM_CAIR | Source | 'WISE_BELUM_CAIR' @ Stg_Connection, 102 ports |
-| Write_WISE_BELUM_CAIR_CMX | Target | 'WISE_BELUM_CAIR_CMX' @ CMX_ORS; load=Normal |
+| Read_WISE_BELUM_CAIR | Source | `WISE_BELUM_CAIR` @ Stg_Connection, 102 ports |
+| Write_WISE_BELUM_CAIR_CMX | Target | `WISE_BELUM_CAIR_CMX` @ CMX_ORS; load=Normal |
 
 ## Target `WISE_BELUM_CAIR_CMX`
 
@@ -153,7 +153,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

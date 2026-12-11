@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-CopyOf_m_int_nos_classic_cilem |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -43,9 +43,9 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 1 output expressions |
-| Read_OSUSR_R41_APLIKASICICILEMAS | Source | 'OSUSR_R41_APLIKASICICILEMAS' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_NOS_CILEM | Target | 'REPL_NOS_CILEM' @ Stg_Connection; load=Normal; truncate |
-| Read_OSUSR_H2G_CILEM_TR_APPLICATION | Source | 'OSUSR_R41_APLIKASICICILEMAS' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Read_OSUSR_R41_APLIKASICICILEMAS | Source | `OSUSR_R41_APLIKASICICILEMAS` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_NOS_CILEM | Target | `REPL_NOS_CILEM` @ Stg_Connection; load=Normal; truncate |
+| Read_OSUSR_H2G_CILEM_TR_APPLICATION | Source | `OSUSR_R41_APLIKASICICILEMAS` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
 | Union1 | Union | 2 input groups + output |
 
 ## Source SQL overrides
@@ -290,7 +290,7 @@ SELECT * FROM Q
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_NOS_CILEM`
 
@@ -407,8 +407,8 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-12 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-13 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

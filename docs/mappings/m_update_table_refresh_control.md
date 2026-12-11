@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_update_table_refresh_control |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_DUMMY_SOURCE | Source | 'DUMMY_SOURCE' @ Stg_Connection, 1 ports |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal; truncate; preSQL 'ALTER TABLE C_LDG_CUSTOMER_SCIF_STG ADD SRC_SYSTEM VARCHAR2(255)' |
+| Read_DUMMY_SOURCE | Source | `DUMMY_SOURCE` @ Stg_Connection, 1 ports |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal; truncate; preSQL `ALTER TABLE C_LDG_CUSTOMER_SCIF_STG ADD SRC_SYSTEM VARCHAR2(255)` |
 
 ## Target `DUMMY_TARGET`
 
@@ -54,7 +54,7 @@ DB columns: 2, mapped: 1, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

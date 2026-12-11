@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_clone_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,15 +37,15 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CLONE_DWH_STATUS | Source | 'CLONE_DWH_STATUS' @ Stg_Connection, 3 ports; filter '"CLONE_DWH_STATUS"."TABLE_NAME"='$p_table_name'' |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal |
+| Read_CLONE_DWH_STATUS | Source | `CLONE_DWH_STATUS` @ Stg_Connection, 3 ports; filter `"CLONE_DWH_STATUS"."TABLE_NAME"='$p_table_name'` |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal |
 | Expression | Expression | 1 output expressions |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | Field | integer(10) | 'TO_INTEGER(STATUS)' |
+| Expression | Field | integer(10) | `TO_INTEGER(STATUS)` |
 
 ## Target `DUMMY_TARGET`
 

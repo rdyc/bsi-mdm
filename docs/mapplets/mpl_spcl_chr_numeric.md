@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_spcl_chr_numeric |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,11 +40,11 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_KODE_POS | 'REG_REPLACE(KODE_POS,'[^0-9]','')' |
-| Expression | O_NPWP | 'REG_REPLACE(NPWP,'[^0-9]','')' |
-| Expression | O_NPWP_PENGURUS | 'REG_REPLACE(NPWP_PENGURUS,'[^0-9]','')' |
-| Expression | O_KODE_POS_PENGURUS | 'REG_REPLACE(KODE_POS_PENGURUS,'[^0-9]','')' |
-| Expression | O_JUMLAH_TANGGUNGAN | 'REG_REPLACE(JUMLAH_TANGGUNGAN,'[^0-9]','')' |
+| Expression | O_KODE_POS | `REG_REPLACE(KODE_POS,'[^0-9]','')` |
+| Expression | O_NPWP | `REG_REPLACE(NPWP,'[^0-9]','')` |
+| Expression | O_NPWP_PENGURUS | `REG_REPLACE(NPWP_PENGURUS,'[^0-9]','')` |
+| Expression | O_KODE_POS_PENGURUS | `REG_REPLACE(KODE_POS_PENGURUS,'[^0-9]','')` |
+| Expression | O_JUMLAH_TANGGUNGAN | `REG_REPLACE(JUMLAH_TANGGUNGAN,'[^0-9]','')` |
 
 ## Output lineage
 

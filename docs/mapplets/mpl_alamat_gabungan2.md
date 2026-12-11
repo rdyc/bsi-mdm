@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_alamat_gabungan2 |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -43,7 +43,7 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUT_ALAMAT | 'UPPER(ALAMAT)' |
+| Expression | OUT_ALAMAT | `UPPER(ALAMAT)` |
 
 ## Output lineage
 

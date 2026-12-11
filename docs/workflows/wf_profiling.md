@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_profiling |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Independent, App_Main_Process |
 | Tasks | Start 1, End 1, Command 16, ParallelAndGateway 2, Mapping 16, ExclusiveGateway 2 |
 | Sequence flows | 51 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | (not set) |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 4 / 0 |
 
 ## Flow
 
@@ -129,42 +139,64 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| ct_prf_exa | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_EXA" -w true' |
-| ct_prf_appel_ikurma | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_APPEL_IKURMA" -w true' |
-| ct_prf_bsi_smart | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_BSI_SMART" -w true' |
-| ct_prf_byond | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_BYOND" -w true' |
-| ct_prf_core_banking | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_CORE_BANKING" -w true' |
-| ct_prf_hc_asscend | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_HC_ASSCEND" -w true' |
-| ct_prf_hc_fcos | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_HC_FCOS" -w true' |
-| ct_prf_jfast | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_JFAST" -w true' |
-| ct_prf_nos_cilem | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_CILEM" -w true' |
-| ct_prf_nos_gadai | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_GADAI" -w true' |
-| ct_prf_nos_medina | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_MEDINA" -w true' |
-| ct_prf_nos_migol | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_MIGOL" -w true' |
-| ct_prf_nos_migol_topup | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_MIGOL_TOPUP" -w true' |
-| ct_prf_nos_prapen | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_PRAPEN" -w true' |
-| ct_prf_sla_realtime | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_SLA_REALTIME" -w true' |
-| ct_prf_wise | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_WISE" -w true' |
+| ct_prf_exa | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_EXA" -w true` |
+| ct_prf_appel_ikurma | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_APPEL_IKURMA" -w true` |
+| ct_prf_bsi_smart | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_BSI_SMART" -w true` |
+| ct_prf_byond | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_BYOND" -w true` |
+| ct_prf_core_banking | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_CORE_BANKING" -w true` |
+| ct_prf_hc_asscend | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_HC_ASSCEND" -w true` |
+| ct_prf_hc_fcos | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_HC_FCOS" -w true` |
+| ct_prf_jfast | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_JFAST" -w true` |
+| ct_prf_nos_cilem | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_CILEM" -w true` |
+| ct_prf_nos_gadai | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_GADAI" -w true` |
+| ct_prf_nos_medina | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_MEDINA" -w true` |
+| ct_prf_nos_migol | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_MIGOL" -w true` |
+| ct_prf_nos_migol_topup | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_MIGOL_TOPUP" -w true` |
+| ct_prf_nos_prapen | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_PRAPEN" -w true` |
+| ct_prf_sla_realtime | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_NOS_SLA_REALTIME" -w true` |
+| ct_prf_wise | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_WISE" -w true` |
 | Inclusive_Gateway | ParallelAndGateway |  |
-| m_prf_appel | Mapping | runs mapping 'm_prf_appel' |
-| m_prf_bsi_smart | Mapping | runs mapping 'm_prf_bsi_smart' |
-| m_prf_byond | Mapping | runs mapping 'm_prf_byond' |
-| m_prf_core_banking | Mapping | runs mapping 'm_prf_core_banking' |
-| m_prf_exa | Mapping | runs mapping 'm_prf_exa' |
-| m_prf_hc_asscend | Mapping | runs mapping 'm_prf_hc_asscend' |
-| m_prf_hc_fcos | Mapping | runs mapping 'm_prf_hc_fcos' |
-| m_prf_jfast | Mapping | runs mapping 'm_prf_jfast' |
+| m_prf_appel | Mapping | runs mapping `m_prf_appel` |
+| m_prf_bsi_smart | Mapping | runs mapping `m_prf_bsi_smart` |
+| m_prf_byond | Mapping | runs mapping `m_prf_byond` |
+| m_prf_core_banking | Mapping | runs mapping `m_prf_core_banking` |
+| m_prf_exa | Mapping | runs mapping `m_prf_exa` |
+| m_prf_hc_asscend | Mapping | runs mapping `m_prf_hc_asscend` |
+| m_prf_hc_fcos | Mapping | runs mapping `m_prf_hc_fcos` |
+| m_prf_jfast | Mapping | runs mapping `m_prf_jfast` |
 | Exclusive_Gateway | ExclusiveGateway |  |
 | Inclusive_Gateway1 | ParallelAndGateway |  |
-| m_prf_nos_classic_cilem | Mapping | runs mapping 'm_prf_nos_classic_cilem' |
-| m_prf_nos_classic_gadai | Mapping | runs mapping 'm_prf_nos_classic_gadai' |
-| m_prf_nos_classic_migol | Mapping | runs mapping 'm_prf_nos_classic_migol' |
-| m_prf_nos_classic_migol_topup | Mapping | runs mapping 'm_prf_nos_classic_migol_topup' |
-| m_prf_nos_classic_prapen | Mapping | runs mapping 'm_prf_nos_classic_prapen' |
-| m_prf_nos_classic_realtime | Mapping | runs mapping 'm_prf_nos_classic_realtime' |
-| m_prf_nos_medina | Mapping | runs mapping 'm_prf_nos_medina' |
-| m_prf_wise | Mapping | runs mapping 'm_prf_wise' |
+| m_prf_nos_classic_cilem | Mapping | runs mapping `m_prf_nos_classic_cilem` |
+| m_prf_nos_classic_gadai | Mapping | runs mapping `m_prf_nos_classic_gadai` |
+| m_prf_nos_classic_migol | Mapping | runs mapping `m_prf_nos_classic_migol` |
+| m_prf_nos_classic_migol_topup | Mapping | runs mapping `m_prf_nos_classic_migol_topup` |
+| m_prf_nos_classic_prapen | Mapping | runs mapping `m_prf_nos_classic_prapen` |
+| m_prf_nos_classic_realtime | Mapping | runs mapping `m_prf_nos_classic_realtime` |
+| m_prf_nos_medina | Mapping | runs mapping `m_prf_nos_medina` |
+| m_prf_wise | Mapping | runs mapping `m_prf_wise` |
 | Exclusive_Gateway1 | ExclusiveGateway |  |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 16 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 16 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (all 16 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| ct_prf_exa and 379 more | input | v_user | ${var:v_user} | Variable |
+| ct_prf_exa and 136 more | input | v_domain_name | ${var:v_domain_name} | Variable |
+| ct_prf_exa and 117 more | input | v_mrs_name | ${var:v_mrs_name} | Variable |
+| ct_prf_exa and 105 more | input | v_service_name | ${var:v_service_name} | Variable |
+| m_prf_appel and 15 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
 
 ## Sequence flows
 
@@ -221,6 +253,14 @@ flowchart TD
 | m_prf_nos_medina | Exclusive_Gateway1 |  |  |
 | m_prf_wise | Exclusive_Gateway1 |  |  |
 | Exclusive_Gateway1 | ct_prf_appel_ikurma |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-37 | Low | Recovery is not enabled on 16 of 49 workflows |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_profiling | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

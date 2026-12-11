@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_main_independent |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Independent |
 | Tasks | Start 1, End 5, Command 26, ParallelAndGateway 2, ExclusiveGateway 6, Mapping 19, Assignment 4 |
 | Sequence flows | 77 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | (not set) |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 36 / 0 |
 
 ## Flow
 
@@ -212,67 +222,180 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| ct_run_wise | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_wise -w' |
+| ct_run_wise | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_wise -w` |
 | Inclusive_Gateway | ParallelAndGateway |  |
 | Exclusive_Gateway | ExclusiveGateway |  |
-| ct_run_nos_cicil_emas | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_cicil_emas -w' |
-| ct_run_nos_gadai | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_gadai -w' |
-| ct_run_nos_prapen | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_prapen -w' |
-| ct_run_hc_fcos | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_fcos -w' |
-| ct_run_nos_medina | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_medina -w' |
-| ct_run_nos_sla_realtime | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_sla_realtime -w' |
-| ct_run_nos_migol_top_up | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol_top_up -w' |
-| ct_run_hc_asscend | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_hc_asscend -w' |
-| ct_run_nos_migol | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol -w' |
-| ct_run_appik | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_appik -w' |
-| ct_run_jfast | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_jfast -w' |
-| ct_run_bsi_smart | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_bsi_smart -w' |
-| ct_run_exa | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_exa -w' |
-| ct_run_byond | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_byond -w' |
-| ct_cust_all | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_cust_all_to_ldg -w' |
-| ct_ldg_dq_mdm | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_ldg_pt_dq_mdm -w' |
-| ct_data_cleansing | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_data_cleansing -w' |
-| m_get_wf_byond_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_exa_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_bsi_smart_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_jfast_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_appik_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_migol_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_hc_asscend_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_migol_top_up_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_sla_realtime_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_medina_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_hc_fcos_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_gadai_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_cicil_emas_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_wise_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_prapen_status | Mapping | runs mapping 'm_get_wf_status' |
-| at_status_surr | Assignment | 'IIF($var:v_status_appik+$var:v_status_bsi_smart+$var:v_status_byond+$var:v_status_exa+$var:v_status_hc_asscend+$var:v_status_hc_fcos+$var:v_status_jfast+$var:v_status_nos_cilem+$var:v_status_nos_gadai+$var:v_status_nos_medina+$var:v_status_nos_migol+$var:v_status_nos_migol_top+$var:v_status_nos_prap...' |
+| ct_run_nos_cicil_emas | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_cicil_emas -w` |
+| ct_run_nos_gadai | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_gadai -w` |
+| ct_run_nos_prapen | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_prapen -w` |
+| ct_run_hc_fcos | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_fcos -w` |
+| ct_run_nos_medina | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_medina -w` |
+| ct_run_nos_sla_realtime | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_sla_realtime -w` |
+| ct_run_nos_migol_top_up | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol_top_up -w` |
+| ct_run_hc_asscend | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_hc_asscend -w` |
+| ct_run_nos_migol | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol -w` |
+| ct_run_appik | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_appik -w` |
+| ct_run_jfast | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_jfast -w` |
+| ct_run_bsi_smart | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_bsi_smart -w` |
+| ct_run_exa | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_exa -w` |
+| ct_run_byond | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_byond -w` |
+| ct_cust_all | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_cust_all_to_ldg -w` |
+| ct_ldg_dq_mdm | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_ldg_pt_dq_mdm -w` |
+| ct_data_cleansing | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_data_cleansing -w` |
+| m_get_wf_byond_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_exa_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_bsi_smart_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_jfast_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_appik_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_migol_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_hc_asscend_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_migol_top_up_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_sla_realtime_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_medina_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_hc_fcos_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_gadai_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_cicil_emas_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_wise_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_prapen_status | Mapping | runs mapping `m_get_wf_status` |
+| at_status_surr | Assignment | see **E1** below |
 | Exclusive_Gateway2 | ExclusiveGateway |  |
-| ct_failed_surr | Command | 'echo "wf_main FAILED" > /home/infadq_bsi/status_wf/wf_main.log' |
+| ct_failed_surr | Command | `echo "wf_main FAILED" > /home/infadq_bsi/status_wf/wf_main.log` |
 | Terminate_Event_Surr | End |  |
-| m_get_wf_data_cleansing_status | Mapping | runs mapping 'm_get_wf_status' |
-| at_status_dq | Assignment | 'IIF($var:v_status_dq=1,1,0)' |
+| m_get_wf_data_cleansing_status | Mapping | runs mapping `m_get_wf_status` |
+| at_status_dq | Assignment | `IIF($var:v_status_dq=1,1,0)` |
 | Exclusive_Gateway3 | ExclusiveGateway |  |
-| ct_failed_dq | Command | 'echo "wf_data_cleansing FAILED" > /home/infadq_bsi/status_wf/wf_data_cleansing.log' |
+| ct_failed_dq | Command | `echo "wf_data_cleansing FAILED" > /home/infadq_bsi/status_wf/wf_data_cleansing.log` |
 | Terminate_Event_Dq | End |  |
-| m_get_wf_cust_all_to_ldg_status | Mapping | runs mapping 'm_get_wf_status' |
-| at_status_cust_all | Assignment | 'IIF($var:v_status_custall=1,1,0)' |
+| m_get_wf_cust_all_to_ldg_status | Mapping | runs mapping `m_get_wf_status` |
+| at_status_cust_all | Assignment | `IIF($var:v_status_custall=1,1,0)` |
 | Exclusive_Gateway4 | ExclusiveGateway |  |
-| ct_failed_custall | Command | 'echo "wf_cust_all_to_ldg FAILED" > /home/infadq_bsi/status_wf/wf_cust_all_to_ldg.log' |
+| ct_failed_custall | Command | `echo "wf_cust_all_to_ldg FAILED" > /home/infadq_bsi/status_wf/wf_cust_all_to_ldg.log` |
 | Terminate_Event_Custall | End |  |
-| m_get_wf_status_ldg_dq_mdm | Mapping | runs mapping 'm_get_wf_status' |
-| at_status_dq_mdm | Assignment | 'IIF($var:v_status_ldg_dq_mdm=1,1,0)' |
+| m_get_wf_status_ldg_dq_mdm | Mapping | runs mapping `m_get_wf_status` |
+| at_status_dq_mdm | Assignment | `IIF($var:v_status_ldg_dq_mdm=1,1,0)` |
 | Exclusive_Gateway7 | ExclusiveGateway |  |
-| ct_failed_dq_mdm | Command | 'echo "wf_ldg_pt_dq_mdm FAILED" > /home/infadq_bsi/status_wf/wf_ldg_pt_dq_mdm.log' |
+| ct_failed_dq_mdm | Command | `echo "wf_ldg_pt_dq_mdm FAILED" > /home/infadq_bsi/status_wf/wf_ldg_pt_dq_mdm.log` |
 | Terminate_Event_Ldg_dq_mdm | End |  |
-| ct_run_job_mdm | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_run_job_mdm -w' |
+| ct_run_job_mdm | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_run_job_mdm -w` |
 | Inclusive_Gateway1 | ParallelAndGateway |  |
-| ct_profiling_n_table_analisa | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_profiling -w' |
+| ct_profiling_n_table_analisa | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_profiling -w` |
 | Exclusive_Gateway11 | ExclusiveGateway |  |
-| m_prf_view_customer_360 | Mapping | runs mapping 'm_prf_view_customer_360' |
-| ct_profiling_customer360 | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_VIEW_CUSTOMER360" -w true' |
-| ct_hist_surrounding | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_hist_surrounding -w' |
+| m_prf_view_customer_360 | Mapping | runs mapping `m_prf_view_customer_360` |
+| ct_profiling_customer360 | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_VIEW_CUSTOMER360" -w true` |
+| ct_hist_surrounding | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_hist_surrounding -w` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    $var:v_status_appik+$var:v_status_bsi_smart+$var:v_status_byond+$var:v_status_exa+$var:v_status_hc_asscend+$var:v_status_hc_fcos+$var:v_status_jfast+$var:v_status_nos_cilem+$var:v_status_nos_gadai+$var:v_status_nos_medina+$var:v_status_nos_migol+$var:v_status_nos_migol_top+$var:v_status_nos_prapen+$var:v_status_nos_sla+$var:v_status_wise=15,
+    1,
+    0
+)
+```
+
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| Terminate_Event_Surr | End mode | TERMINATED |
+| Terminate_Event_Dq | End mode | TERMINATED |
+| Terminate_Event_Custall | End mode | TERMINATED |
+| Terminate_Event_Ldg_dq_mdm | End mode | TERMINATED |
+| (all 19 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 19 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (18 mapping tasks) | Session log name differs from the task name | m_get_wf_byond_status -> m_get_wf_status, m_get_wf_exa_status -> m_get_wf_status1, m_get_wf_bsi_smart_status -> m_get_wf_status2, m_get_wf_jfast_status -> m_get_wf_status3 ... |
+| (all 26 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| ct_run_wise and 1708 more | input | v_user | ${var:v_user} | Variable |
+| ct_run_wise and 1410 more | input | v_service_name | ${var:v_service_name} | Variable |
+| ct_run_wise and 1392 more | input | v_domain_name | ${var:v_domain_name} | Variable |
+| ct_run_wise and 1345 more | input | v_apps_name | ${var:v_apps_name} | Variable |
+| m_get_wf_byond_status and 18 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_get_wf_byond_status | input | P_WF_NAME | wf_source_byond | Literal |
+| m_get_wf_byond_status | input | p_workflow_name | wf_source_byond | Literal |
+| m_get_wf_byond_status | input | p_mapping_name | m_int_byond | Literal |
+| m_get_wf_byond_status | output | o_wf_status | v_status_byond | mapping output |
+| m_get_wf_exa_status | input | P_WF_NAME | wf_source_exa | Literal |
+| m_get_wf_exa_status | input | p_workflow_name | wf_source_exa | Literal |
+| m_get_wf_exa_status | input | p_mapping_name | m_int_exa | Literal |
+| m_get_wf_exa_status | output | o_wf_status | v_status_exa | mapping output |
+| m_get_wf_bsi_smart_status | input | P_WF_NAME | wf_source_bsi_smart | Literal |
+| m_get_wf_bsi_smart_status | input | p_workflow_name | wf_source_bsi_smart | Literal |
+| m_get_wf_bsi_smart_status | input | p_mapping_name | m_int_bsi_smart | Literal |
+| m_get_wf_bsi_smart_status | output | o_wf_status | v_status_bsi_smart | mapping output |
+| m_get_wf_jfast_status | input | P_WF_NAME | wf_source_jfast | Literal |
+| m_get_wf_jfast_status | input | p_workflow_name | wf_source_jfast | Literal |
+| m_get_wf_jfast_status | input | p_mapping_name | m_int_jfast | Literal |
+| m_get_wf_jfast_status | output | o_wf_status | v_status_jfast | mapping output |
+| m_get_wf_appik_status | input | P_WF_NAME | wf_source_appik | Literal |
+| m_get_wf_appik_status | input | p_workflow_name | wf_source_appik | Literal |
+| m_get_wf_appik_status | input | p_mapping_name | m_int_appel_ikurma | Literal |
+| m_get_wf_appik_status | output | o_wf_status | v_status_appik | mapping output |
+| m_get_wf_nos_migol_status | input | P_WF_NAME | wf_source_nos_migol | Literal |
+| m_get_wf_nos_migol_status | input | p_workflow_name | wf_source_nos_migol | Literal |
+| m_get_wf_nos_migol_status | input | p_mapping_name | m_int_nos_migol | Literal |
+| m_get_wf_nos_migol_status | output | o_wf_status | v_status_nos_migol | mapping output |
+| m_get_wf_hc_asscend_status | input | P_WF_NAME | wf_source_hc_asscend | Literal |
+| m_get_wf_hc_asscend_status | input | p_workflow_name | wf_source_hc_asscend | Literal |
+| m_get_wf_hc_asscend_status | input | p_mapping_name | m_int_hc_asscend | Literal |
+| m_get_wf_hc_asscend_status | output | o_wf_status | v_status_hc_asscend | mapping output |
+| m_get_wf_nos_migol_top_up_status | input | P_WF_NAME | wf_source_nos_migol_top_up | Literal |
+| m_get_wf_nos_migol_top_up_status | input | p_workflow_name | wf_source_nos_migol_top_up | Literal |
+| m_get_wf_nos_migol_top_up_status | input | p_mapping_name | m_int_nos_migol_top_up | Literal |
+| m_get_wf_nos_migol_top_up_status | output | o_wf_status | v_status_nos_migol_top | mapping output |
+| m_get_wf_nos_sla_realtime_status | input | P_WF_NAME | wf_source_nos_sla_realtime | Literal |
+| m_get_wf_nos_sla_realtime_status | input | p_workflow_name | wf_source_nos_sla_realtime | Literal |
+| m_get_wf_nos_sla_realtime_status | input | p_mapping_name | m_int_nos_sla_realtime | Literal |
+| m_get_wf_nos_sla_realtime_status | output | o_wf_status | v_status_nos_sla | mapping output |
+| m_get_wf_nos_medina_status | input | P_WF_NAME | wf_source_nos_medina | Literal |
+| m_get_wf_nos_medina_status | input | p_workflow_name | wf_source_nos_medina | Literal |
+| m_get_wf_nos_medina_status | input | p_mapping_name | m_int_nos_medina | Literal |
+| m_get_wf_nos_medina_status | output | o_wf_status | v_status_nos_medina | mapping output |
+| m_get_wf_hc_fcos_status | input | P_WF_NAME | wf_source_fcos | Literal |
+| m_get_wf_hc_fcos_status | input | p_workflow_name | wf_source_fcos | Literal |
+| m_get_wf_hc_fcos_status | input | p_mapping_name | m_int_fcos | Literal |
+| m_get_wf_hc_fcos_status | output | o_wf_status | v_status_hc_fcos | mapping output |
+| m_get_wf_nos_gadai_status | input | P_WF_NAME | wf_source_nos_gadai | Literal |
+| m_get_wf_nos_gadai_status | input | p_workflow_name | wf_source_nos_gadai | Literal |
+| m_get_wf_nos_gadai_status | input | p_mapping_name | m_int_nos_gadai | Literal |
+| m_get_wf_nos_gadai_status | output | o_wf_status | v_status_nos_gadai | mapping output |
+| m_get_wf_nos_cicil_emas_status | input | P_WF_NAME | wf_source_nos_cicil_emas | Literal |
+| m_get_wf_nos_cicil_emas_status | input | p_workflow_name | wf_source_nos_cicil_emas | Literal |
+| m_get_wf_nos_cicil_emas_status | input | p_mapping_name | m_int_nos_classic_cilem | Literal |
+| m_get_wf_nos_cicil_emas_status | output | o_wf_status | v_status_nos_cilem | mapping output |
+| m_get_wf_wise_status | input | P_WF_NAME | wf_source_wise | Literal |
+| m_get_wf_wise_status | input | p_workflow_name | wf_source_wise | Literal |
+| m_get_wf_wise_status | input | p_mapping_name | m_int_wise | Literal |
+| m_get_wf_wise_status | output | o_wf_status | v_status_wise | mapping output |
+| m_get_wf_nos_prapen_status | input | P_WF_NAME | wf_source_nos_prapen | Literal |
+| m_get_wf_nos_prapen_status | input | p_workflow_name | wf_source_nos_prapen | Literal |
+| m_get_wf_nos_prapen_status | input | p_mapping_name | m_int_nos_prapen | Literal |
+| m_get_wf_nos_prapen_status | output | o_wf_status | v_status_nos_prapen | mapping output |
+| at_status_surr | output | ExpressionName | v_at_status_surr | expression |
+| m_get_wf_data_cleansing_status | input | P_WF_NAME | wf_data_cleansing | Literal |
+| m_get_wf_data_cleansing_status | output | o_wf_status | v_status_dq | mapping output |
+| at_status_dq | output | ExpressionName | v_at_status_dq | expression |
+| m_get_wf_cust_all_to_ldg_status | input | P_WF_NAME | wf_cust_all_to_ldg | Literal |
+| m_get_wf_cust_all_to_ldg_status | output | o_wf_status | v_status_custall | mapping output |
+| at_status_cust_all | output | ExpressionName | v_at_status_cust_all | expression |
+| m_get_wf_status_ldg_dq_mdm | input | P_WF_NAME | wf_ldg_pt_dq_mdm | Literal |
+| m_get_wf_status_ldg_dq_mdm | output | o_wf_status | v_status_ldg_dq_mdm | mapping output |
+| at_status_dq_mdm | output | ExpressionName | v_at_status_ldg_dq_mdm | expression |
+| ct_profiling_customer360 and 7 more | input | v_mrs_name | ${var:v_mrs_name} | Variable |
 
 ## Sequence flows
 
@@ -355,6 +478,16 @@ flowchart TD
 | m_prf_view_customer_360 | ct_profiling_customer360 |  |  |
 | ct_profiling_customer360 | Exclusive_Gateway11 |  |  |
 | ct_hist_surrounding | ct_data_cleansing |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-21 | Medium | infacmd calls name an application or a workflow that is not in this export |
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+| F-37 | Low | Recovery is not enabled on 16 of 49 workflows |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_main_independent | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

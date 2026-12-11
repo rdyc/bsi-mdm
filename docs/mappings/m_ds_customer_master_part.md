@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_customer_master_part |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -38,15 +38,15 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_DS_CUST_MSTR_CLONE_PARTITION | Target | 'DS_CUST_MSTR_CLONE_PARTITION' @ Stg_Connection; load=Normal; truncate |
+| Write_DS_CUST_MSTR_CLONE_PARTITION | Target | `DS_CUST_MSTR_CLONE_PARTITION` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 1 output expressions |
-| Read_DS_CUSTOMER_MASTER | Source | 'DS_CUSTOMER_MASTER' @ DWH, 133 ports |
+| Read_DS_CUSTOMER_MASTER | Source | `DS_CUSTOMER_MASTER` @ DWH, 133 ports |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | BATCH_NO | integer(10) | 'ABS(MOD(CRC32(CUSTOMER_CODE),40))' |
+| Expression | BATCH_NO | integer(10) | `ABS(MOD(CRC32(CUSTOMER_CODE),40))` |
 
 ## Target `DS_CUST_MSTR_CLONE_PARTITION`
 

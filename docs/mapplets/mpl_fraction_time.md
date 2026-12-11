@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_fraction_time |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,9 +40,24 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Time | 'Time' |
-| Expression | Time_Int | 'to_bigint(Time)' |
-| Expression | o_date | 'ADD_TO_DATE(TO_DATE('1970-01-01 00:00:00','YYYY-MM-DD HH24:MI:SS'),'SS',Time_Int)' |
+| Expression | Time | `Time` |
+| Expression | Time_Int | `to_bigint(Time)` |
+| Expression | o_date | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+ADD_TO_DATE(
+    TO_DATE('1970-01-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS'),
+    'SS',
+    Time_Int
+)
+```
+
 
 ## Output lineage
 

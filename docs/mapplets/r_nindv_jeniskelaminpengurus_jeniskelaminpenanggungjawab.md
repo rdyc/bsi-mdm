@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_jeniskelaminpengurus_jeniskelaminpenanggungjawab |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,119 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( UPPER(RTRIM(LTRIM(Tipe_Nasabah))) != 'R', IIF( ISNULL(UPPER(RTRIM(LTRIM(jenis_kelamin_pengurus)))) = 0 AND UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'BADAN USAHA' AND UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'CORP' AND ( UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) = 'MALE' OR UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) = 'FEMALE' ) AND ( -- Jika bukan KTP → cukup valid gender UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) <> 'KTP' OR -- Jika KTP → validasi NIK + DOB ( UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) = 'KTP' AND ( ( TO_INTEGER(SUBSTR(IIF(REG_MATCH(nomor_identitas_pe...' |
-| Expression | Output_Lama | 'IIF( UPPER(RTRIM(LTRIM(Tipe_Nasabah))) != 'R', IIF( ISNULL(UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus)))) = 0 AND (UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'CORP' OR UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'BADAN USAHA'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    UPPER(RTRIM(LTRIM(Tipe_Nasabah))) != 'R',
+    IIF(
+        ISNULL(UPPER(RTRIM(LTRIM(jenis_kelamin_pengurus)))) = 0
+        AND UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'BADAN USAHA'
+        AND UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'CORP'
+        AND (
+            UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) = 'MALE'
+            OR UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) = 'FEMALE'
+        )
+        AND (
+            -- Jika bukan KTP → cukup valid gender UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) <> 'KTP'
+            OR -- Jika KTP → validasi NIK + DOB (
+                UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) = 'KTP'
+                AND (
+                    (
+                        TO_INTEGER(
+                            SUBSTR(
+                                IIF(
+                                    REG_MATCH(
+                                        nomor_identitas_pengurus,
+                                        '^[0-9]{5}$'
+                                    ) =0,
+                                    NULL,
+                                    nomor_identitas_pengurus
+                                ),
+                                7,
+                                2
+                            )
+                        ) <= 40
+                        AND UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) = 'MALE'
+                        AND SUBSTR(
+                            IIF(
+                                REG_MATCH(
+                                    nomor_identitas_pengurus,
+                                    '^[0-9]{5}$'
+                                ) =0,
+                                NULL,
+                                nomor_identitas_pengurus
+                            ),
+                            7,
+                            2
+                        ) = SUBSTR(tgl_lahir_pengurus, 9, 2)
+                    )
+                    OR (
+                        TO_INTEGER(
+                            SUBSTR(
+                                IIF(
+                                    REG_MATCH(
+                                        nomor_identitas_pengurus,
+                                        '^[0-9]{5}$'
+                                    ) =0,
+                                    NULL,
+                                    nomor_identitas_pengurus
+                                ),
+                                7,
+                                2
+                            )
+                        ) > 40
+                        AND UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) = 'FEMALE'
+                        AND TO_INTEGER(
+                            SUBSTR(
+                                IIF(
+                                    REG_MATCH(
+                                        nomor_identitas_pengurus,
+                                        '^[0-9]{5}$'
+                                    ) =0,
+                                    NULL,
+                                    nomor_identitas_pengurus
+                                ),
+                                7,
+                                2
+                            )
+                        ) - 40 = TO_INTEGER(SUBSTR(tgl_lahir_pengurus, 9, 2))
+                    )
+                )
+            )
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(RTRIM(LTRIM(Tipe_Nasabah))) != 'R',
+    IIF(
+        ISNULL(UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus)))) = 0
+        AND (
+            UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'CORP'
+            OR UPPER(LTRIM(RTRIM(jenis_kelamin_pengurus))) <> 'BADAN USAHA'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_nos_sla_realtime |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,10 +49,10 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Write_REPL_NOS_SLA_REALTIME | Target | 'REPL_NOS_SLA_REALTIME' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_sla_realtime','m_int_nos_sla_rea...' |
-| Read_OSUSR_1FE_CUSTOMER | Source | 'OSUSR_1FE_CUSTOMER' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Write_REPL_NOS_SLA_REALTIME | Target | `REPL_NOS_SLA_REALTIME` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_sla_realtime','m_int_nos_sla_rea...` |
+| Read_OSUSR_1FE_CUSTOMER | Source | `OSUSR_1FE_CUSTOMER` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -180,12 +180,12 @@ COALESCE(CUS.UPDATED_DATE, CUS.CREATED_DATE) > CONVERT(DATETIME2,STUFF(STUFF(STU
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''7'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''NOS Classic SLA'' |
-| Expression1 | TABLE_NAME | string(255) | ''OSUSR_1FE_CUSTOMER'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'7'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'NOS Classic SLA'` |
+| Expression1 | TABLE_NAME | string(255) | `'OSUSR_1FE_CUSTOMER'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -316,7 +316,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

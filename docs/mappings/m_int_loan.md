@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_loan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,13 +46,13 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_REPL_LOAN | Target | 'REPL_LOAN' @ Stg_Connection; load=Normal; truncate |
+| Write_REPL_LOAN | Target | `REPL_LOAN` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 4 output expressions |
-| Read_DS_LD_LOANS_DEPOSITS_N_CLONE | Source | 'DS_LD_LOANS_DEPOSITS_N_CLONE' @ Stg_Connection, 6 ports; **SQL override** (SEMI) |
+| Read_DS_LD_LOANS_DEPOSITS_N_CLONE | Source | `DS_LD_LOANS_DEPOSITS_N_CLONE` @ Stg_Connection, 6 ports; **SQL override** (SEMI) |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 
 ## Source SQL overrides
 
@@ -85,15 +85,15 @@ VALUE_DATE > SUBSTR($P_UPDATED_AT,1,8)
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression | IS_FINANCING | string(10) | ''Y'' |
-| Expression | DATE_OF_FINANCING | date/time(29) | 'TO_DATE(VALUE_DATE,'YYYYMMDD')' |
-| Expression | UPDATE_TIME | date/time(29) | 'TO_DATE(AS_OF_DT,'MM/DD/YYYY HH24:MI:SS')' |
-| Expression1 | ID | string(10) | ''1C'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''Loan'' |
-| Expression1 | TABLE_NAME | string(255) | ''DS_LD_LOANS_DEPOSITS_N'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression | IS_FINANCING | string(10) | `'Y'` |
+| Expression | DATE_OF_FINANCING | date/time(29) | `TO_DATE(VALUE_DATE,'YYYYMMDD')` |
+| Expression | UPDATE_TIME | date/time(29) | `TO_DATE(AS_OF_DT,'MM/DD/YYYY HH24:MI:SS')` |
+| Expression1 | ID | string(10) | `'1C'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'Loan'` |
+| Expression1 | TABLE_NAME | string(255) | `'DS_LD_LOANS_DEPOSITS_N'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_LOAN`
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nama_ibu_kandung |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,7 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUT_NAMA_IBU_KANDUNG | 'RTRIM(LTRIM(REG_REPLACE(UPPER(NAMA_IBU_KANDUNG),'[\r\n\t\!@#$%&*()?/]',' ')))' |
+| Expression | OUT_NAMA_IBU_KANDUNG | `RTRIM(LTRIM(REG_REPLACE(UPPER(NAMA_IBU_KANDUNG),'[\r\n\t\!@#$%&*()?/]',' ')))` |
 
 ## Output lineage
 
@@ -52,7 +52,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-08 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
+| F-09 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

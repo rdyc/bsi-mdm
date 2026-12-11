@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_alamat |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,14 +46,135 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression1 | O_ALAMAT_PERUSAHAAN | 'REG_REPLACE(UPPER(ALAMAT_PERUSAHAAN), 'ALAMAT', '')' |
-| Expression1 | O_ALAMAT_SESUAI_DOMISILI_BO | 'REG_REPLACE(UPPER(ALAMAT_SESUAI_DOMISILI_BO), 'ALAMAT', '')' |
-| Expression1 | O_ALAMAT_TEMPAT_KERJA_BO | 'REG_REPLACE(UPPER(ALAMAT_TEMPAT_KERJA_BO), 'ALAMAT', '')' |
-| Expression1 | O_ALAMAT_PENGURUS | 'REG_REPLACE(UPPER(ALAMAT_PENGURUS), 'ALAMAT', '')' |
-| Expression3 | O_ALAMAT_PERUSAHAAN | 'REG_REPLACE(REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REG_REPLACE(UPPER(ALAMAT_PERUSAHAAN), 'ALAMAT', ''),'JL.','JALAN '),'JLN.','JALAN '),'GG.','GANG '),'GANG.','GANG '),'[\r\n\\t!@#$%&*()_?/-]',' ')' |
-| Expression3 | O_ALAMAT_SESUAI_DOMISILI_BO | 'REG_REPLACE(REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REG_REPLACE(UPPER(ALAMAT_SESUAI_DOMISILI_BO), 'ALAMAT', ''),'JL.','JALAN '),'JLN.','JALAN '),'GG.','GANG '),'GANG.','GANG '),'[\r\n\\t!@#$%&*()_?/-]','')' |
-| Expression3 | O_ALAMAT_TEMPAT_KERJA_BO | 'REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REG_REPLACE(UPPER(ALAMAT_TEMPAT_KERJA_BO), 'ALAMAT', ''),'JL.','JALAN '),'JLN.','JALAN '),'GG.','GANG '),'GANG.','GANG ')' |
-| Expression3 | O_ALAMAT_PENGURUS | 'REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REPLACESTR(1,REG_REPLACE(UPPER(ALAMAT_PENGURUS), 'ALAMAT', ''),'JL.','JALAN '),'JLN.','JALAN '),'GG.','GANG '),'GANG.','GANG ')' |
+| Expression1 | O_ALAMAT_PERUSAHAAN | `REG_REPLACE(UPPER(ALAMAT_PERUSAHAAN), 'ALAMAT', '')` |
+| Expression1 | O_ALAMAT_SESUAI_DOMISILI_BO | `REG_REPLACE(UPPER(ALAMAT_SESUAI_DOMISILI_BO), 'ALAMAT', '')` |
+| Expression1 | O_ALAMAT_TEMPAT_KERJA_BO | `REG_REPLACE(UPPER(ALAMAT_TEMPAT_KERJA_BO), 'ALAMAT', '')` |
+| Expression1 | O_ALAMAT_PENGURUS | `REG_REPLACE(UPPER(ALAMAT_PENGURUS), 'ALAMAT', '')` |
+| Expression3 | O_ALAMAT_PERUSAHAAN | see **E1** below |
+| Expression3 | O_ALAMAT_SESUAI_DOMISILI_BO | see **E2** below |
+| Expression3 | O_ALAMAT_TEMPAT_KERJA_BO | see **E3** below |
+| Expression3 | O_ALAMAT_PENGURUS | see **E4** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REG_REPLACE(
+    REPLACESTR(
+        1,
+        REPLACESTR(
+            1,
+            REPLACESTR(
+                1,
+                REPLACESTR(
+                    1,
+                    REG_REPLACE(UPPER(ALAMAT_PERUSAHAAN), 'ALAMAT', ''),
+                    'JL.',
+                    'JALAN '
+                ),
+                'JLN.',
+                'JALAN '
+            ),
+            'GG.',
+            'GANG '
+        ),
+        'GANG.',
+        'GANG '
+    ),
+    '[\r\n\\t!@#$%&*()_?/-]',
+    ' '
+)
+```
+
+**E2**
+
+```sql
+REG_REPLACE(
+    REPLACESTR(
+        1,
+        REPLACESTR(
+            1,
+            REPLACESTR(
+                1,
+                REPLACESTR(
+                    1,
+                    REG_REPLACE(
+                        UPPER(ALAMAT_SESUAI_DOMISILI_BO),
+                        'ALAMAT',
+                        ''
+                    ),
+                    'JL.',
+                    'JALAN '
+                ),
+                'JLN.',
+                'JALAN '
+            ),
+            'GG.',
+            'GANG '
+        ),
+        'GANG.',
+        'GANG '
+    ),
+    '[\r\n\\t!@#$%&*()_?/-]',
+    ''
+)
+```
+
+**E3**
+
+```sql
+REPLACESTR(
+    1,
+    REPLACESTR(
+        1,
+        REPLACESTR(
+            1,
+            REPLACESTR(
+                1,
+                REG_REPLACE(UPPER(ALAMAT_TEMPAT_KERJA_BO), 'ALAMAT', ''),
+                'JL.',
+                'JALAN '
+            ),
+            'JLN.',
+            'JALAN '
+        ),
+        'GG.',
+        'GANG '
+    ),
+    'GANG.',
+    'GANG '
+)
+```
+
+**E4**
+
+```sql
+REPLACESTR(
+    1,
+    REPLACESTR(
+        1,
+        REPLACESTR(
+            1,
+            REPLACESTR(
+                1,
+                REG_REPLACE(UPPER(ALAMAT_PENGURUS), 'ALAMAT', ''),
+                'JL.',
+                'JALAN '
+            ),
+            'JLN.',
+            'JALAN '
+        ),
+        'GG.',
+        'GANG '
+    ),
+    'GANG.',
+    'GANG '
+)
+```
+
 
 ## Output lineage
 
@@ -68,7 +189,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-08 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
+| F-09 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

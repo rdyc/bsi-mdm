@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-CopyOf_m_int_nos_migol |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -39,8 +39,8 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 1 output expressions |
-| Read_OSUSR_4DY_CUSTOMER1 | Source | 'OSUSR_4DY_CUSTOMER1' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_NOS_MIGOL | Target | 'REPL_NOS_MIGOL' @ Stg_Connection; load=Normal; truncate |
+| Read_OSUSR_4DY_CUSTOMER1 | Source | `OSUSR_4DY_CUSTOMER1` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_NOS_MIGOL | Target | `REPL_NOS_MIGOL` @ Stg_Connection; load=Normal; truncate |
 
 ## Source SQL overrides
 
@@ -189,7 +189,7 @@ AND YEAR(APP.DISBURS_DATE) <> 1900
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_NOS_MIGOL`
 
@@ -306,8 +306,8 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

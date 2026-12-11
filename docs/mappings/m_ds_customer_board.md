@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_customer_board |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CUSTOMER_BOARD | Source | 'CUSTOMER_BOARD' @ DWH, 41 ports |
-| Write_DS_CUSTOMER_BOARD_CLONE | Target | 'DS_CUSTOMER_BOARD_CLONE' @ Stg_Connection; load=Normal; truncate |
+| Read_CUSTOMER_BOARD | Source | `CUSTOMER_BOARD` @ DWH, 41 ports |
+| Write_DS_CUSTOMER_BOARD_CLONE | Target | `DS_CUSTOMER_BOARD_CLONE` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `DS_CUSTOMER_BOARD_CLONE`
 

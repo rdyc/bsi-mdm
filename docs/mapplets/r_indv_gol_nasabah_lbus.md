@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_gol_nasabah_lbus |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,51 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_nasabah = 'R', IIF( ISNULL(GOL_NASABAH_LBUS) = 0 AND IN(UPPER(ltrim(rtrim(GOL_NASABAH_LBUS))),'PERSEORANGAN', 'BUKAN PENDUDUK (NON RESIDEN)-PERSEORANGAN') , 'TRUE', 'FALSE' ), 'OTHERS' )' |
-| Expression | Output_lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R', IIF( ISNULL(GOL_NASABAH_LBUS) = 0 AND IN(UPPER(LTRIM(RTRIM(GOL_NASABAH_LBUS))), 'PERSEORANGAN', 'BUKAN PENDUDUK (NON RESIDEN)-PERSEORANGAN'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_nasabah = 'R',
+    IIF(
+        ISNULL(GOL_NASABAH_LBUS) = 0
+        AND IN(
+            UPPER(ltrim(rtrim(GOL_NASABAH_LBUS))),
+            'PERSEORANGAN',
+            'BUKAN PENDUDUK (NON RESIDEN)-PERSEORANGAN'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF(
+        ISNULL(GOL_NASABAH_LBUS) = 0
+        AND IN(
+            UPPER(LTRIM(RTRIM(GOL_NASABAH_LBUS))),
+            'PERSEORANGAN',
+            'BUKAN PENDUDUK (NON RESIDEN)-PERSEORANGAN'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

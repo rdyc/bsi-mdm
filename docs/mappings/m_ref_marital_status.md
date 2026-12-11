@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ref_marital_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_C_BO_MARITAL_STATUS | Source | 'C_BO_MARITAL_STATUS' @ CMX_ORS, 32 ports; filter '"C_BO_MARITAL_STATUS"."HUB_STATE_IND" = 1' |
-| Write_C_BO_MARITAL_STATUS_DQ | Target | 'C_BO_MARITAL_STATUS_DQ' @ Stg_Connection; load=Normal; truncate |
+| Read_C_BO_MARITAL_STATUS | Source | `C_BO_MARITAL_STATUS` @ CMX_ORS, 32 ports; filter `"C_BO_MARITAL_STATUS"."HUB_STATE_IND" = 1` |
+| Write_C_BO_MARITAL_STATUS_DQ | Target | `C_BO_MARITAL_STATUS_DQ` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `C_BO_MARITAL_STATUS_DQ`
 

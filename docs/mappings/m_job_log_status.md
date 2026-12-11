@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_job_log_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,8 +37,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal |
-| Read_JOB_LOG1 | Source | 'JOB_LOG' @ DWH, 7 ports; **SQL override** (SEMI); filter '--TRUNC("EDW"."JOB_LOG"."START_TIME")=TRUNC(SYSDATE)-365 AND "EDW"."JOB_LOG"."JOB_NM" IN ('$p_job_nm') "EDW"."JOB_LOG"."...' |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal |
+| Read_JOB_LOG1 | Source | `JOB_LOG` @ DWH, 7 ports; **SQL override** (SEMI); filter `--TRUNC("EDW"."JOB_LOG"."START_TIME")=TRUNC(SYSDATE)-365 AND "EDW"."JOB_LOG"."JOB_NM" IN ('$p_job_nm') "EDW"."JOB_LOG"."...` |
 | Expression | Expression | 1 output expressions |
 
 ## Source SQL overrides
@@ -66,7 +66,7 @@ AND JOB_NM IN ('$p_job_nm')
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | Field | integer(10) | 'IIF(JOB_STATUS='DONE',1,0)' |
+| Expression | Field | integer(10) | `IIF(JOB_STATUS='DONE',1,0)` |
 
 ## Target `DUMMY_TARGET`
 

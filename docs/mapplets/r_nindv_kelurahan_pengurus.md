@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_kelurahan_pengurus |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,13 +40,37 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF(Tipe_Nasabah !='R', IIF( ISNULL(Kelurahan_Pengurus) = 0 AND REG_MATCH(UPPER(Kelurahan_Pengurus),'^[A-Za-z]{2,}$') AND NOT REG_MATCH( UPPER(Kelurahan_Pengurus), '^(KELURAHAN\\|ALAMAT\\|ALAMAR\\|KEL\\|CLEANSING)$' ), 'TRUE', 'FALSE' ),'OTHERS')' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah !='R',
+    IIF(
+        ISNULL(Kelurahan_Pengurus) = 0
+        AND REG_MATCH(UPPER(Kelurahan_Pengurus), '^[A-Za-z]{2,}$')
+        AND NOT REG_MATCH(
+            UPPER(Kelurahan_Pengurus),
+            '^(KELURAHAN|ALAMAT|ALAMAR|KEL|CLEANSING)$'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| Output | (from mapplet input ports) | Expression.Output = IIF(Tipe_Nasabah !='R', IIF( ISNULL(Kelurahan_Pengurus) = 0 AND REG_MATCH(UPPER(Kelurahan_Pengurus),'^[A-Za-z]{2,}$') AND NOT REG_MATCH( UPPER(Kelurahan_Pengurus), '^(KELURAHAN\\|ALAMAT\\|ALAMAR\\|KEL\\|CLEANSING)$' ), 'TRUE', 'FALSE' ),'OTHERS') |
+| Output | (from mapplet input ports) | Expression.Output = IIF(Tipe_Nasabah !='R', IIF( ISNULL(Kelurahan_Pengurus) = 0 AND REG_MATCH(UPPER(Kelurahan_Pengurus),'^[A-Za-z]{2,}$') AND NOT REG_MATCH( UPPER(Kelurahan_Pengurus), '^(KELURAHAN\|ALAMAT\|ALAMAR\|KEL\|CLEANSING)$' ), 'TRUE', 'FALSE' ),'OTHERS') |
 
 ---
 _MDM_BSI-MPL-r_nindv_kelurahan_pengurus | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

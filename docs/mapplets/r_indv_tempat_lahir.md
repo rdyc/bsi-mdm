@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_tempat_lahir |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,47 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | output | 'IIF(Tipe_Nasabah ='R', IIF(ISNULL(tempat_lahir) = 0 AND LENGTH(tempat_lahir) >= 2 AND REG_MATCH(UPPER(tempat_lahir), '[A-Za-z ]+') AND UPPER(LTRIM(RTRIM(tempat_lahir))) <> UPPER(LTRIM(RTRIM(nama_lengkap))) AND UPPER(LTRIM(RTRIM(tempat_lahir))) <> 'CIF TIDAK DIGUNAKAN' , 'TRUE', 'FALSE'),'OTHERS')' |
-| Expression | output_lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R', IIF( ISNULL(tempat_lahir) = 0 AND LENGTH(tempat_lahir) >= 2 AND UPPER(LTRIM(RTRIM(tempat_lahir))) <> UPPER(LTRIM(RTRIM(nama_lengkap))) , 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | output | see **E1** below |
+| Expression | output_lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah ='R',
+    IIF(
+        ISNULL(tempat_lahir) = 0
+        AND LENGTH(tempat_lahir) >= 2
+        AND REG_MATCH(UPPER(tempat_lahir), '[A-Za-z ]+')
+        AND UPPER(LTRIM(RTRIM(tempat_lahir))) <> UPPER(LTRIM(RTRIM(nama_lengkap)))
+        AND UPPER(LTRIM(RTRIM(tempat_lahir))) <> 'CIF TIDAK DIGUNAKAN',
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF(
+        ISNULL(tempat_lahir) = 0
+        AND LENGTH(tempat_lahir) >= 2
+        AND UPPER(LTRIM(RTRIM(tempat_lahir))) <> UPPER(LTRIM(RTRIM(nama_lengkap))),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

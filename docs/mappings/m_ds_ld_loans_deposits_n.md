@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_ld_loans_deposits_n |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_DS_LD_LOANS_DEPOSITS_N | Source | 'DS_LD_LOANS_DEPOSITS_N' @ DWH, 136 ports |
-| Write_DS_LD_LOANS_DEPOSITS_N_CLONE | Target | 'DS_LD_LOANS_DEPOSITS_N_CLONE' @ Stg_Connection; load=Normal; truncate |
+| Read_DS_LD_LOANS_DEPOSITS_N | Source | `DS_LD_LOANS_DEPOSITS_N` @ DWH, 136 ports |
+| Write_DS_LD_LOANS_DEPOSITS_N_CLONE | Target | `DS_LD_LOANS_DEPOSITS_N_CLONE` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `DS_LD_LOANS_DEPOSITS_N_CLONE`
 
@@ -58,7 +58,7 @@ DB columns: 6, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-20 | Low | Date written to character column without explicit TO_CHAR (format = session default) |
+| F-24 | Low | Date written to character column without explicit TO_CHAR (format = session default) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

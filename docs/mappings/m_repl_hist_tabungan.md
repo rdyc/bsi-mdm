@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_repl_hist_tabungan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,9 +37,9 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_REPL_TAB_ACCOUNT | Source | 'REPL_TAB_ACCOUNT' @ Stg_Connection, 18 ports |
-| Write_HIST_TAB_ACCOUNT | Target | 'HIST_TAB_ACCOUNT' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)' |
+| Read_REPL_TAB_ACCOUNT | Source | `REPL_TAB_ACCOUNT` @ Stg_Connection, 18 ports |
+| Write_HIST_TAB_ACCOUNT | Target | `HIST_TAB_ACCOUNT` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)` |
 
 ## Target `HIST_TAB_ACCOUNT`
 
@@ -59,8 +59,8 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-14 | Medium | Update-else-insert targets have no primary key defined in the table definition |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-15 | Medium | Update-else-insert targets have no primary key defined in the table definition |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

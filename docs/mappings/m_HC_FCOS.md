@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_HC_FCOS |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -112,31 +112,31 @@ flowchart LR
 |---|---|---|
 | Expression2 | Expression | 103 output expressions |
 | Expression | Expression | 82 output expressions |
-| Read_REPL_HC_FCOS1 | Source | 'REPL_HC_FCOS' @ Stg_Connection, 102 ports; **SQL override** (SEMI) |
-| mpl_no_telp_hp | Mapplet | mapplet 'mpl_no_telp_hp' |
-| mpl_spcl_chr | Mapplet | mapplet 'mpl_spcl_chr' |
-| mpl_nama_ibu_kandung | Mapplet | mapplet 'mpl_nama_ibu_kandung' |
-| mpl_spcl_chr_numeric | Mapplet | mapplet 'mpl_spcl_chr_numeric' |
-| mpl_nomor_identitas | Mapplet | mapplet 'mpl_nomor_identitas' |
-| mpl_sumber_dana | Mapplet | mapplet 'mpl_sumber_dana' |
-| mpl_alamat | Mapplet | mapplet 'mpl_alamat' |
-| mpl_gender | Mapplet | mapplet 'mpl_gender' |
-| mpl_nama_lengkap | Mapplet | mapplet 'mpl_nama_lengkap' |
-| mpl_kewarganegaraan | Mapplet | mapplet 'mpl_kewarganegaraan' |
-| mpl_nama_no_title | Mapplet | mapplet 'mpl_nama_no_title' |
-| mpl_nama | Mapplet | mapplet 'mpl_nama' |
-| mpl_marital_status | Mapplet | mapplet 'mpl_marital_status' |
-| Write_STG_HC_FCOS | Target | 'STG_HC_FCOS' @ Stg_Connection; load=Normal; truncate |
-| mpl_pendidikan | Mapplet | mapplet 'mpl_pendidikan' |
-| mpl_risk_profile | Mapplet | mapplet 'mpl_risk_profile' |
-| mpl_agama | Mapplet | mapplet 'mpl_agama' |
-| mpl_jenis_identitas | Mapplet | mapplet 'mpl_jenis_identitas' |
-| mpl_status_pekerjaan | Mapplet | mapplet 'mpl_status_pekerjaan' |
-| mpl_jabatan_pengurus | Mapplet | mapplet 'mpl_jabatan_pengurus' |
-| mpl_kelompok_nasabah | Mapplet | mapplet 'mpl_kelompok_nasabah' |
-| mpl_kode_negara | Mapplet | mapplet 'mpl_kode_negara' |
-| mpl_kota_pengurus | Mapplet | mapplet 'mpl_kota_pengurus' |
-| mpl_alamat_new | Mapplet | mapplet 'mpl_alamat_new' |
+| Read_REPL_HC_FCOS1 | Source | `REPL_HC_FCOS` @ Stg_Connection, 102 ports; **SQL override** (SEMI) |
+| mpl_no_telp_hp | Mapplet | mapplet `mpl_no_telp_hp` |
+| mpl_spcl_chr | Mapplet | mapplet `mpl_spcl_chr` |
+| mpl_nama_ibu_kandung | Mapplet | mapplet `mpl_nama_ibu_kandung` |
+| mpl_spcl_chr_numeric | Mapplet | mapplet `mpl_spcl_chr_numeric` |
+| mpl_nomor_identitas | Mapplet | mapplet `mpl_nomor_identitas` |
+| mpl_sumber_dana | Mapplet | mapplet `mpl_sumber_dana` |
+| mpl_alamat | Mapplet | mapplet `mpl_alamat` |
+| mpl_gender | Mapplet | mapplet `mpl_gender` |
+| mpl_nama_lengkap | Mapplet | mapplet `mpl_nama_lengkap` |
+| mpl_kewarganegaraan | Mapplet | mapplet `mpl_kewarganegaraan` |
+| mpl_nama_no_title | Mapplet | mapplet `mpl_nama_no_title` |
+| mpl_nama | Mapplet | mapplet `mpl_nama` |
+| mpl_marital_status | Mapplet | mapplet `mpl_marital_status` |
+| Write_STG_HC_FCOS | Target | `STG_HC_FCOS` @ Stg_Connection; load=Normal; truncate |
+| mpl_pendidikan | Mapplet | mapplet `mpl_pendidikan` |
+| mpl_risk_profile | Mapplet | mapplet `mpl_risk_profile` |
+| mpl_agama | Mapplet | mapplet `mpl_agama` |
+| mpl_jenis_identitas | Mapplet | mapplet `mpl_jenis_identitas` |
+| mpl_status_pekerjaan | Mapplet | mapplet `mpl_status_pekerjaan` |
+| mpl_jabatan_pengurus | Mapplet | mapplet `mpl_jabatan_pengurus` |
+| mpl_kelompok_nasabah | Mapplet | mapplet `mpl_kelompok_nasabah` |
+| mpl_kode_negara | Mapplet | mapplet `mpl_kode_negara` |
+| mpl_kota_pengurus | Mapplet | mapplet `mpl_kota_pengurus` |
+| mpl_alamat_new | Mapplet | mapplet `mpl_alamat_new` |
 
 ## Source SQL overrides
 
@@ -360,191 +360,191 @@ SELECT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression2 | CIF | string(255) | 'CIF' |
-| Expression2 | PRIORITY | string(255) | 'PRIORITY' |
-| Expression2 | NO_TLP_HP | string(255) | 'NO_TLP_HP' |
-| Expression2 | ALAMAT | string(255) | 'ALAMAT' |
-| Expression2 | DESA_KELURAHAN | string(255) | 'DESA_KELURAHAN' |
-| Expression2 | KECAMATAN | string(255) | 'KECAMATAN' |
-| Expression2 | PROVINSI | string(255) | 'PROVINSI' |
-| Expression2 | KABUPATEN | string(255) | 'KABUPATEN' |
-| Expression2 | KODE_POS | string(255) | 'KODE_POS' |
-| Expression2 | NEGARA | string(255) | 'NEGARA' |
-| Expression2 | SUMBER_DANA | string(255) | 'SUMBER_DANA' |
-| Expression2 | JUMLAH_SUMBER_DANA | string(255) | 'JUMLAH_SUMBER_DANA' |
-| Expression2 | NAMA_IBU_KANDUNG | string(255) | 'NAMA_IBU_KANDUNG' |
-| Expression2 | NAMA_IBU_KANDUNG_NO_TITLE | string(255) | 'NAMA_IBU_KANDUNG_NO_TITLE' |
-| Expression2 | TEMPAT_LAHIR | string(255) | 'TEMPAT_LAHIR' |
-| Expression2 | TGL_LAHIR | date/time(29) | 'TGL_LAHIR' |
-| Expression2 | JENIS_KELAMIN | string(255) | 'JENIS_KELAMIN' |
-| Expression2 | JENIS_PEKERJAAN | string(255) | 'JENIS_PEKERJAAN' |
-| Expression2 | NPWP | string(255) | 'NPWP' |
-| Expression2 | STATUS_PERKAWINAN | string(255) | 'STATUS_PERKAWINAN' |
-| Expression2 | PENDIDIKAN | string(255) | 'PENDIDIKAN' |
-| Expression2 | NOMOR_IDENTITAS | string(255) | 'NOMOR_IDENTITAS' |
-| Expression2 | JENIS_IDENTITAS | string(255) | 'JENIS_IDENTITAS' |
-| Expression2 | WARGA_NEGARA | string(255) | 'WARGA_NEGARA' |
-| Expression2 | GOL_NASABAH_LBUS | string(255) | 'GOL_NASABAH_LBUS' |
-| Expression2 | NAMA_INSTANSI | string(255) | 'NAMA_INSTANSI' |
-| Expression2 | ALAMAT_PERUSAHAAN | string(255) | 'ALAMAT_PERUSAHAAN' |
-| Expression2 | TANGGAL_LAHIR_BO | date/time(29) | 'TANGGAL_LAHIR_BO' |
-| Expression2 | NO_IDENTITAS_BO | string(255) | 'NO_IDENTITAS_BO' |
-| Expression2 | HUBUNGAN_NASABAH_SISWA_EXA | string(255) | 'HUBUNGAN_NASABAH_SISWA_EXA' |
-| Expression2 | JENIS_IDENTITAS_BO | string(255) | 'JENIS_IDENTITAS_BO' |
-| Expression2 | TEMPAT_LAHIR_BO | string(255) | 'TEMPAT_LAHIR_BO' |
-| Expression2 | PEKERJAAN_BO | string(255) | 'PEKERJAAN_BO' |
-| Expression2 | NAMA_WALI | string(255) | 'NAMA_WALI' |
-| Expression2 | ALAMAT_SESUAI_DOMISILI_BO | string(255) | 'ALAMAT_SESUAI_DOMISILI_BO' |
-| Expression2 | TGL_EXPIRED_ID_YYYYMMDD | date/time(29) | 'TGL_EXPIRED_ID_YYYYMMDD' |
-| Expression2 | KEWARGANEGARAAN_BO | string(255) | 'KEWARGANEGARAAN_BO' |
-| Expression2 | SUMBER_DANA_BO | string(255) | 'SUMBER_DANA_BO' |
-| Expression2 | NO_TELP_SELULER_BO | string(255) | 'NO_TELP_SELULER_BO' |
-| Expression2 | ALAMAT_TEMPAT_KERJA_BO | string(255) | 'ALAMAT_TEMPAT_KERJA_BO' |
-| Expression2 | NO_TLP_TEMPAT_KERJA_BO | string(255) | 'NO_TLP_TEMPAT_KERJA_BO' |
-| Expression2 | JENIS_KELAMIN_BO | string(255) | 'JENIS_KELAMIN_BO' |
-| Expression2 | STATUS_PERNIKAHAN_BO | string(255) | 'STATUS_PERNIKAHAN_BO' |
-| Expression2 | NOMOR_IDENTITAS_PASANGAN | string(255) | 'NOMOR_IDENTITAS_PASANGAN' |
-| Expression2 | NAMA_PASANGAN | string(255) | 'NAMA_PASANGAN' |
-| Expression2 | NAMA_IDENTITAS | string(255) | 'NAMA_IDENTITAS' |
-| Expression2 | NAMA_LENGKAP | string(255) | 'NAMA_LENGKAP' |
-| Expression2 | NO_AKTA | string(255) | 'NO_AKTA' |
-| Expression2 | TGL_AKTA | date/time(29) | 'TGL_AKTA' |
-| Expression2 | NO_SIUP_NO_LEGALITAS | string(255) | 'NO_SIUP_NO_LEGALITAS' |
-| Expression2 | TGL_TERBIT_SIUP_LEGALITAS | date/time(29) | 'TGL_TERBIT_SIUP_LEGALITAS' |
-| Expression2 | NO_TELP_KANTOR | string(255) | 'NO_TELP_KANTOR' |
-| Expression2 | BIDANG_USAHA_BD | string(255) | 'BIDANG_USAHA_BD' |
-| Expression2 | BENTUK_BADAN_USAHA | string(255) | 'BENTUK_BADAN_USAHA' |
-| Expression2 | NAMA_PENGURUS | string(255) | 'NAMA_PENGURUS' |
-| Expression2 | NOMOR_IDENTITAS_PENGURUS | string(255) | 'NOMOR_IDENTITAS_PENGURUS' |
-| Expression2 | JENIS_KELAMIN_PENGURUS | string(255) | 'JENIS_KELAMIN_PENGURUS' |
-| Expression2 | ALAMAT_PENGURUS | string(255) | 'ALAMAT_PENGURUS' |
-| Expression2 | KOTA_PENGURUS | string(255) | 'KOTA_PENGURUS' |
-| Expression2 | TEMPAT_LAHIR_PENGURUS | string(255) | 'TEMPAT_LAHIR_PENGURUS' |
-| Expression2 | TGL_LAHIR_PENGURUS | date/time(29) | 'TGL_LAHIR_PENGURUS' |
-| Expression2 | NEGARA_PENGURUS | string(255) | 'NEGARA_PENGURUS' |
-| Expression2 | KEWARGANEGARAAN_PENGURUS | string(255) | 'KEWARGANEGARAAN_PENGURUS' |
-| Expression2 | JENIS_IDENTITAS_PENGURUS | string(255) | 'JENIS_IDENTITAS_PENGURUS' |
-| Expression2 | NO_HP_PENGURUS | string(255) | 'NO_HP_PENGURUS' |
-| Expression2 | NPWP_PENGURUS | string(255) | 'NPWP_PENGURUS' |
-| Expression2 | JABATAN_PENGURUS | string(255) | 'JABATAN_PENGURUS' |
-| Expression2 | JENIS_PEKERJAAN_PENGURUS | string(255) | 'JENIS_PEKERJAAN_PENGURUS' |
-| Expression2 | PROVINSI_PENGURUS | string(255) | 'PROVINSI_PENGURUS' |
-| Expression2 | KECAMATAN_PENGURUS | string(255) | 'KECAMATAN_PENGURUS' |
-| Expression2 | KELURAHAN_PENGURUS | string(255) | 'KELURAHAN_PENGURUS' |
-| Expression2 | KODE_POS_PENGURUS | string(255) | 'KODE_POS_PENGURUS' |
-| Expression2 | TEMPAT_PENDIRIAN | string(255) | 'TEMPAT_PENDIRIAN' |
-| Expression2 | ACCOUNT_OFFICER | string(255) | 'ACCOUNT_OFFICER' |
-| Expression2 | NEGARA_1 | string(255) | 'NEGARA_1' |
-| Expression2 | NO_TELP_1 | string(255) | 'NO_TELP_1' |
-| Expression2 | TIPE_NASABAH | string(255) | 'TIPE_NASABAH' |
-| Expression2 | EMAIL | string(255) | 'EMAIL' |
-| Expression2 | BIDANG_USAHA | string(255) | 'BIDANG_USAHA' |
-| Expression2 | STATUS_PEKERJAAN | string(255) | 'STATUS_PEKERJAAN' |
-| Expression2 | TGL_EXPIRED_ID | date/time(29) | 'TGL_EXPIRED_ID' |
-| Expression2 | NAMA_PERUSAHAAN_1 | string(255) | 'NAMA_PERUSAHAAN_1' |
-| Expression2 | GOLONGAN_NASABAH_SID | string(255) | 'GOLONGAN_NASABAH_SID' |
-| Expression2 | BAHASA_YANG_DIGUNAKAN | string(255) | 'BAHASA_YANG_DIGUNAKAN' |
-| Expression2 | AGAMA | string(255) | 'AGAMA' |
-| Expression2 | RT_RW | string(255) | 'RT_RW' |
-| Expression2 | KELOMPOK_NASABAH | string(255) | 'KELOMPOK_NASABAH' |
-| Expression2 | RISK_PROFILE | string(255) | 'RISK_PROFILE' |
-| Expression2 | CONSENT_NASABAH | string(255) | 'CONSENT_NASABAH' |
-| Expression2 | UPDATE_TIME | date/time(29) | 'UPDATE_TIME' |
-| Expression2 | NO_ALTERNATE | string(255) | 'NO_ALTERNATE' |
-| Expression2 | KODE_CABANG | string(255) | 'KODE_CABANG' |
-| Expression2 | TANGGAL_CIF | date/time(29) | 'TANGGAL_CIF' |
-| Expression2 | TANGGAL_LAHIR_PASANGAN | date/time(29) | 'TANGGAL_LAHIR_PASANGAN' |
-| Expression2 | JUMLAH_TANGGUNGAN | string(255) | 'JUMLAH_TANGGUNGAN' |
-| Expression2 | CABANG_STAFF_BEKERJA | string(255) | 'CABANG_STAFF_BEKERJA' |
-| Expression2 | LAPORAN_KEUANGAN | string(255) | 'LAPORAN_KEUANGAN' |
-| Expression2 | TGL_BERAKHIR_LEGALITAS | date/time(29) | 'TGL_BERAKHIR_LEGALITAS' |
-| Expression2 | PENDUDUK | string(255) | 'PENDUDUK' |
-| Expression2 | NIP_KARYAWAN | string(255) | 'NIP_KARYAWAN' |
-| Expression2 | STATUS_CIF_TERPAKAI | string(255) | 'STATUS_CIF_TERPAKAI' |
-| Expression2 | FLAG_PAJAK | string(255) | 'FLAG_PAJAK' |
-| Expression2 | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression | PRIORITY | string(255) | 'IIF(I_PRIORITY = '0', 'N', IIF(I_PRIORITY='1','Y', I_PRIORITY))' |
-| Expression | NO_TLP_HP | string(255) | 'NO_TLP_HP' |
-| Expression | NO_TELP_SELULER_BO | string(255) | 'NO_TELP_SELULER_BO' |
-| Expression | NO_TELP_KANTOR | string(255) | 'NO_TELP_KANTOR' |
-| Expression | NO_TLP_TEMPAT_KERJA_BO | string(255) | 'NO_TLP_TEMPAT_KERJA_BO' |
-| Expression | NO_HP_PENGURUS | string(255) | 'NO_HP_PENGURUS' |
-| Expression | NO_TELP_1 | string(255) | 'NO_TELP_1' |
-| Expression | JUMLAH_SUMBER_DANA | string(255) | 'JUMLAH_SUMBER_DANA' |
-| Expression | TEMPAT_LAHIR | string(255) | 'TEMPAT_LAHIR' |
-| Expression | TEMPAT_LAHIR_BO | string(255) | 'TEMPAT_LAHIR_BO' |
-| Expression | PEKERJAAN_BO | string(255) | 'PEKERJAAN_BO' |
-| Expression | PROVINSI_PENGURUS | string(255) | 'PROVINSI_PENGURUS' |
-| Expression | KECAMATAN_PENGURUS | string(255) | 'KECAMATAN_PENGURUS' |
-| Expression | KELURAHAN_PENGURUS | string(255) | 'KELURAHAN_PENGURUS' |
-| Expression | NAMA_IBU_KANDUNG | string(255) | 'NAMA_IBU_KANDUNG' |
-| Expression | KODE_POS | string(255) | 'KODE_POS' |
-| Expression | NPWP | string(255) | 'NPWP' |
-| Expression | NPWP_PENGURUS | string(255) | 'NPWP_PENGURUS' |
-| Expression | KODE_POS_PENGURUS | string(255) | 'KODE_POS_PENGURUS' |
-| Expression | JUMLAH_TANGGUNGAN | string(255) | 'JUMLAH_TANGGUNGAN' |
-| Expression | NOMOR_IDENTITAS | string(255) | 'NOMOR_IDENTITAS' |
-| Expression | NOMOR_IDENTITAS_PASANGAN | string(255) | 'NOMOR_IDENTITAS_PASANGAN' |
-| Expression | NOMOR_IDENTITAS_PENGURUS | string(255) | 'NOMOR_IDENTITAS_PENGURUS' |
-| Expression | SUMBER_DANA | string(255) | 'SUMBER_DANA' |
-| Expression | SUMBER_DANA_BO | string(255) | 'SUMBER_DANA_BO' |
-| Expression | ALAMAT_PERUSAHAAN | string(255) | 'ALAMAT_PERUSAHAAN' |
-| Expression | ALAMAT_SESUAI_DOMISILI_BO | string(255) | 'ALAMAT_SESUAI_DOMISILI_BO' |
-| Expression | ALAMAT_TEMPAT_KERJA_BO | string(255) | 'ALAMAT_TEMPAT_KERJA_BO' |
-| Expression | ALAMAT_PENGURUS | string(255) | 'ALAMAT_PENGURUS' |
-| Expression | JENIS_KELAMIN | string(255) | 'JENIS_KELAMIN' |
-| Expression | JENIS_KELAMIN_BO | string(255) | 'JENIS_KELAMIN_BO' |
-| Expression | JENIS_KELAMIN_PENGURUS | string(255) | 'JENIS_KELAMIN_PENGURUS' |
-| Expression | NAMA_LENGKAP | string(255) | 'NAMA_LENGKAP' |
-| Expression | WARGA_NEGARA | string(255) | 'WARGA_NEGARA' |
-| Expression | KEWARGANEGARAAN_BO | string(255) | 'KEWARGANEGARAAN_BO' |
-| Expression | KEWARGANEGARAAN_PENGURUS | string(255) | 'KEWARGANEGARAAN_PENGURUS' |
-| Expression | NAMA_IBU_KANDUNG_NO_TITLE | string(255) | 'NAMA_IBU_KANDUNG_NO_TITLE' |
-| Expression | NAMA_PASANGAN | string(255) | 'NAMA_PASANGAN' |
-| Expression | NAMA_IDENTITAS | string(255) | 'NAMA_IDENTITAS' |
-| Expression | NEGARA_PENGURUS | string(255) | 'NEGARA_PENGURUS' |
-| Expression | NEGARA_1 | string(255) | 'NEGARA_1' |
-| Expression | NEGARA | string(255) | 'NEGARA' |
-| Expression | TGL_LAHIR | date/time(29) | 'TGL_LAHIR' |
-| Expression | JENIS_PEKERJAAN | string(255) | 'UPPER(I_JENIS_PEKERJAAN)' |
-| Expression | PENDIDIKAN | string(255) | 'UPPER(I_PENDIDIKAN)' |
-| Expression | JENIS_IDENTITAS | string(255) | 'UPPER(I_JENIS_IDENTITAS)' |
-| Expression | GOL_NASABAH_LBUS | string(255) | 'UPPER(I_GOL_NASABAH_LBUS)' |
-| Expression | NAMA_INSTANSI | string(255) | 'UPPER(I_NAMA_INSTANSI)' |
-| Expression | TANGGAL_LAHIR_BO | string(255) | 'UPPER(I_TANGGAL_LAHIR_BO)' |
-| Expression | NO_IDENTITAS_BO | string(255) | 'UPPER(I_NO_IDENTITAS_BO)' |
-| Expression | HUBUNGAN_NASABAH_SISWA_EXA | string(255) | 'UPPER(I_HUBUNGAN_NASABAH_SISWA_EXA)' |
-| Expression | JENIS_IDENTITAS_BO | string(255) | 'UPPER(I_JENIS_IDENTITAS_BO)' |
-| Expression | NO_AKTA | string(255) | 'UPPER(I_NO_AKTA)' |
-| Expression | NO_SIUP_NO_LEGALITAS | string(255) | 'UPPER(I_NO_SIUP_NO_LEGALITAS)' |
-| Expression | BIDANG_USAHA | string(255) | 'UPPER(I_BIDANG_USAHA)' |
-| Expression | BENTUK_BADAN_USAHA | string(255) | 'UPPER(I_BENTUK_BADAN_USAHA)' |
-| Expression | NAMA_PENGURUS | string(255) | 'UPPER(I_NAMA_PENGURUS)' |
-| Expression | KOTA_PENGURUS | string(255) | 'UPPER(I_KOTA_PENGURUS)' |
-| Expression | TEMPAT_LAHIR_PENGURUS | string(255) | 'UPPER(I_TEMPAT_LAHIR_PENGURUS)' |
-| Expression | JENIS_IDENTITAS_PENGURUS | string(255) | 'UPPER(I_JENIS_IDENTITAS_PENGURUS)' |
-| Expression | JABATAN_PENGURUS | string(255) | 'UPPER(I_JABATAN_PENGURUS)' |
-| Expression | TEMPAT_PENDIRIAN | string(255) | 'UPPER(I_TEMPAT_PENDIRIAN)' |
-| Expression | ACCOUNT_OFFICER | string(255) | 'UPPER(I_ACCOUNT_OFFICER)' |
-| Expression | TIPE_NASABAH | string(255) | 'UPPER(I_TIPE_NASABAH)' |
-| Expression | STATUS_PEKERJAAN | string(255) | 'UPPER(I_STATUS_PEKERJAAN)' |
-| Expression | NAMA_PERUSAHAAN_1 | string(255) | 'UPPER(I_NAMA_PERUSAHAAN_1)' |
-| Expression | GOLONGAN_NASABAH_SID | string(255) | 'UPPER(I_GOLONGAN_NASABAH_SID)' |
-| Expression | BAHASA_YANG_DIGUNAKAN | string(255) | 'UPPER(I_BAHASA_YANG_DIGUNAKAN)' |
-| Expression | AGAMA | string(255) | 'UPPER(I_AGAMA)' |
-| Expression | KELOMPOK_NASABAH | string(255) | 'UPPER(I_KELOMPOK_NASABAH)' |
-| Expression | RISK_PROFILE | string(255) | 'UPPER(I_RISK_PROFILE)' |
-| Expression | CONSENT_NASABAH | string(255) | 'UPPER(I_CONSENT_NASABAH)' |
-| Expression | NO_ALTERNATE | string(255) | 'UPPER(I_NO_ALTERNATE)' |
-| Expression | KODE_CABANG | string(255) | 'UPPER(I_KODE_CABANG)' |
-| Expression | CABANG_STAFF_BEKERJA | string(255) | 'UPPER(I_CABANG_STAFF_BEKERJA)' |
-| Expression | LAPORAN_KEUANGAN | string(255) | 'UPPER(I_LAPORAN_KEUANGAN)' |
-| Expression | PENDUDUK | string(255) | 'UPPER(I_PENDUDUK)' |
-| Expression | NIP_KARYAWAN | string(255) | 'UPPER(I_NIP_KARYAWAN)' |
-| Expression | STATUS_CIF_TERPAKAI | string(255) | 'UPPER(I_STATUS_CIF_TERPAKAI)' |
-| Expression | FLAG_PAJAK | string(255) | 'UPPER(I_FLAG_PAJAK)' |
-| Expression | BIDANG_USAHA_BD | string(255) | 'UPPER(I_BIDANG_USAHA_BD)' |
-| Expression | NAMA_WALI | string(255) | 'UPPER(I_NAMA_WALI)' |
+| Expression2 | CIF | string(255) | `CIF` |
+| Expression2 | PRIORITY | string(255) | `PRIORITY` |
+| Expression2 | NO_TLP_HP | string(255) | `NO_TLP_HP` |
+| Expression2 | ALAMAT | string(255) | `ALAMAT` |
+| Expression2 | DESA_KELURAHAN | string(255) | `DESA_KELURAHAN` |
+| Expression2 | KECAMATAN | string(255) | `KECAMATAN` |
+| Expression2 | PROVINSI | string(255) | `PROVINSI` |
+| Expression2 | KABUPATEN | string(255) | `KABUPATEN` |
+| Expression2 | KODE_POS | string(255) | `KODE_POS` |
+| Expression2 | NEGARA | string(255) | `NEGARA` |
+| Expression2 | SUMBER_DANA | string(255) | `SUMBER_DANA` |
+| Expression2 | JUMLAH_SUMBER_DANA | string(255) | `JUMLAH_SUMBER_DANA` |
+| Expression2 | NAMA_IBU_KANDUNG | string(255) | `NAMA_IBU_KANDUNG` |
+| Expression2 | NAMA_IBU_KANDUNG_NO_TITLE | string(255) | `NAMA_IBU_KANDUNG_NO_TITLE` |
+| Expression2 | TEMPAT_LAHIR | string(255) | `TEMPAT_LAHIR` |
+| Expression2 | TGL_LAHIR | date/time(29) | `TGL_LAHIR` |
+| Expression2 | JENIS_KELAMIN | string(255) | `JENIS_KELAMIN` |
+| Expression2 | JENIS_PEKERJAAN | string(255) | `JENIS_PEKERJAAN` |
+| Expression2 | NPWP | string(255) | `NPWP` |
+| Expression2 | STATUS_PERKAWINAN | string(255) | `STATUS_PERKAWINAN` |
+| Expression2 | PENDIDIKAN | string(255) | `PENDIDIKAN` |
+| Expression2 | NOMOR_IDENTITAS | string(255) | `NOMOR_IDENTITAS` |
+| Expression2 | JENIS_IDENTITAS | string(255) | `JENIS_IDENTITAS` |
+| Expression2 | WARGA_NEGARA | string(255) | `WARGA_NEGARA` |
+| Expression2 | GOL_NASABAH_LBUS | string(255) | `GOL_NASABAH_LBUS` |
+| Expression2 | NAMA_INSTANSI | string(255) | `NAMA_INSTANSI` |
+| Expression2 | ALAMAT_PERUSAHAAN | string(255) | `ALAMAT_PERUSAHAAN` |
+| Expression2 | TANGGAL_LAHIR_BO | date/time(29) | `TANGGAL_LAHIR_BO` |
+| Expression2 | NO_IDENTITAS_BO | string(255) | `NO_IDENTITAS_BO` |
+| Expression2 | HUBUNGAN_NASABAH_SISWA_EXA | string(255) | `HUBUNGAN_NASABAH_SISWA_EXA` |
+| Expression2 | JENIS_IDENTITAS_BO | string(255) | `JENIS_IDENTITAS_BO` |
+| Expression2 | TEMPAT_LAHIR_BO | string(255) | `TEMPAT_LAHIR_BO` |
+| Expression2 | PEKERJAAN_BO | string(255) | `PEKERJAAN_BO` |
+| Expression2 | NAMA_WALI | string(255) | `NAMA_WALI` |
+| Expression2 | ALAMAT_SESUAI_DOMISILI_BO | string(255) | `ALAMAT_SESUAI_DOMISILI_BO` |
+| Expression2 | TGL_EXPIRED_ID_YYYYMMDD | date/time(29) | `TGL_EXPIRED_ID_YYYYMMDD` |
+| Expression2 | KEWARGANEGARAAN_BO | string(255) | `KEWARGANEGARAAN_BO` |
+| Expression2 | SUMBER_DANA_BO | string(255) | `SUMBER_DANA_BO` |
+| Expression2 | NO_TELP_SELULER_BO | string(255) | `NO_TELP_SELULER_BO` |
+| Expression2 | ALAMAT_TEMPAT_KERJA_BO | string(255) | `ALAMAT_TEMPAT_KERJA_BO` |
+| Expression2 | NO_TLP_TEMPAT_KERJA_BO | string(255) | `NO_TLP_TEMPAT_KERJA_BO` |
+| Expression2 | JENIS_KELAMIN_BO | string(255) | `JENIS_KELAMIN_BO` |
+| Expression2 | STATUS_PERNIKAHAN_BO | string(255) | `STATUS_PERNIKAHAN_BO` |
+| Expression2 | NOMOR_IDENTITAS_PASANGAN | string(255) | `NOMOR_IDENTITAS_PASANGAN` |
+| Expression2 | NAMA_PASANGAN | string(255) | `NAMA_PASANGAN` |
+| Expression2 | NAMA_IDENTITAS | string(255) | `NAMA_IDENTITAS` |
+| Expression2 | NAMA_LENGKAP | string(255) | `NAMA_LENGKAP` |
+| Expression2 | NO_AKTA | string(255) | `NO_AKTA` |
+| Expression2 | TGL_AKTA | date/time(29) | `TGL_AKTA` |
+| Expression2 | NO_SIUP_NO_LEGALITAS | string(255) | `NO_SIUP_NO_LEGALITAS` |
+| Expression2 | TGL_TERBIT_SIUP_LEGALITAS | date/time(29) | `TGL_TERBIT_SIUP_LEGALITAS` |
+| Expression2 | NO_TELP_KANTOR | string(255) | `NO_TELP_KANTOR` |
+| Expression2 | BIDANG_USAHA_BD | string(255) | `BIDANG_USAHA_BD` |
+| Expression2 | BENTUK_BADAN_USAHA | string(255) | `BENTUK_BADAN_USAHA` |
+| Expression2 | NAMA_PENGURUS | string(255) | `NAMA_PENGURUS` |
+| Expression2 | NOMOR_IDENTITAS_PENGURUS | string(255) | `NOMOR_IDENTITAS_PENGURUS` |
+| Expression2 | JENIS_KELAMIN_PENGURUS | string(255) | `JENIS_KELAMIN_PENGURUS` |
+| Expression2 | ALAMAT_PENGURUS | string(255) | `ALAMAT_PENGURUS` |
+| Expression2 | KOTA_PENGURUS | string(255) | `KOTA_PENGURUS` |
+| Expression2 | TEMPAT_LAHIR_PENGURUS | string(255) | `TEMPAT_LAHIR_PENGURUS` |
+| Expression2 | TGL_LAHIR_PENGURUS | date/time(29) | `TGL_LAHIR_PENGURUS` |
+| Expression2 | NEGARA_PENGURUS | string(255) | `NEGARA_PENGURUS` |
+| Expression2 | KEWARGANEGARAAN_PENGURUS | string(255) | `KEWARGANEGARAAN_PENGURUS` |
+| Expression2 | JENIS_IDENTITAS_PENGURUS | string(255) | `JENIS_IDENTITAS_PENGURUS` |
+| Expression2 | NO_HP_PENGURUS | string(255) | `NO_HP_PENGURUS` |
+| Expression2 | NPWP_PENGURUS | string(255) | `NPWP_PENGURUS` |
+| Expression2 | JABATAN_PENGURUS | string(255) | `JABATAN_PENGURUS` |
+| Expression2 | JENIS_PEKERJAAN_PENGURUS | string(255) | `JENIS_PEKERJAAN_PENGURUS` |
+| Expression2 | PROVINSI_PENGURUS | string(255) | `PROVINSI_PENGURUS` |
+| Expression2 | KECAMATAN_PENGURUS | string(255) | `KECAMATAN_PENGURUS` |
+| Expression2 | KELURAHAN_PENGURUS | string(255) | `KELURAHAN_PENGURUS` |
+| Expression2 | KODE_POS_PENGURUS | string(255) | `KODE_POS_PENGURUS` |
+| Expression2 | TEMPAT_PENDIRIAN | string(255) | `TEMPAT_PENDIRIAN` |
+| Expression2 | ACCOUNT_OFFICER | string(255) | `ACCOUNT_OFFICER` |
+| Expression2 | NEGARA_1 | string(255) | `NEGARA_1` |
+| Expression2 | NO_TELP_1 | string(255) | `NO_TELP_1` |
+| Expression2 | TIPE_NASABAH | string(255) | `TIPE_NASABAH` |
+| Expression2 | EMAIL | string(255) | `EMAIL` |
+| Expression2 | BIDANG_USAHA | string(255) | `BIDANG_USAHA` |
+| Expression2 | STATUS_PEKERJAAN | string(255) | `STATUS_PEKERJAAN` |
+| Expression2 | TGL_EXPIRED_ID | date/time(29) | `TGL_EXPIRED_ID` |
+| Expression2 | NAMA_PERUSAHAAN_1 | string(255) | `NAMA_PERUSAHAAN_1` |
+| Expression2 | GOLONGAN_NASABAH_SID | string(255) | `GOLONGAN_NASABAH_SID` |
+| Expression2 | BAHASA_YANG_DIGUNAKAN | string(255) | `BAHASA_YANG_DIGUNAKAN` |
+| Expression2 | AGAMA | string(255) | `AGAMA` |
+| Expression2 | RT_RW | string(255) | `RT_RW` |
+| Expression2 | KELOMPOK_NASABAH | string(255) | `KELOMPOK_NASABAH` |
+| Expression2 | RISK_PROFILE | string(255) | `RISK_PROFILE` |
+| Expression2 | CONSENT_NASABAH | string(255) | `CONSENT_NASABAH` |
+| Expression2 | UPDATE_TIME | date/time(29) | `UPDATE_TIME` |
+| Expression2 | NO_ALTERNATE | string(255) | `NO_ALTERNATE` |
+| Expression2 | KODE_CABANG | string(255) | `KODE_CABANG` |
+| Expression2 | TANGGAL_CIF | date/time(29) | `TANGGAL_CIF` |
+| Expression2 | TANGGAL_LAHIR_PASANGAN | date/time(29) | `TANGGAL_LAHIR_PASANGAN` |
+| Expression2 | JUMLAH_TANGGUNGAN | string(255) | `JUMLAH_TANGGUNGAN` |
+| Expression2 | CABANG_STAFF_BEKERJA | string(255) | `CABANG_STAFF_BEKERJA` |
+| Expression2 | LAPORAN_KEUANGAN | string(255) | `LAPORAN_KEUANGAN` |
+| Expression2 | TGL_BERAKHIR_LEGALITAS | date/time(29) | `TGL_BERAKHIR_LEGALITAS` |
+| Expression2 | PENDUDUK | string(255) | `PENDUDUK` |
+| Expression2 | NIP_KARYAWAN | string(255) | `NIP_KARYAWAN` |
+| Expression2 | STATUS_CIF_TERPAKAI | string(255) | `STATUS_CIF_TERPAKAI` |
+| Expression2 | FLAG_PAJAK | string(255) | `FLAG_PAJAK` |
+| Expression2 | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression | PRIORITY | string(255) | `IIF(I_PRIORITY = '0', 'N', IIF(I_PRIORITY='1','Y', I_PRIORITY))` |
+| Expression | NO_TLP_HP | string(255) | `NO_TLP_HP` |
+| Expression | NO_TELP_SELULER_BO | string(255) | `NO_TELP_SELULER_BO` |
+| Expression | NO_TELP_KANTOR | string(255) | `NO_TELP_KANTOR` |
+| Expression | NO_TLP_TEMPAT_KERJA_BO | string(255) | `NO_TLP_TEMPAT_KERJA_BO` |
+| Expression | NO_HP_PENGURUS | string(255) | `NO_HP_PENGURUS` |
+| Expression | NO_TELP_1 | string(255) | `NO_TELP_1` |
+| Expression | JUMLAH_SUMBER_DANA | string(255) | `JUMLAH_SUMBER_DANA` |
+| Expression | TEMPAT_LAHIR | string(255) | `TEMPAT_LAHIR` |
+| Expression | TEMPAT_LAHIR_BO | string(255) | `TEMPAT_LAHIR_BO` |
+| Expression | PEKERJAAN_BO | string(255) | `PEKERJAAN_BO` |
+| Expression | PROVINSI_PENGURUS | string(255) | `PROVINSI_PENGURUS` |
+| Expression | KECAMATAN_PENGURUS | string(255) | `KECAMATAN_PENGURUS` |
+| Expression | KELURAHAN_PENGURUS | string(255) | `KELURAHAN_PENGURUS` |
+| Expression | NAMA_IBU_KANDUNG | string(255) | `NAMA_IBU_KANDUNG` |
+| Expression | KODE_POS | string(255) | `KODE_POS` |
+| Expression | NPWP | string(255) | `NPWP` |
+| Expression | NPWP_PENGURUS | string(255) | `NPWP_PENGURUS` |
+| Expression | KODE_POS_PENGURUS | string(255) | `KODE_POS_PENGURUS` |
+| Expression | JUMLAH_TANGGUNGAN | string(255) | `JUMLAH_TANGGUNGAN` |
+| Expression | NOMOR_IDENTITAS | string(255) | `NOMOR_IDENTITAS` |
+| Expression | NOMOR_IDENTITAS_PASANGAN | string(255) | `NOMOR_IDENTITAS_PASANGAN` |
+| Expression | NOMOR_IDENTITAS_PENGURUS | string(255) | `NOMOR_IDENTITAS_PENGURUS` |
+| Expression | SUMBER_DANA | string(255) | `SUMBER_DANA` |
+| Expression | SUMBER_DANA_BO | string(255) | `SUMBER_DANA_BO` |
+| Expression | ALAMAT_PERUSAHAAN | string(255) | `ALAMAT_PERUSAHAAN` |
+| Expression | ALAMAT_SESUAI_DOMISILI_BO | string(255) | `ALAMAT_SESUAI_DOMISILI_BO` |
+| Expression | ALAMAT_TEMPAT_KERJA_BO | string(255) | `ALAMAT_TEMPAT_KERJA_BO` |
+| Expression | ALAMAT_PENGURUS | string(255) | `ALAMAT_PENGURUS` |
+| Expression | JENIS_KELAMIN | string(255) | `JENIS_KELAMIN` |
+| Expression | JENIS_KELAMIN_BO | string(255) | `JENIS_KELAMIN_BO` |
+| Expression | JENIS_KELAMIN_PENGURUS | string(255) | `JENIS_KELAMIN_PENGURUS` |
+| Expression | NAMA_LENGKAP | string(255) | `NAMA_LENGKAP` |
+| Expression | WARGA_NEGARA | string(255) | `WARGA_NEGARA` |
+| Expression | KEWARGANEGARAAN_BO | string(255) | `KEWARGANEGARAAN_BO` |
+| Expression | KEWARGANEGARAAN_PENGURUS | string(255) | `KEWARGANEGARAAN_PENGURUS` |
+| Expression | NAMA_IBU_KANDUNG_NO_TITLE | string(255) | `NAMA_IBU_KANDUNG_NO_TITLE` |
+| Expression | NAMA_PASANGAN | string(255) | `NAMA_PASANGAN` |
+| Expression | NAMA_IDENTITAS | string(255) | `NAMA_IDENTITAS` |
+| Expression | NEGARA_PENGURUS | string(255) | `NEGARA_PENGURUS` |
+| Expression | NEGARA_1 | string(255) | `NEGARA_1` |
+| Expression | NEGARA | string(255) | `NEGARA` |
+| Expression | TGL_LAHIR | date/time(29) | `TGL_LAHIR` |
+| Expression | JENIS_PEKERJAAN | string(255) | `UPPER(I_JENIS_PEKERJAAN)` |
+| Expression | PENDIDIKAN | string(255) | `UPPER(I_PENDIDIKAN)` |
+| Expression | JENIS_IDENTITAS | string(255) | `UPPER(I_JENIS_IDENTITAS)` |
+| Expression | GOL_NASABAH_LBUS | string(255) | `UPPER(I_GOL_NASABAH_LBUS)` |
+| Expression | NAMA_INSTANSI | string(255) | `UPPER(I_NAMA_INSTANSI)` |
+| Expression | TANGGAL_LAHIR_BO | string(255) | `UPPER(I_TANGGAL_LAHIR_BO)` |
+| Expression | NO_IDENTITAS_BO | string(255) | `UPPER(I_NO_IDENTITAS_BO)` |
+| Expression | HUBUNGAN_NASABAH_SISWA_EXA | string(255) | `UPPER(I_HUBUNGAN_NASABAH_SISWA_EXA)` |
+| Expression | JENIS_IDENTITAS_BO | string(255) | `UPPER(I_JENIS_IDENTITAS_BO)` |
+| Expression | NO_AKTA | string(255) | `UPPER(I_NO_AKTA)` |
+| Expression | NO_SIUP_NO_LEGALITAS | string(255) | `UPPER(I_NO_SIUP_NO_LEGALITAS)` |
+| Expression | BIDANG_USAHA | string(255) | `UPPER(I_BIDANG_USAHA)` |
+| Expression | BENTUK_BADAN_USAHA | string(255) | `UPPER(I_BENTUK_BADAN_USAHA)` |
+| Expression | NAMA_PENGURUS | string(255) | `UPPER(I_NAMA_PENGURUS)` |
+| Expression | KOTA_PENGURUS | string(255) | `UPPER(I_KOTA_PENGURUS)` |
+| Expression | TEMPAT_LAHIR_PENGURUS | string(255) | `UPPER(I_TEMPAT_LAHIR_PENGURUS)` |
+| Expression | JENIS_IDENTITAS_PENGURUS | string(255) | `UPPER(I_JENIS_IDENTITAS_PENGURUS)` |
+| Expression | JABATAN_PENGURUS | string(255) | `UPPER(I_JABATAN_PENGURUS)` |
+| Expression | TEMPAT_PENDIRIAN | string(255) | `UPPER(I_TEMPAT_PENDIRIAN)` |
+| Expression | ACCOUNT_OFFICER | string(255) | `UPPER(I_ACCOUNT_OFFICER)` |
+| Expression | TIPE_NASABAH | string(255) | `UPPER(I_TIPE_NASABAH)` |
+| Expression | STATUS_PEKERJAAN | string(255) | `UPPER(I_STATUS_PEKERJAAN)` |
+| Expression | NAMA_PERUSAHAAN_1 | string(255) | `UPPER(I_NAMA_PERUSAHAAN_1)` |
+| Expression | GOLONGAN_NASABAH_SID | string(255) | `UPPER(I_GOLONGAN_NASABAH_SID)` |
+| Expression | BAHASA_YANG_DIGUNAKAN | string(255) | `UPPER(I_BAHASA_YANG_DIGUNAKAN)` |
+| Expression | AGAMA | string(255) | `UPPER(I_AGAMA)` |
+| Expression | KELOMPOK_NASABAH | string(255) | `UPPER(I_KELOMPOK_NASABAH)` |
+| Expression | RISK_PROFILE | string(255) | `UPPER(I_RISK_PROFILE)` |
+| Expression | CONSENT_NASABAH | string(255) | `UPPER(I_CONSENT_NASABAH)` |
+| Expression | NO_ALTERNATE | string(255) | `UPPER(I_NO_ALTERNATE)` |
+| Expression | KODE_CABANG | string(255) | `UPPER(I_KODE_CABANG)` |
+| Expression | CABANG_STAFF_BEKERJA | string(255) | `UPPER(I_CABANG_STAFF_BEKERJA)` |
+| Expression | LAPORAN_KEUANGAN | string(255) | `UPPER(I_LAPORAN_KEUANGAN)` |
+| Expression | PENDUDUK | string(255) | `UPPER(I_PENDUDUK)` |
+| Expression | NIP_KARYAWAN | string(255) | `UPPER(I_NIP_KARYAWAN)` |
+| Expression | STATUS_CIF_TERPAKAI | string(255) | `UPPER(I_STATUS_CIF_TERPAKAI)` |
+| Expression | FLAG_PAJAK | string(255) | `UPPER(I_FLAG_PAJAK)` |
+| Expression | BIDANG_USAHA_BD | string(255) | `UPPER(I_BIDANG_USAHA_BD)` |
+| Expression | NAMA_WALI | string(255) | `UPPER(I_NAMA_WALI)` |
 
 ## Target `STG_HC_FCOS`
 

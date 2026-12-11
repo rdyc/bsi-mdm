@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_SUPERCIF |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -64,32 +64,32 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_REPL_SUPERCIF | Source | 'REPL_SUPERCIF' @ Stg_Connection, 16 ports |
-| mpl_kewarganegaraan_standalone | Mapplet | mapplet 'mpl_kewarganegaraan_standalone' |
-| mpl_nama_no_title_standalone | Mapplet | mapplet 'mpl_nama_no_title_standalone' |
-| mpl_nomor_identitas_standalone | Mapplet | mapplet 'mpl_nomor_identitas_standalone' |
-| mpl_spcl_chr_standalone | Mapplet | mapplet 'mpl_spcl_chr_standalone' |
-| mpl_tipe_nasabah_standalone | Mapplet | mapplet 'mpl_tipe_nasabah_standalone' |
-| mpl_gender_standalone | Mapplet | mapplet 'mpl_gender_standalone' |
+| Read_REPL_SUPERCIF | Source | `REPL_SUPERCIF` @ Stg_Connection, 16 ports |
+| mpl_kewarganegaraan_standalone | Mapplet | mapplet `mpl_kewarganegaraan_standalone` |
+| mpl_nama_no_title_standalone | Mapplet | mapplet `mpl_nama_no_title_standalone` |
+| mpl_nomor_identitas_standalone | Mapplet | mapplet `mpl_nomor_identitas_standalone` |
+| mpl_spcl_chr_standalone | Mapplet | mapplet `mpl_spcl_chr_standalone` |
+| mpl_tipe_nasabah_standalone | Mapplet | mapplet `mpl_tipe_nasabah_standalone` |
+| mpl_gender_standalone | Mapplet | mapplet `mpl_gender_standalone` |
 | Expression | Expression | 9 output expressions |
-| mpl_nama_identitas_standalone | Mapplet | mapplet 'mpl_nama_identitas_standalone' |
-| mpl_nama_ibu_kandung | Mapplet | mapplet 'mpl_nama_ibu_kandung' |
-| Write_STG_SUPERCIF | Target | 'STG_SUPERCIF' @ Stg_Connection; load=Normal; truncate |
-| CopyOf_mpl_alamat_new | Mapplet | mapplet 'CopyOf_mpl_alamat_new' |
+| mpl_nama_identitas_standalone | Mapplet | mapplet `mpl_nama_identitas_standalone` |
+| mpl_nama_ibu_kandung | Mapplet | mapplet `mpl_nama_ibu_kandung` |
+| Write_STG_SUPERCIF | Target | `STG_SUPERCIF` @ Stg_Connection; load=Normal; truncate |
+| CopyOf_mpl_alamat_new | Mapplet | mapplet `CopyOf_mpl_alamat_new` |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | NOMOR_IDENTITAS | string(255) | 'NOMOR_IDENTITAS' |
-| Expression | NAMA_IDENTITAS | string(255) | 'NAMA_IDENTITAS' |
-| Expression | JENIS_KELAMIN | string(255) | 'JENIS_KELAMIN' |
-| Expression | TEMPAT_LAHIR | string(255) | 'TEMPAT_LAHIR' |
-| Expression | NAMA_IBU_KANDUNG_NO_TITLE | string(255) | 'NAMA_IBU_KANDUNG_NO_TITLE' |
-| Expression | WARGA_NEGARA | string(255) | 'WARGA_NEGARA' |
-| Expression | TIPE_NASABAH | string(10) | 'TIPE_NASABAH' |
-| Expression | ALAMAT | string(255) | 'ALAMAT' |
-| Expression | NAMA_IBU_KANDUNG | string(50) | 'NAMA_IBU_KANDUNG' |
+| Expression | NOMOR_IDENTITAS | string(255) | `NOMOR_IDENTITAS` |
+| Expression | NAMA_IDENTITAS | string(255) | `NAMA_IDENTITAS` |
+| Expression | JENIS_KELAMIN | string(255) | `JENIS_KELAMIN` |
+| Expression | TEMPAT_LAHIR | string(255) | `TEMPAT_LAHIR` |
+| Expression | NAMA_IBU_KANDUNG_NO_TITLE | string(255) | `NAMA_IBU_KANDUNG_NO_TITLE` |
+| Expression | WARGA_NEGARA | string(255) | `WARGA_NEGARA` |
+| Expression | TIPE_NASABAH | string(10) | `TIPE_NASABAH` |
+| Expression | ALAMAT | string(255) | `ALAMAT` |
+| Expression | NAMA_IBU_KANDUNG | string(50) | `NAMA_IBU_KANDUNG` |
 
 ## Target `STG_SUPERCIF`
 
@@ -121,7 +121,7 @@ DB columns: 17, mapped: 17, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

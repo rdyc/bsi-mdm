@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_repl_surrounding |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Process |
 | Tasks | Start 1, End 1, Command 16, ParallelAndGateway 1, ExclusiveGateway 1, Mapping 15 |
 | Sequence flows | 48 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | true |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 36 / 0 |
 
 ## Flow
 
@@ -155,39 +165,122 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| ct_run_wise | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_wise -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done...' |
+| ct_run_wise | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_wise -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done...` |
 | Inclusive_Gateway | ParallelAndGateway |  |
 | Exclusive_Gateway | ExclusiveGateway |  |
-| ct_run_nos_cicil_emas | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_cicil_emas -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 1...' |
-| ct_run_nos_gadai | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_gadai -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; };...' |
-| ct_run_nos_prapen | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_prapen -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }...' |
-| ct_run_hc_fcos | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_fcos -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done...' |
-| ct_run_nos_medina | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_medina -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }...' |
-| ct_run_nos_sla_realtime | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_sla_realtime -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep...' |
-| ct_run_nos_migol_top_up | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol_top_up -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep...' |
-| ct_run_hc_asscend | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_hc_asscend -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }...' |
-| ct_run_nos_migol | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; };...' |
-| ct_run_appik | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_appik -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; don...' |
-| ct_run_jfast | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_jfast -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; don...' |
-| ct_run_bsi_smart | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_bsi_smart -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; };...' |
-| ct_run_exa | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_exa -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done;' |
-| ct_run_byond | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_byond -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; don...' |
-| m_get_wf_byond_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_exa_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_bsi_smart_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_jfast_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_appik_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_migol_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_hc_asscend_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_migol_top_up_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_sla_realtime_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_medina_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_hc_fcos_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_gadai_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_cicil_emas_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_wise_status | Mapping | runs mapping 'm_get_wf_status' |
-| m_get_wf_nos_prapen_status | Mapping | runs mapping 'm_get_wf_status' |
-| ct_run_wf_reference | Command | 'source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_ref_mdm_dq -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done;' |
+| ct_run_nos_cicil_emas | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_cicil_emas -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 1...` |
+| ct_run_nos_gadai | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_gadai -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; };...` |
+| ct_run_nos_prapen | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_prapen -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }...` |
+| ct_run_hc_fcos | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_fcos -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done...` |
+| ct_run_nos_medina | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_medina -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }...` |
+| ct_run_nos_sla_realtime | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_sla_realtime -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep...` |
+| ct_run_nos_migol_top_up | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol_top_up -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep...` |
+| ct_run_hc_asscend | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_hc_asscend -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }...` |
+| ct_run_nos_migol | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_nos_migol -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; };...` |
+| ct_run_appik | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_appik -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; don...` |
+| ct_run_jfast | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_jfast -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; don...` |
+| ct_run_bsi_smart | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_bsi_smart -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; };...` |
+| ct_run_exa | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_exa -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done;` |
+| ct_run_byond | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_source_byond -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; don...` |
+| m_get_wf_byond_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_exa_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_bsi_smart_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_jfast_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_appik_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_migol_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_hc_asscend_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_migol_top_up_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_sla_realtime_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_medina_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_hc_fcos_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_gadai_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_cicil_emas_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_wise_status | Mapping | runs mapping `m_get_wf_status` |
+| m_get_wf_nos_prapen_status | Mapping | runs mapping `m_get_wf_status` |
+| ct_run_wf_reference | Command | `source ~/.bash_profile; for i in {1..2}; do $INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_ref_mdm_dq -w && break; [ $i -lt 2 ] && { echo "Workflow failed. Retrying ($((i+1))/2)..."; sleep 10; }; done;` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 15 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 15 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (15 mapping tasks) | Session log name differs from the task name | m_get_wf_byond_status -> m_get_wf_status, m_get_wf_exa_status -> m_get_wf_status1, m_get_wf_bsi_smart_status -> m_get_wf_status2, m_get_wf_jfast_status -> m_get_wf_status3 ... |
+| (all 16 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| ct_run_wise and 1560 more | input | v_user | ${var:v_user} | Variable |
+| ct_run_wise and 1312 more | input | v_service_name | ${var:v_service_name} | Variable |
+| ct_run_wise and 1297 more | input | v_domain_name | ${var:v_domain_name} | Variable |
+| ct_run_wise and 1282 more | input | v_apps_name | ${var:v_apps_name} | Variable |
+| m_get_wf_byond_status and 14 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_get_wf_byond_status | input | P_WF_NAME | wf_source_byond | Literal |
+| m_get_wf_byond_status | input | p_workflow_name | wf_source_byond | Literal |
+| m_get_wf_byond_status | input | p_mapping_name | m_int_byond | Literal |
+| m_get_wf_byond_status | output | o_wf_status | v_status_byond | mapping output |
+| m_get_wf_exa_status | input | P_WF_NAME | wf_source_exa | Literal |
+| m_get_wf_exa_status | input | p_workflow_name | wf_source_exa | Literal |
+| m_get_wf_exa_status | input | p_mapping_name | m_int_exa | Literal |
+| m_get_wf_exa_status | output | o_wf_status | v_status_exa | mapping output |
+| m_get_wf_bsi_smart_status | input | P_WF_NAME | wf_source_bsi_smart | Literal |
+| m_get_wf_bsi_smart_status | input | p_workflow_name | wf_source_bsi_smart | Literal |
+| m_get_wf_bsi_smart_status | input | p_mapping_name | m_int_bsi_smart | Literal |
+| m_get_wf_bsi_smart_status | output | o_wf_status | v_status_bsi_smart | mapping output |
+| m_get_wf_jfast_status | input | P_WF_NAME | wf_source_jfast | Literal |
+| m_get_wf_jfast_status | input | p_workflow_name | wf_source_jfast | Literal |
+| m_get_wf_jfast_status | input | p_mapping_name | m_int_jfast | Literal |
+| m_get_wf_jfast_status | output | o_wf_status | v_status_jfast | mapping output |
+| m_get_wf_appik_status | input | P_WF_NAME | wf_source_appik | Literal |
+| m_get_wf_appik_status | input | p_workflow_name | wf_source_appik | Literal |
+| m_get_wf_appik_status | input | p_mapping_name | m_int_appel_ikurma | Literal |
+| m_get_wf_appik_status | output | o_wf_status | v_status_appik | mapping output |
+| m_get_wf_nos_migol_status | input | P_WF_NAME | wf_source_nos_migol | Literal |
+| m_get_wf_nos_migol_status | input | p_workflow_name | wf_source_nos_migol | Literal |
+| m_get_wf_nos_migol_status | input | p_mapping_name | m_int_nos_migol | Literal |
+| m_get_wf_nos_migol_status | output | o_wf_status | v_status_nos_migol | mapping output |
+| m_get_wf_hc_asscend_status | input | P_WF_NAME | wf_source_hc_asscend | Literal |
+| m_get_wf_hc_asscend_status | input | p_workflow_name | wf_source_hc_asscend | Literal |
+| m_get_wf_hc_asscend_status | input | p_mapping_name | m_int_hc_asscend | Literal |
+| m_get_wf_hc_asscend_status | output | o_wf_status | v_status_hc_asscend | mapping output |
+| m_get_wf_nos_migol_top_up_status | input | P_WF_NAME | wf_source_nos_migol_top_up | Literal |
+| m_get_wf_nos_migol_top_up_status | input | p_workflow_name | wf_source_nos_migol_top_up | Literal |
+| m_get_wf_nos_migol_top_up_status | input | p_mapping_name | m_int_nos_migol_top_up | Literal |
+| m_get_wf_nos_migol_top_up_status | output | o_wf_status | v_status_nos_migol_top | mapping output |
+| m_get_wf_nos_sla_realtime_status | input | P_WF_NAME | wf_source_nos_sla_realtime | Literal |
+| m_get_wf_nos_sla_realtime_status | input | p_workflow_name | wf_source_nos_sla_realtime | Literal |
+| m_get_wf_nos_sla_realtime_status | input | p_mapping_name | m_int_nos_sla_realtime | Literal |
+| m_get_wf_nos_sla_realtime_status | output | o_wf_status | v_status_nos_sla | mapping output |
+| m_get_wf_nos_medina_status | input | P_WF_NAME | wf_source_nos_medina | Literal |
+| m_get_wf_nos_medina_status | input | p_workflow_name | wf_source_nos_medina | Literal |
+| m_get_wf_nos_medina_status | input | p_mapping_name | m_int_nos_medina | Literal |
+| m_get_wf_nos_medina_status | output | o_wf_status | v_status_nos_medina | mapping output |
+| m_get_wf_hc_fcos_status | input | P_WF_NAME | wf_source_fcos | Literal |
+| m_get_wf_hc_fcos_status | input | p_workflow_name | wf_source_fcos | Literal |
+| m_get_wf_hc_fcos_status | input | p_mapping_name | m_int_fcos | Literal |
+| m_get_wf_hc_fcos_status | output | o_wf_status | v_status_hc_fcos | mapping output |
+| m_get_wf_nos_gadai_status | input | P_WF_NAME | wf_source_nos_gadai | Literal |
+| m_get_wf_nos_gadai_status | input | p_workflow_name | wf_source_nos_gadai | Literal |
+| m_get_wf_nos_gadai_status | input | p_mapping_name | m_int_nos_gadai | Literal |
+| m_get_wf_nos_gadai_status | output | o_wf_status | v_status_nos_gadai | mapping output |
+| m_get_wf_nos_cicil_emas_status | input | P_WF_NAME | wf_source_nos_cicil_emas | Literal |
+| m_get_wf_nos_cicil_emas_status | input | p_workflow_name | wf_source_nos_cicil_emas | Literal |
+| m_get_wf_nos_cicil_emas_status | input | p_mapping_name | m_int_nos_classic_cilem | Literal |
+| m_get_wf_nos_cicil_emas_status | output | o_wf_status | v_status_nos_cilem | mapping output |
+| m_get_wf_wise_status | input | P_WF_NAME | wf_source_wise | Literal |
+| m_get_wf_wise_status | input | p_workflow_name | wf_source_wise | Literal |
+| m_get_wf_wise_status | input | p_mapping_name | m_int_wise | Literal |
+| m_get_wf_wise_status | output | o_wf_status | v_status_wise | mapping output |
+| m_get_wf_nos_prapen_status | input | P_WF_NAME | wf_source_nos_prapen | Literal |
+| m_get_wf_nos_prapen_status | input | p_workflow_name | wf_source_nos_prapen | Literal |
+| m_get_wf_nos_prapen_status | input | p_mapping_name | m_int_nos_prapen | Literal |
+| m_get_wf_nos_prapen_status | output | o_wf_status | v_status_nos_prapen | mapping output |
 
 ## Sequence flows
 
@@ -241,6 +334,14 @@ flowchart TD
 | m_get_wf_wise_status | Exclusive_Gateway |  |  |
 | m_get_wf_nos_prapen_status | Exclusive_Gateway |  |  |
 | ct_run_wf_reference | Inclusive_Gateway |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_repl_surrounding | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

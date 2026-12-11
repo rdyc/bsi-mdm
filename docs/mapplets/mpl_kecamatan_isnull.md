@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kecamatan_isnull |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -56,15 +56,15 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUTPUT_KECAMATAN | 'IIF(ISNULL(KECAMATAN) OR LTRIM(KECAMATAN)='',UPPER(ALAMAT))' |
-| Expression1 | OUT_KECAMATAN | 'REG_REPLACE(UPPER(KECAMATAN),'[\\|;!@#$%&*()?/]','')' |
-| Expression1 | ALAMAT | 'LTRIM(REPLACESTR(1,Overflow, ';', ''))' |
+| Expression | OUTPUT_KECAMATAN | `IIF(ISNULL(KECAMATAN) OR LTRIM(KECAMATAN)='',UPPER(ALAMAT))` |
+| Expression1 | OUT_KECAMATAN | `REG_REPLACE(UPPER(KECAMATAN),'[\|;!@#$%&*()?/]','')` |
+| Expression1 | ALAMAT | `LTRIM(REPLACESTR(1,Overflow, ';', ''))` |
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| KECAMATAN | (from mapplet input ports) | Expression1.OUT_KECAMATAN = REG_REPLACE(UPPER(KECAMATAN),'[\\|;!@#$%&*()?/]','') |
+| KECAMATAN | (from mapplet input ports) | Expression1.OUT_KECAMATAN = REG_REPLACE(UPPER(KECAMATAN),'[\|;!@#$%&*()?/]','') |
 | ALAMAT | (from mapplet input ports) | Expression1.ALAMAT = LTRIM(REPLACESTR(1,Overflow, ';', '')) |
 | O_ALAMAT | (from mapplet input ports) |  |
 

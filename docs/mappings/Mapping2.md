@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-Mapping2 |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,7 +35,7 @@ _Diagram omitted (more than 45 objects, or no explicit links). Object list below
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

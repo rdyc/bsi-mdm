@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_nos_prapen |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,10 +49,10 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_OSUSR_0AD_NOS_APP_DATA_PEMBIAYAAN1 | Source | 'OSUSR_0AD_NOS_APP_DATA_PEMBIAYAAN1' @ NOS_CLASSIC, 112 ports; **SQL override** (SEMI) |
-| Write_REPL_NOS_PRAPEN | Target | 'REPL_NOS_PRAPEN' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_prapen','m_int_nos_prapen', 'IN ...' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_OSUSR_0AD_NOS_APP_DATA_PEMBIAYAAN1 | Source | `OSUSR_0AD_NOS_APP_DATA_PEMBIAYAAN1` @ NOS_CLASSIC, 112 ports; **SQL override** (SEMI) |
+| Write_REPL_NOS_PRAPEN | Target | `REPL_NOS_PRAPEN` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_prapen','m_int_nos_prapen', 'IN ...` |
 
 ## Source SQL overrides
 
@@ -198,12 +198,12 @@ LEFT JOIN OSUSR_0AD_NOS_A
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''4'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''NOS Classic Prapen'' |
-| Expression1 | TABLE_NAME | string(255) | ''OSUSR_0AD_NOS_APP_DATA_PEMBIAYAAN1'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'4'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'NOS Classic Prapen'` |
+| Expression1 | TABLE_NAME | string(255) | `'OSUSR_0AD_NOS_APP_DATA_PEMBIAYAAN1'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -334,8 +334,8 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-23 | Low | SQL override aliases differ from source port names (positional match is OK, names misleading) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-27 | Low | SQL override aliases differ from source port names (positional match is OK, names misleading) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

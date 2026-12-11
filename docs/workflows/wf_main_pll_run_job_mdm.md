@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_main_pll_run_job_mdm |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Process |
 | Tasks | Start 1, End 1, Command 2, Mapping 1 |
 | Sequence flows | 4 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | true |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 37 / 0 |
 
 ## Flow
 
@@ -82,9 +92,32 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| ct_run_job_mdm | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_run_job_mdm -w' |
-| m_prf_view_customer_360 | Mapping | runs mapping 'm_prf_view_customer_360' |
-| ct_profiling_customer360 | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_VIEW_CUSTOMER360" -w true' |
+| ct_run_job_mdm | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_run_job_mdm -w` |
+| m_prf_view_customer_360 | Mapping | runs mapping `m_prf_view_customer_360` |
+| ct_profiling_customer360 | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_VIEW_CUSTOMER360" -w true` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 1 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 1 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (all 2 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| ct_run_job_mdm and 62 more | input | v_service_name | ${var:v_service_name} | Variable |
+| ct_run_job_mdm and 62 more | input | v_domain_name | ${var:v_domain_name} | Variable |
+| ct_run_job_mdm and 62 more | input | v_user | ${var:v_user} | Variable |
+| ct_run_job_mdm and 30 more | input | v_apps_name | ${var:v_apps_name} | Variable |
+| m_prf_view_customer_360 | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| ct_profiling_customer360 and 10 more | input | v_mrs_name | ${var:v_mrs_name} | Variable |
 
 ## Sequence flows
 
@@ -94,6 +127,14 @@ flowchart TD
 | ct_run_job_mdm | m_prf_view_customer_360 |  |  |
 | m_prf_view_customer_360 | ct_profiling_customer360 |  |  |
 | ct_profiling_customer360 | End_Event |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_main_pll_run_job_mdm | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_region_province |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_region_province | Source | 'region_province' @ BSI_SMART, 5 ports |
-| Write_REGION_PROVINCE_BSI_SMART | Target | 'REGION_PROVINCE_BSI_SMART' @ Stg_Connection; load=Normal; truncate |
+| Read_region_province | Source | `region_province` @ BSI_SMART, 5 ports |
+| Write_REGION_PROVINCE_BSI_SMART | Target | `REGION_PROVINCE_BSI_SMART` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `REGION_PROVINCE_BSI_SMART`
 

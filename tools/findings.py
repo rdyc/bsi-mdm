@@ -45,24 +45,47 @@ if 'Administrator' in adm:
         'v_user = Administrator in the orchestration workflows; all infacmd startWorkflow / ps execute calls use it.',
         'Workflow variable v_user', 'Use a dedicated least-privilege service account.')
 
-# env mismatch
-vv = {v['name']: v['initial'] for w in m['workflows'] if w['name'] == 'wf_main' for v in w['vars']}
+# env mismatch: read the environment words from the data, never from the file name
+def _env(v):
+    u = (v or '').upper()
+    for k in ('PROD', 'UAT', 'DEV', 'SIT', 'QA', 'TEST'):
+        if re.search(r'(^|[^A-Z])%s($|[^A-Z])' % k, u): return k
+    return None
+_envs = collections.defaultdict(lambda: collections.defaultdict(set))
+for w in m['workflows']:
+    for v in w['vars']:
+        if v['name'] in ('v_service_name', 'v_domain_name', 'v_mrs_name') and _env(v['initial']):
+            _envs[_env(v['initial'])][v['name']].add(w['name'])
+_ann = m['meta'].get('projectAnn') or []
+_ann_env = {_env(a_) for a_ in _ann if _env(a_)}
 conn_name_mismatch = [c for c in m['connections'] if c['id'].split(':')[-1].lower() != (c['name'] or '').lower()]
-ev = []
-if vv.get('v_service_name', '').endswith('DEV'): ev.append('v_service_name=%s, v_domain_name=%s, v_mrs_name=%s' % (vv.get('v_service_name'), vv.get('v_domain_name'), vv.get('v_mrs_name')))
-if m.get('projectAnn'): ev.append('project annotation projectName=%s' % m['projectAnn'][0])
-for c in conn_name_mismatch: ev.append('connection id "%s" has display name "%s"' % (c['id'], c['name']))
-if ev:
-    add('Medium', 'Configuration', 'Environment markers are inconsistent (UAT export contains DEV names)',
-        ['wf_main', 'Stg_Bsi_Dev'] , 'The file is named MDM_BSI_UAT and the project annotation says UAT, but the workflow variables point to DEV services and the main staging '
-        'connection is named Stg_Bsi_Dev while its internal id is Stg_Bsi_Uat. When objects are promoted to another environment, the id and the display name of the same connection differ, which makes it easy to point at the wrong database - verify which of the two your target domain resolves on.',
-        '; '.join(ev), 'Standardise connection names across environments (one logical name, environment-specific connection definition), and move service/domain names into environment parameters.')
+_wf_env = {}
+for e_, d_ in _envs.items():
+    for ws_ in d_.values():
+        for w_ in ws_: _wf_env.setdefault(w_, set()).add(e_)
+_kinds = {e_ for s_ in _wf_env.values() for e_ in s_}
+if len(_kinds | _ann_env) > 1 or conn_name_mismatch:
+    ev = []
+    for e_ in sorted(_envs):
+        ws_ = sorted({w_ for l_ in _envs[e_].values() for w_ in l_})
+        ev.append('%s: %d workflow(s) (%s%s)' % (e_, len(ws_), ', '.join(ws_[:4]), ' ...' if len(ws_) > 4 else ''))
+    if _ann: ev.append('project annotation: %s' % ', '.join(_ann))
+    for c in conn_name_mismatch: ev.append('connection id "%s" has display name "%s"' % (c['id'], c['name']))
+    minor = sorted(e_ for e_ in _envs if e_ != max(_envs, key=lambda k: len({w_ for l_ in _envs[k].values() for w_ in l_})))
+    add('Medium', 'Configuration', 'Environment markers are inconsistent (workflows point at more than one environment)',
+        sorted({w_ for l_ in _envs.get(minor[0], {}).values() for w_ in l_}) if minor else ['wf_main'],
+        'The workflow variables v_service_name / v_domain_name / v_mrs_name name %s. The project annotation says %s. %s'
+        'A workflow that points at a different environment than the rest runs against the wrong domain or repository when it is started there.'
+        % (' and '.join(sorted(_envs)) or 'no environment', ', '.join(_ann) or 'nothing',
+           ('Connection ids and display names also differ: %s. ' % '; '.join('%s / %s' % (c['id'].split(':')[-1], c['name']) for c in conn_name_mismatch)) if conn_name_mismatch else ''),
+        '; '.join(ev), 'Move service, domain and repository names into one environment parameter file, and check which workflows are meant for which environment before the next promotion.')
 
 # ---------------------------------------------------------------- MAPPING: SQL positional
-rows = []
+rows = []; n_sqlov = 0
 for mp in m['mappings']:
     for t in mp['transformations']:
         if t['type'] == 'SourceTx' and t['dsoAttrs'].get('sqlQuery'):
+            n_sqlov += 1
             sl = outer_list(t['dsoAttrs']['sqlQuery']); ports = [p.lower() for p in t['ports']]
             if sl is None or sl == ports: continue
             if len(sl) != len(ports):
@@ -132,11 +155,12 @@ for mp in m['mappings']:
 prf = [u for u in unres if PRF(u['mapping'])]
 oth = [u for u in unres if not PRF(u['mapping']) and u['column'] != 'DATE_OPEN_CIF']
 if prf:
-    add('Medium', 'Data Mapping', 'Profiling column R_INDV_NMR_IDENTITAS_PSNGN has no source in all %d m_prf_* mappings' % len(prf),
+    _cols = sorted({u['column'] for u in prf}); _np = sum(1 for x in m['mappings'] if PRF(x['name']))
+    add('Medium', 'Data Mapping', 'Profiling column%s %s ha%s no source in %d of %d m_prf_* mappings' % ('s' if len(_cols) > 1 else '', ', '.join(_cols), 've' if len(_cols) > 1 else 's', len({u['mapping'] for u in prf}), _np),
         [u['mapping'] for u in prf],
-        'In every m_prf_* mapping the Expression output of this column is "X = X" but no rule/mapplet output is wired to that input, so the PRF_* column is always NULL. '
-        'The column name matches the spouse identity-number rule (nmr identitas pasangan).',
-        '%d mappings: %s' % (len(prf), ', '.join(sorted({u['mapping'] for u in prf})[:5]) + ' ...'),
+        'In %d of the %d m_prf_* mappings the Expression output of this column is "X = X" but no rule/mapplet output is wired to that input, so the PRF_* column is always NULL. '
+        'The column name matches the spouse identity-number rule (nmr identitas pasangan).' % (len({u['mapping'] for u in prf}), _np),
+        '%d mappings: %s' % (len({u['mapping'] for u in prf}), ', '.join(sorted({u['mapping'] for u in prf})[:5]) + (' ...' if len({u['mapping'] for u in prf}) > 5 else '')),
         'Wire the matching rule mapplet output to the Expression, or drop the column from PRF_* and from the profile.', rows=prf)
 if oth:
     add('Medium', 'Data Mapping', 'CUSTOMER_ALL.NAMA_PASANGAN_NO_TITLE has no source',
@@ -170,19 +194,24 @@ for mp in m['mappings']:
             elif c['name'].upper() in allsrc:
                 avail.append({'mapping': mp['name'], 'target': tm['table'], 'column': c['name']})
 if rowid:
-    add('Medium', 'Data Mapping', 'NOT NULL ROWID_OBJECT is not mapped in %d targets' % len(rowid), [r['mapping'] for r in rowid],
+    add('Medium', 'Data Mapping', 'NOT NULL ROWID_OBJECT is not mapped in %d targets (%d mapping/target pairs)' % (len({r['target'] for r in rowid}), len(rowid)), [r['mapping'] for r in rowid],
         'Target columns defined NOT NULL are not mapped. Works only if the database supplies a default/sequence/trigger.',
-        '%d targets, e.g. %s' % (len(rowid), ', '.join(sorted({r['target'] for r in rowid})[:5])),
+        '%d targets in %d mappings, e.g. %s' % (len({r['target'] for r in rowid}), len({r['mapping'] for r in rowid}), ', '.join(sorted({r['target'] for r in rowid})[:5])),
         'Confirm a default/trigger exists on every listed table (STG and landing). Otherwise map it explicitly.', conf='Needs verification (DB side)', rows=rowid)
 gel = [d for mp in m['mappings'] if mp['name'] == 'm_cust_all' for d in mp['deadInputs'] if d['port'].startswith('GELAR')]
 gl_ldg = [{'mapping': mp['name'], 'target': tm['table'], 'column': c['name']} for mp in m['mappings'] if mp['name'].startswith('m_ldg_customer_') for tm in mp.get('targetMeta', []) for c in tm['unmappedDbColumns'] if c['name'].startswith('GELAR')]
 if gel or gl_ldg:
-    stg_lack = [t['table'] for mp in m['mappings'] if mp['name'].startswith('m_cust_all_to_ldg_') for t in mp['transformations'] if t['type'] == 'TargetTx' and 'CUSTOMER' in t['table']]
+    stg_lack = sorted({t['table'] for mp in m['mappings'] if mp['name'].startswith('m_cust_all_to_ldg_') for t in mp['transformations'] if t['type'] == 'TargetTx' and 'CUSTOMER' in t['table']})
+    _tdef = {t['name']: t for t in m['tables']}
+    _has_g = lambda tn: tn in _tdef and any(c['name'].upper() == 'GELAR_DEPAN' for c in _tdef[tn]['columns'])
+    _mc = mp_of('m_cust_all')
+    _srcs = [t['table'] for t in _mc['transformations'] if t['type'] == 'SourceTx'] if _mc else []
+    _src_with = [t for t in _srcs if _has_g(t)]
     add('High', 'Data Mapping', 'Name titles (GELAR_DEPAN / GELAR_BELAKANG) are lost between STG and the MDM landing tables',
         ['m_cust_all'] + sorted({a['mapping'] for a in gl_ldg}),
-        'GELAR_DEPAN / GELAR_BELAKANG exist in every STG_* table and in every C_LDG_CUSTOMER_* landing table (the MDM side), but NOT in CUSTOMER_ALL or in the %d C_LDG_CUSTOMER_*_STG tables in between. '
+        'GELAR_DEPAN / GELAR_BELAKANG exist in %d of the %d staging tables that m_cust_all reads and in the C_LDG_CUSTOMER_* landing tables (the MDM side), but NOT in CUSTOMER_ALL or in the %d C_LDG_CUSTOMER_*_STG tables in between. '
         'In m_cust_all %d Expression input ports named GELAR_* have no source (they are not read from STG and are not written to CUSTOMER_ALL). '
-        'The %d m_ldg_customer_* mappings correctly leave the landing GELAR columns unmapped because their source table has no such column. Effect: titles extracted by the title mapplets are dropped, and the MDM landing columns are always NULL.' % (len(stg_lack), len(gel), len({a['mapping'] for a in gl_ldg})),
+        'The %d m_ldg_customer_* mappings correctly leave the landing GELAR columns unmapped because their source table has no such column. Effect: titles extracted by the title mapplets are dropped, and the MDM landing columns are always NULL.' % (len(_src_with), len(_srcs), len(stg_lack), len(gel), len({a['mapping'] for a in gl_ldg})),
         'm_cust_all: %d unconnected GELAR ports; CUSTOMER_ALL and C_LDG_CUSTOMER_*_STG have no GELAR columns; landing tables have them' % len(gel),
         'Add GELAR_DEPAN/GELAR_BELAKANG to CUSTOMER_ALL and to the C_LDG_CUSTOMER_*_STG tables, read them in m_cust_all, pass them in m_cust_all_to_ldg_* and map them in m_ldg_customer_*; or remove the columns from the landing tables if titles are out of scope.',
         conf='Confirmed in export (business intent to be confirmed)', rows=gel + gl_ldg)
@@ -227,8 +256,11 @@ if dd:
 if trunc:
     by = collections.Counter((t['srcPrec'], t['dbPrec']) for t in trunc)
     add('Medium', 'Data Mapping', 'Source precision larger than target column precision (possible truncation)', [t['mapping'] for t in trunc],
-        'Port precision is 255 (or more) but the target column is much shorter (e.g. 10/20/50). Safe only if the data is guaranteed to fit; otherwise Oracle raises ORA-12899. '
-        'Note: 146 of 231 mappings have maximumDataErrors=1 (85 use the default); in Developer this is the number of non-fatal errors tolerated before the mapping fails, so a single oversized value may fail the whole load rather than reject one row - please confirm in your DIS version.',
+        'The source port is longer than the target column (most often %s). Safe only if the data is guaranteed to fit; otherwise Oracle raises ORA-12899. '
+        'Note: %d of %d mappings have maximumDataErrors=1 (%d use the default); in Developer this is the number of non-fatal errors tolerated before the mapping fails, so a single oversized value may fail the whole load rather than reject one row - please confirm in your DIS version.'
+        % (', '.join('%d to %d' % ab for ab, _ in by.most_common(3)),
+           sum(1 for x in m['mappings'] if (x['runtime'] or {}).get('maximumDataErrors') == '1'), len(m['mappings']),
+           sum(1 for x in m['mappings'] if (x['runtime'] or {}).get('maximumDataErrors') is None)),
         '%d links; most frequent (src->target): %s' % (len(trunc), ', '.join('%d->%d (%d)' % (a, b, n) for (a, b), n in by.most_common(6))),
         'For columns that carry codes/dates add a length check (LENGTH(col)<=N) routed to a reject table, or widen the target. Full list in the workbook (sheet Findings_Rows).', conf='Needs verification (data-dependent)', rows=trunc)
 
@@ -306,8 +338,14 @@ um = sorted(p['name'] for p in m['mapplets'] if inst[p['name']] == 0)
 if um:
     add('Low', 'Hygiene', 'Mapplets that are never instantiated', um, 'Unused reusable logic - and mpl_rt_rw contains hard-coded test CIFs.', ', '.join(um), 'Remove, or document as reserved.')
 
+# ---------------------------------------------------------------- PERFORMANCE (structure only; see perf_rules.py)
+import perf_rules
+perf_rules.run(m, add)
+import wf_rules
+wf_rules.run(m, add)
+
 # ---------------------------------------------------------------- WORKFLOWS
-profs = {p['name'] for p in m['profiles']}
+profs ={p['name'] for p in m['profiles']}
 for w in m['workflows']:
     for t in w['tasks']:
         if t['type'] == 'CommandTask' and t['command'] and ' ps ' in t['command']:
@@ -323,8 +361,36 @@ nia = sorted(set(wfid.values()) - inapp)
 called = {re.search(r'-wf\s+(\S+)', t['command']).group(1) for w in m['workflows'] for t in w['tasks'] if t['command'] and '-wf ' in t['command']}
 if nia:
     add('Medium', 'Orchestration', 'Workflows that are not part of any application (cannot be deployed/started by infacmd wfs)', nia,
-        'startWorkflow only works for workflows in a deployed Application. %s are in none. %s' % (', '.join(nia), 'Neither is called by another workflow either.' if not (set(nia) & called) else ''),
+        'startWorkflow only works for workflows in a deployed Application. %s are in none. %s' % (', '.join(nia),
+         ('%s %s started by another workflow with infacmd (%s); check that it is deployed elsewhere. ' % (', '.join(sorted(set(nia) & called)), 'is' if len(set(nia) & called) == 1 else 'are', 'which only works for a deployed application') if (set(nia) & called) else '')
+         + ('%s %s called by no other workflow.' % (', '.join(sorted(set(nia) - called)), 'is' if len(set(nia) - called) == 1 else 'are') if (set(nia) - called) else '')),
         ', '.join(nia), 'Add them to an application or remove them (wf_int_surrounding/wf_hist_surrounding duplicate what wf_source_* + wf_core_banking do).')
+# infacmd calls that name a workflow or an application that this export does not define
+_wf_names = {w['name'] for w in m['workflows']}; _app_names = {a['name'] for a in m['apps']}
+_apps_vals = collections.defaultdict(set)
+for w in m['workflows']:
+    for v in w['vars']:
+        if v['name'] == 'v_apps_name' and v['initial']: _apps_vals[v['initial']].add(w['name'])
+_bad_apps = {k: sorted(v) for k, v in _apps_vals.items() if k not in _app_names}
+_bad_wf = collections.defaultdict(list)
+for w in m['workflows']:
+    for t in w['tasks']:
+        mm_ = re.search(r'startWorkflow.*?-wf\s+(\S+)', t.get('command') or '')
+        if mm_ and not mm_.group(1).startswith('$') and mm_.group(1) not in _wf_names: _bad_wf[mm_.group(1)].append('%s/%s' % (w['name'], t['name']))
+if _bad_apps or _bad_wf:
+    _calls = sum(1 for w in m['workflows'] for t in w['tasks'] if '${var:v_apps_name}' in (t.get('command') or '') and any(w['name'] in v for k, v in _bad_apps.items()))
+    add('Medium', 'Orchestration', 'infacmd calls name an application or a workflow that is not in this export',
+        sorted({x for v in _bad_apps.values() for x in v} | {x.split('/')[0] for v in _bad_wf.values() for x in v}),
+        '%s%s The export holds these applications: %s. These names may exist in the target domain under another export or project, and the export cannot show that. '
+        'If they do not exist there, the command fails when it runs.'
+        % (('The variable v_apps_name is set to %s, which is not an application in this export; %d command task(s) in those workflows pass it to infacmd -a. ' %
+            ('; '.join('"%s" in %s' % (k, ', '.join(v)) for k, v in sorted(_bad_apps.items())), _calls)) if _bad_apps else '',
+           ('%s %s started by name but no workflow of that name is defined here (%s).' %
+            (', '.join(sorted(_bad_wf)), 'is' if len(_bad_wf) == 1 else 'are', '; '.join('%s: %s' % (k, ', '.join(v)) for k, v in sorted(_bad_wf.items())))) if _bad_wf else '',
+           ', '.join(sorted(_app_names)) or 'none'),
+        '%s; %s' % ('; '.join('v_apps_name=%s' % k for k in sorted(_bad_apps)) or 'no unknown application names', '; '.join('-wf %s' % k for k in sorted(_bad_wf)) or 'no unknown workflow names'),
+        'Check in the target domain that every application name used in v_apps_name is deployed, and that wf_clone_dwh_dev (or its replacement) exists. If the applications were renamed, update v_apps_name (one place per workflow) and the command text.',
+        'Needs verification')
 cp = [w['name'] for w in m['workflows'] if w['name'].startswith('wf_main_cp_')]
 if cp:
     add('Low', 'Hygiene', 'Seven wf_main_cp_* workflows are partial copies of wf_main', cp,
@@ -341,10 +407,18 @@ for p in m['profiles']:
     exp = p['name'].replace('PRF_', '')
     if any(n != p['name'] for n in names): pbad.append((p['name'], names, rec))
 if pbad:
-    add('Medium', 'Data Quality', 'Profiles are copies of PRF_APPEL_IKURMA (task name / profiled object not updated)', [p[0] for p in pbad],
-        'The ProfileTask inside %d of 17 profiles still carries the name of the first profile. PRF_NOS_CILEM profiles HIST_APPEL (iKurma) rather than HIST_NOS_CILEM, so the NOS Cilem quality results describe the wrong system. PRF_VIEW_CUSTOMER360 contains a task named PRF_PL.' % len(pbad),
-        '; '.join('%s: task=%s record=%s' % (a, ','.join(b), ','.join(c)) for a, b, c in pbad[:5]) + ' ...',
-        'Rebuild PRF_NOS_CILEM on HIST_NOS_CILEM and rename the tasks to match their profile, so results are not attributed to the wrong profile name.')
+    _np = len(m['profiles'])
+    _first = collections.Counter(t for _, ns_, _r in pbad for t in ns_).most_common(1)[0]
+    _other = collections.Counter(t for _, ns_, _r in pbad for t in ns_ if t != _first[0])
+    # a profile whose profiled object belongs to a different profile name (e.g. PRF_NOS_CILEM -> HIST_APPEL)
+    _wrong_rec = [(a_, c_) for a_, b_, c_ in pbad if c_ and a_.replace('PRF_', '').upper() not in ','.join(c_).upper()]
+    add('Medium', 'Data Quality', 'Profiles carry the task name of another profile (task name / profiled object not updated)', [p[0] for p in pbad],
+        'In %d of %d profiles the ProfileTask name differs from the profile name; %d of them carry the name %s.%s%s'
+        % (len(pbad), _np, _first[1], _first[0],
+           (' Others: %s.' % ', '.join('%s (%d)' % kv for kv in _other.most_common())) if _other else '',
+           (' The profiled object does not match the profile name for: %s - so those quality results describe another source.' % '; '.join('%s profiles %s' % (a_, ','.join(c_)) for a_, c_ in _wrong_rec)) if _wrong_rec else ''),
+        '; '.join('%s: task=%s record=%s' % (a, ','.join(b), ','.join(c)) for a, b, c in pbad[:5]) + (' ...' if len(pbad) > 5 else ''),
+        'Rename the tasks to match their profile and re-point any profile whose record does not match its name, so results are not attributed to the wrong profile.')
 
 # profile rule bindings (ProfileDefinition/DerivedFieldSet): added after reviewing XML elements the first pass did not read
 id2mp = {x['id']: x['name'] for x in m['mapplets']}
@@ -390,11 +464,13 @@ if claimed:
 
 # optimizer pushdown setting on mappings (read from Mapping/characteristics/Characteristic/configs/OptimizerConfig)
 pd = [x['name'] for x in m['mappings'] if x.get('pushdown')]
+_lvs = collections.Counter(str((t.get('cfg') or {}).get('optimizationLevel')) for w in m['workflows'] for t in w['tasks'] if t['type'] == 'MappingTask')
+_nt = sum(_lvs.values()); _lv = ', '.join(sorted(_lvs)) if len(_lvs) == 1 else 'set differently (%s)' % ', '.join('%s x%d' % kv for kv in _lvs.most_common())
 if pd:
     add('Low', 'Configuration', 'Pushdown optimisation is set on %d of %d mappings and not on the rest' % (len(pd), len(m['mappings'])), pd,
         'The mapping-level optimiser setting pushdownType = source is stored on these mappings only. It includes m_cust_all, the 20-way union that builds CUSTOMER_ALL. '
-        'Whether it takes effect depends on the optimisation level of the workflow task that runs the mapping, which is -1 on all 378 mapping tasks in the export, and on the product version. The export does not show which.',
-        ', '.join(pd), 'Confirm whether pushdown is intended for these mappings. If not, clear it; if it is, document why only these four use it.', 'Needs verification')
+        'Whether it takes effect depends on the optimisation level of the workflow task that runs the mapping, which is %s on all %d mapping tasks in the export, and on the product version. The export does not show which.' % (_lv, _nt),
+        ', '.join(pd), 'Confirm whether pushdown is intended for these mappings. If not, clear it; if it is, document why only these %d use it.' % len(pd), 'Needs verification')
 
 # control characters inside expressions (found in a later export: a stray SUB character in cleansing regular expressions)
 CTRL_RE = re.compile('[\x00-\x08\x0b\x0c\x0e-\x1f]')
@@ -481,6 +557,6 @@ if lk:
 order = {'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3, 'Info': 4}
 F.sort(key=lambda f: (order[f['sev']], f['cat'], f['title']))
 for i, f in enumerate(F, 1): f['id'] = 'F-%02d' % i
-json.dump({'findings': F, 'dic': dic_info}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump({'findings': F, 'dic': dic_info, 'stats': {'sqlOverrides': n_sqlov, 'sqlOverridesDiffer': len(rows)}}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(collections.Counter(f['sev'] for f in F))
 for f in F: print(f['id'], f['sev'], f['cat'], '|', f['title'][:95], '| n=%d' % len(f['objects']), 'rows=%d' % len(f['rows']))

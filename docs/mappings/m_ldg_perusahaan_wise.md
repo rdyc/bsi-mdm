@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ldg_perusahaan_wise |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_C_LDG_PERUSAHAAN_WISE_STG | Source | 'C_LDG_PERUSAHAAN_WISE_STG' @ Stg_Connection, 16 ports |
-| Write_C_LDG_PERUSAHAAN_WISE | Target | 'C_LDG_PERUSAHAAN_WISE' @ CMX_ORS; load=Normal; truncate |
+| Read_C_LDG_PERUSAHAAN_WISE_STG | Source | `C_LDG_PERUSAHAAN_WISE_STG` @ Stg_Connection, 16 ports |
+| Write_C_LDG_PERUSAHAAN_WISE | Target | `C_LDG_PERUSAHAAN_WISE` @ CMX_ORS; load=Normal; truncate |
 
 ## Target `C_LDG_PERUSAHAAN_WISE`
 
@@ -67,7 +67,7 @@ DB columns: 16, mapped: 16, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

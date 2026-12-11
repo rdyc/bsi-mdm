@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-CopyOf_wf_ldg_pt_dq_mdm |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | **none** |
 | Tasks | Start 1, End 1, Mapping 70, ParallelAndGateway 1, ExclusiveGateway 1, Command 1 |
 | Sequence flows | 83 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | (not set) |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 79 / 0 |
 
 ## Flow
 
@@ -273,79 +283,167 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| m_ldg_beneficial_appik | Mapping | runs mapping 'm_ldg_beneficial_appik' |
-| m_ldg_contact_appik | Mapping | runs mapping 'm_ldg_contact_appik' |
-| m_ldg_customer_appik | Mapping | runs mapping 'm_ldg_customer_appik' |
-| m_ldg_pasangan_appik | Mapping | runs mapping 'm_ldg_pasangan_appik' |
-| m_ldg_pengurus_appik | Mapping | runs mapping 'm_ldg_pengurus_appik' |
-| m_ldg_perusahaan_appik | Mapping | runs mapping 'm_ldg_perusahaan_appik' |
-| m_ldg_supercif_appik | Mapping | runs mapping 'm_ldg_supercif_appik' |
+| m_ldg_beneficial_appik | Mapping | runs mapping `m_ldg_beneficial_appik` |
+| m_ldg_contact_appik | Mapping | runs mapping `m_ldg_contact_appik` |
+| m_ldg_customer_appik | Mapping | runs mapping `m_ldg_customer_appik` |
+| m_ldg_pasangan_appik | Mapping | runs mapping `m_ldg_pasangan_appik` |
+| m_ldg_pengurus_appik | Mapping | runs mapping `m_ldg_pengurus_appik` |
+| m_ldg_perusahaan_appik | Mapping | runs mapping `m_ldg_perusahaan_appik` |
+| m_ldg_supercif_appik | Mapping | runs mapping `m_ldg_supercif_appik` |
 | Inclusive_Gateway | ParallelAndGateway |  |
 | Exclusive_Gateway | ExclusiveGateway |  |
-| m_ldg_beneficial_b_smart | Mapping | runs mapping 'm_ldg_beneficial_b_smart' |
-| m_ldg_contact_b_smart | Mapping | runs mapping 'm_ldg_contact_b_smart' |
-| m_ldg_customer_b_smart | Mapping | runs mapping 'm_ldg_customer_b_smart' |
-| m_ldg_pasangan_b_smart | Mapping | runs mapping 'm_ldg_pasangan_b_smart' |
-| m_ldg_pengurus_b_smart | Mapping | runs mapping 'm_ldg_pengurus_b_smart' |
-| m_ldg_perusahaan_b_smart | Mapping | runs mapping 'm_ldg_perusahaan_b_smart' |
-| m_ldg_supercif_b_smart | Mapping | runs mapping 'm_ldg_supercif_b_smart' |
-| m_ldg_beneficial_byond | Mapping | runs mapping 'm_ldg_beneficial_byond' |
-| m_ldg_contact_byond | Mapping | runs mapping 'm_ldg_contact_byond' |
-| m_ldg_customer_byond | Mapping | runs mapping 'm_ldg_customer_byond' |
-| m_ldg_pasangan_byond | Mapping | runs mapping 'm_ldg_pasangan_byond' |
-| m_ldg_pengurus_byond | Mapping | runs mapping 'm_ldg_pengurus_byond' |
-| m_ldg_perusahaan_byond | Mapping | runs mapping 'm_ldg_perusahaan_byond' |
-| m_ldg_supercif_byond | Mapping | runs mapping 'm_ldg_supercif_byond' |
-| m_ldg_beneficial_core | Mapping | runs mapping 'm_ldg_beneficial_core' |
-| m_ldg_contact_core | Mapping | runs mapping 'm_ldg_contact_core' |
-| m_ldg_customer_core | Mapping | runs mapping 'm_ldg_customer_core' |
-| m_ldg_pasangan_core | Mapping | runs mapping 'm_ldg_pasangan_core' |
-| m_ldg_pengurus_core | Mapping | runs mapping 'm_ldg_pengurus_core' |
-| m_ldg_perusahaan_core | Mapping | runs mapping 'm_ldg_perusahaan_core' |
-| m_ldg_supercif_core | Mapping | runs mapping 'm_ldg_supercif_core' |
-| m_ldg_beneficial_exa | Mapping | runs mapping 'm_ldg_beneficial_exa' |
-| m_ldg_contact_exa | Mapping | runs mapping 'm_ldg_contact_exa' |
-| m_ldg_customer_exa | Mapping | runs mapping 'm_ldg_customer_exa' |
-| m_ldg_pasangan_exa | Mapping | runs mapping 'm_ldg_pasangan_exa' |
-| m_ldg_pengurus_exa | Mapping | runs mapping 'm_ldg_pengurus_exa' |
-| m_ldg_perusahaan_exa | Mapping | runs mapping 'm_ldg_perusahaan_exa' |
-| m_ldg_supercif_exa | Mapping | runs mapping 'm_ldg_supercif_exa' |
-| m_ldg_beneficial_hc | Mapping | runs mapping 'm_ldg_beneficial_hc' |
-| m_ldg_contact_hc | Mapping | runs mapping 'm_ldg_contact_hc' |
-| m_ldg_customer_hc | Mapping | runs mapping 'm_ldg_customer_hc' |
-| m_ldg_pasangan_hc | Mapping | runs mapping 'm_ldg_pasangan_hc' |
-| m_ldg_pengurus_hc | Mapping | runs mapping 'm_ldg_pengurus_hc' |
-| m_ldg_perusahaan_hc | Mapping | runs mapping 'm_ldg_perusahaan_hc' |
-| m_ldg_supercif_hc | Mapping | runs mapping 'm_ldg_supercif_hc' |
-| m_ldg_beneficial_jfast | Mapping | runs mapping 'm_ldg_beneficial_jfast' |
-| m_ldg_contact_jfast | Mapping | runs mapping 'm_ldg_contact_jfast' |
-| m_ldg_customer_jfast | Mapping | runs mapping 'm_ldg_customer_jfast' |
-| m_ldg_pasangan_jfast | Mapping | runs mapping 'm_ldg_pasangan_jfast' |
-| m_ldg_pengurus_jfast | Mapping | runs mapping 'm_ldg_pengurus_jfast' |
-| m_ldg_perusahaan_jfast | Mapping | runs mapping 'm_ldg_perusahaan_jfast' |
-| m_ldg_supercif_jfast | Mapping | runs mapping 'm_ldg_supercif_jfast' |
-| m_ldg_beneficial_nos | Mapping | runs mapping 'm_ldg_beneficial_nos' |
-| m_ldg_contact_nos | Mapping | runs mapping 'm_ldg_contact_nos' |
-| m_ldg_customer_nos | Mapping | runs mapping 'm_ldg_customer_nos' |
-| m_ldg_pasangan_nos | Mapping | runs mapping 'm_ldg_pasangan_nos' |
-| m_ldg_pengurus_nos | Mapping | runs mapping 'm_ldg_pengurus_nos' |
-| m_ldg_perusahaan_nos | Mapping | runs mapping 'm_ldg_perusahaan_nos' |
-| m_ldg_supercif_nos | Mapping | runs mapping 'm_ldg_supercif_nos' |
-| m_ldg_beneficial_nosm | Mapping | runs mapping 'm_ldg_beneficial_nosm' |
-| m_ldg_contact_nosm | Mapping | runs mapping 'm_ldg_contact_nosm' |
-| m_ldg_customer_nosm | Mapping | runs mapping 'm_ldg_customer_nosm' |
-| m_ldg_pasangan_nosm | Mapping | runs mapping 'm_ldg_pasangan_nosm' |
-| m_ldg_pengurus_nosm | Mapping | runs mapping 'm_ldg_pengurus_nosm' |
-| m_ldg_perusahaan_nosm | Mapping | runs mapping 'm_ldg_perusahaan_nosm' |
-| m_ldg_supercif_nosm | Mapping | runs mapping 'm_ldg_supercif_nosm' |
-| m_ldg_beneficial_wise | Mapping | runs mapping 'm_ldg_beneficial_wise' |
-| m_ldg_contact_wise | Mapping | runs mapping 'm_ldg_contact_wise' |
-| m_ldg_customer_wise | Mapping | runs mapping 'm_ldg_customer_wise' |
-| m_ldg_pasangan_wise | Mapping | runs mapping 'm_ldg_pasangan_wise' |
-| m_ldg_pengurus_wise | Mapping | runs mapping 'm_ldg_pengurus_wise' |
-| m_ldg_perusahaan_wise | Mapping | runs mapping 'm_ldg_perusahaan_wise' |
-| m_ldg_supercif_wise | Mapping | runs mapping 'm_ldg_supercif_wise' |
-| Command_Task | Command | 'cd /home/infadq_bsi/script; sh customer_job_steps_script.sh' |
+| m_ldg_beneficial_b_smart | Mapping | runs mapping `m_ldg_beneficial_b_smart` |
+| m_ldg_contact_b_smart | Mapping | runs mapping `m_ldg_contact_b_smart` |
+| m_ldg_customer_b_smart | Mapping | runs mapping `m_ldg_customer_b_smart` |
+| m_ldg_pasangan_b_smart | Mapping | runs mapping `m_ldg_pasangan_b_smart` |
+| m_ldg_pengurus_b_smart | Mapping | runs mapping `m_ldg_pengurus_b_smart` |
+| m_ldg_perusahaan_b_smart | Mapping | runs mapping `m_ldg_perusahaan_b_smart` |
+| m_ldg_supercif_b_smart | Mapping | runs mapping `m_ldg_supercif_b_smart` |
+| m_ldg_beneficial_byond | Mapping | runs mapping `m_ldg_beneficial_byond` |
+| m_ldg_contact_byond | Mapping | runs mapping `m_ldg_contact_byond` |
+| m_ldg_customer_byond | Mapping | runs mapping `m_ldg_customer_byond` |
+| m_ldg_pasangan_byond | Mapping | runs mapping `m_ldg_pasangan_byond` |
+| m_ldg_pengurus_byond | Mapping | runs mapping `m_ldg_pengurus_byond` |
+| m_ldg_perusahaan_byond | Mapping | runs mapping `m_ldg_perusahaan_byond` |
+| m_ldg_supercif_byond | Mapping | runs mapping `m_ldg_supercif_byond` |
+| m_ldg_beneficial_core | Mapping | runs mapping `m_ldg_beneficial_core` |
+| m_ldg_contact_core | Mapping | runs mapping `m_ldg_contact_core` |
+| m_ldg_customer_core | Mapping | runs mapping `m_ldg_customer_core` |
+| m_ldg_pasangan_core | Mapping | runs mapping `m_ldg_pasangan_core` |
+| m_ldg_pengurus_core | Mapping | runs mapping `m_ldg_pengurus_core` |
+| m_ldg_perusahaan_core | Mapping | runs mapping `m_ldg_perusahaan_core` |
+| m_ldg_supercif_core | Mapping | runs mapping `m_ldg_supercif_core` |
+| m_ldg_beneficial_exa | Mapping | runs mapping `m_ldg_beneficial_exa` |
+| m_ldg_contact_exa | Mapping | runs mapping `m_ldg_contact_exa` |
+| m_ldg_customer_exa | Mapping | runs mapping `m_ldg_customer_exa` |
+| m_ldg_pasangan_exa | Mapping | runs mapping `m_ldg_pasangan_exa` |
+| m_ldg_pengurus_exa | Mapping | runs mapping `m_ldg_pengurus_exa` |
+| m_ldg_perusahaan_exa | Mapping | runs mapping `m_ldg_perusahaan_exa` |
+| m_ldg_supercif_exa | Mapping | runs mapping `m_ldg_supercif_exa` |
+| m_ldg_beneficial_hc | Mapping | runs mapping `m_ldg_beneficial_hc` |
+| m_ldg_contact_hc | Mapping | runs mapping `m_ldg_contact_hc` |
+| m_ldg_customer_hc | Mapping | runs mapping `m_ldg_customer_hc` |
+| m_ldg_pasangan_hc | Mapping | runs mapping `m_ldg_pasangan_hc` |
+| m_ldg_pengurus_hc | Mapping | runs mapping `m_ldg_pengurus_hc` |
+| m_ldg_perusahaan_hc | Mapping | runs mapping `m_ldg_perusahaan_hc` |
+| m_ldg_supercif_hc | Mapping | runs mapping `m_ldg_supercif_hc` |
+| m_ldg_beneficial_jfast | Mapping | runs mapping `m_ldg_beneficial_jfast` |
+| m_ldg_contact_jfast | Mapping | runs mapping `m_ldg_contact_jfast` |
+| m_ldg_customer_jfast | Mapping | runs mapping `m_ldg_customer_jfast` |
+| m_ldg_pasangan_jfast | Mapping | runs mapping `m_ldg_pasangan_jfast` |
+| m_ldg_pengurus_jfast | Mapping | runs mapping `m_ldg_pengurus_jfast` |
+| m_ldg_perusahaan_jfast | Mapping | runs mapping `m_ldg_perusahaan_jfast` |
+| m_ldg_supercif_jfast | Mapping | runs mapping `m_ldg_supercif_jfast` |
+| m_ldg_beneficial_nos | Mapping | runs mapping `m_ldg_beneficial_nos` |
+| m_ldg_contact_nos | Mapping | runs mapping `m_ldg_contact_nos` |
+| m_ldg_customer_nos | Mapping | runs mapping `m_ldg_customer_nos` |
+| m_ldg_pasangan_nos | Mapping | runs mapping `m_ldg_pasangan_nos` |
+| m_ldg_pengurus_nos | Mapping | runs mapping `m_ldg_pengurus_nos` |
+| m_ldg_perusahaan_nos | Mapping | runs mapping `m_ldg_perusahaan_nos` |
+| m_ldg_supercif_nos | Mapping | runs mapping `m_ldg_supercif_nos` |
+| m_ldg_beneficial_nosm | Mapping | runs mapping `m_ldg_beneficial_nosm` |
+| m_ldg_contact_nosm | Mapping | runs mapping `m_ldg_contact_nosm` |
+| m_ldg_customer_nosm | Mapping | runs mapping `m_ldg_customer_nosm` |
+| m_ldg_pasangan_nosm | Mapping | runs mapping `m_ldg_pasangan_nosm` |
+| m_ldg_pengurus_nosm | Mapping | runs mapping `m_ldg_pengurus_nosm` |
+| m_ldg_perusahaan_nosm | Mapping | runs mapping `m_ldg_perusahaan_nosm` |
+| m_ldg_supercif_nosm | Mapping | runs mapping `m_ldg_supercif_nosm` |
+| m_ldg_beneficial_wise | Mapping | runs mapping `m_ldg_beneficial_wise` |
+| m_ldg_contact_wise | Mapping | runs mapping `m_ldg_contact_wise` |
+| m_ldg_customer_wise | Mapping | runs mapping `m_ldg_customer_wise` |
+| m_ldg_pasangan_wise | Mapping | runs mapping `m_ldg_pasangan_wise` |
+| m_ldg_pengurus_wise | Mapping | runs mapping `m_ldg_pengurus_wise` |
+| m_ldg_perusahaan_wise | Mapping | runs mapping `m_ldg_perusahaan_wise` |
+| m_ldg_supercif_wise | Mapping | runs mapping `m_ldg_supercif_wise` |
+| Command_Task | Command | `cd /home/infadq_bsi/script; sh customer_job_steps_script.sh` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 70 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 70 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (all 1 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| m_ldg_beneficial_appik and 69 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_ldg_beneficial_appik | output | taskStatus | v_status_72 | taskStatus |
+| m_ldg_contact_appik | output | taskStatus | v_status_73 | taskStatus |
+| m_ldg_customer_appik | output | taskStatus | v_status_74 | taskStatus |
+| m_ldg_pasangan_appik | output | taskStatus | v_status_75 | taskStatus |
+| m_ldg_pengurus_appik | output | taskStatus | v_status_76 | taskStatus |
+| m_ldg_perusahaan_appik | output | taskStatus | v_status_77 | taskStatus |
+| m_ldg_supercif_appik | output | taskStatus | v_status_78 | taskStatus |
+| m_ldg_beneficial_b_smart | output | taskStatus | v_status_65 | taskStatus |
+| m_ldg_contact_b_smart | output | taskStatus | v_status_66 | taskStatus |
+| m_ldg_customer_b_smart | output | taskStatus | v_status_67 | taskStatus |
+| m_ldg_pasangan_b_smart | output | taskStatus | v_status_68 | taskStatus |
+| m_ldg_pengurus_b_smart | output | taskStatus | v_status_69 | taskStatus |
+| m_ldg_perusahaan_b_smart | output | taskStatus | v_status_70 | taskStatus |
+| m_ldg_supercif_b_smart | output | taskStatus | v_status_71 | taskStatus |
+| m_ldg_beneficial_byond | output | taskStatus | v_status_58 | taskStatus |
+| m_ldg_contact_byond | output | taskStatus | v_status_59 | taskStatus |
+| m_ldg_customer_byond | output | taskStatus | v_status_60 | taskStatus |
+| m_ldg_pasangan_byond | output | taskStatus | v_status_61 | taskStatus |
+| m_ldg_pengurus_byond | output | taskStatus | v_status_62 | taskStatus |
+| m_ldg_perusahaan_byond | output | taskStatus | v_status_63 | taskStatus |
+| m_ldg_supercif_byond | output | taskStatus | v_status_64 | taskStatus |
+| m_ldg_beneficial_core | output | taskStatus | v_status_51 | taskStatus |
+| m_ldg_contact_core | output | taskStatus | v_status_52 | taskStatus |
+| m_ldg_customer_core | output | taskStatus | v_status_53 | taskStatus |
+| m_ldg_pasangan_core | output | taskStatus | v_status_54 | taskStatus |
+| m_ldg_pengurus_core | output | taskStatus | v_status_55 | taskStatus |
+| m_ldg_perusahaan_core | output | taskStatus | v_status_56 | taskStatus |
+| m_ldg_supercif_core | output | taskStatus | v_status_57 | taskStatus |
+| m_ldg_beneficial_exa | output | taskStatus | v_status_42 | taskStatus |
+| m_ldg_contact_exa | output | taskStatus | v_status_43 | taskStatus |
+| m_ldg_customer_exa | output | taskStatus | v_status_44 | taskStatus |
+| m_ldg_pasangan_exa | output | taskStatus | v_status_45 | taskStatus |
+| m_ldg_pengurus_exa | output | taskStatus | v_status_46 | taskStatus |
+| m_ldg_perusahaan_exa | output | taskStatus | v_status_47 | taskStatus |
+| m_ldg_supercif_exa | output | taskStatus | v_status_48 | taskStatus |
+| m_ldg_beneficial_hc | output | taskStatus | v_status_35 | taskStatus |
+| m_ldg_contact_hc | output | taskStatus | v_status_36 | taskStatus |
+| m_ldg_customer_hc | output | taskStatus | v_status_37 | taskStatus |
+| m_ldg_pasangan_hc | output | taskStatus | v_status_38 | taskStatus |
+| m_ldg_pengurus_hc | output | taskStatus | v_status_39 | taskStatus |
+| m_ldg_perusahaan_hc | output | taskStatus | v_status_40 | taskStatus |
+| m_ldg_supercif_hc | output | taskStatus | v_status_41 | taskStatus |
+| m_ldg_beneficial_jfast | output | taskStatus | v_status_28 | taskStatus |
+| m_ldg_contact_jfast | output | taskStatus | v_status_29 | taskStatus |
+| m_ldg_customer_jfast | output | taskStatus | v_status_30 | taskStatus |
+| m_ldg_pasangan_jfast | output | taskStatus | v_status_31 | taskStatus |
+| m_ldg_pengurus_jfast | output | taskStatus | v_status_32 | taskStatus |
+| m_ldg_perusahaan_jfast | output | taskStatus | v_status_33 | taskStatus |
+| m_ldg_supercif_jfast | output | taskStatus | v_status_34 | taskStatus |
+| m_ldg_beneficial_nos | output | taskStatus | v_status_21 | taskStatus |
+| m_ldg_contact_nos | output | taskStatus | v_status_22 | taskStatus |
+| m_ldg_customer_nos | output | taskStatus | v_status_23 | taskStatus |
+| m_ldg_pasangan_nos | output | taskStatus | v_status_24 | taskStatus |
+| m_ldg_pengurus_nos | output | taskStatus | v_status_25 | taskStatus |
+| m_ldg_perusahaan_nos | output | taskStatus | v_status_26 | taskStatus |
+| m_ldg_supercif_nos | output | taskStatus | v_status_27 | taskStatus |
+| m_ldg_beneficial_nosm | output | taskStatus | v_status_14 | taskStatus |
+| m_ldg_contact_nosm | output | taskStatus | v_status_15 | taskStatus |
+| m_ldg_customer_nosm | output | taskStatus | v_status_16 | taskStatus |
+| m_ldg_pasangan_nosm | output | taskStatus | v_status_17 | taskStatus |
+| m_ldg_pengurus_nosm | output | taskStatus | v_status_18 | taskStatus |
+| m_ldg_perusahaan_nosm | output | taskStatus | v_status_19 | taskStatus |
+| m_ldg_supercif_nosm | output | taskStatus | v_status_20 | taskStatus |
+| m_ldg_beneficial_wise | output | taskStatus | v_status_1 | taskStatus |
+| m_ldg_contact_wise | output | taskStatus | v_status_2 | taskStatus |
+| m_ldg_customer_wise | output | taskStatus | v_status_3 | taskStatus |
+| m_ldg_pasangan_wise | output | taskStatus | v_status_4 | taskStatus |
+| m_ldg_pengurus_wise | output | taskStatus | v_status_5 | taskStatus |
+| m_ldg_perusahaan_wise | output | taskStatus | v_status_6 | taskStatus |
+| m_ldg_supercif_wise | output | taskStatus | v_status_7 | taskStatus |
 
 ## Sequence flows
 
@@ -439,7 +537,9 @@ flowchart TD
 
 | ID | Severity | Title |
 |---|---|---|
-| F-18 | Medium | Workflows that are not part of any application (cannot be deployed/started by infacmd wfs) |
+| F-20 | Medium | Workflows that are not part of any application (cannot be deployed/started by infacmd wfs) |
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+| F-37 | Low | Recovery is not enabled on 16 of 49 workflows |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

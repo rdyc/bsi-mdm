@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_no_tlp_kantor |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,47 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah !='R', IIF( ISNULL(Input) = 1 OR NOT REG_MATCH(Input, '^021[0-9]+$') OR LENGTH(Input) < 6 OR REG_MATCH(Input, '^([0-9])\1{4}$'), 'FALSE', 'TRUE' ) , 'OTHERS' )' |
-| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) != 'R', IIF( ISNULL(Input) = 0 AND LENGTH(LTRIM(RTRIM(Input))) > 6 AND REG_MATCH(Input, '^021[0-9]+$') AND REG_MATCH(Input, '^([0-9])\1{4}$'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah !='R',
+    IIF(
+        ISNULL(Input) = 1
+        OR NOT REG_MATCH(Input, '^021[0-9]+$')
+        OR LENGTH(Input) < 6
+        OR REG_MATCH(Input, '^([0-9])\1{4}$'),
+        'FALSE',
+        'TRUE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) != 'R',
+    IIF(
+        ISNULL(Input) = 0
+        AND LENGTH(LTRIM(RTRIM(Input))) > 6
+        AND REG_MATCH(Input, '^021[0-9]+$')
+        AND REG_MATCH(Input, '^([0-9])\1{4}$'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

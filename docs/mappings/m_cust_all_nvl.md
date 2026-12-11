@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_cust_all_nvl |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -79,51 +79,51 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CUSTOMER_ALL_BKP | Source | 'CUSTOMER_ALL_BKP1' @ Stg_Connection, 115 ports; filter 'SRC_SYSTEM = 'BYOND' AND KELOMPOK_NASABAH IS NOT NULL' |
-| Write_CUSTOMER_ALL | Target | 'CUSTOMER_ALL' @ Stg_Connection; load=Normal; truncate |
+| Read_CUSTOMER_ALL_BKP | Source | `CUSTOMER_ALL_BKP1` @ Stg_Connection, 115 ports; filter `SRC_SYSTEM = 'BYOND' AND KELOMPOK_NASABAH IS NOT NULL` |
+| Write_CUSTOMER_ALL | Target | `CUSTOMER_ALL` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 23 output expressions |
-| mpl_pendidikan | Mapplet | mapplet 'mpl_pendidikan' |
-| mpl_risk_profile | Mapplet | mapplet 'mpl_risk_profile' |
-| mpl_agama | Mapplet | mapplet 'mpl_agama' |
-| mpl_marital_status | Mapplet | mapplet 'mpl_marital_status' |
-| mpl_consent_nasabah | Mapplet | mapplet 'mpl_consent_nasabah' |
-| mpl_alamat_last | Mapplet | mapplet 'mpl_alamat_last' |
-| mpl_jenis_identitas | Mapplet | mapplet 'mpl_jenis_identitas' |
-| mpl_status_pekerjaan | Mapplet | mapplet 'mpl_status_pekerjaan' |
-| mpl_jabatan_pengurus | Mapplet | mapplet 'mpl_jabatan_pengurus' |
-| mpl_nama_pengurus | Mapplet | mapplet 'mpl_nama_pengurus' |
-| mpl_kelompok_nasabah | Mapplet | mapplet 'mpl_kelompok_nasabah' |
-| mpl_hubungan_nasabah | Mapplet | mapplet 'mpl_hubungan_nasabah' |
-| mpl_negara | Mapplet | mapplet 'mpl_negara' |
-| mpl_recover_lagi | Mapplet | mapplet 'mpl_recover_lagi' |
+| mpl_pendidikan | Mapplet | mapplet `mpl_pendidikan` |
+| mpl_risk_profile | Mapplet | mapplet `mpl_risk_profile` |
+| mpl_agama | Mapplet | mapplet `mpl_agama` |
+| mpl_marital_status | Mapplet | mapplet `mpl_marital_status` |
+| mpl_consent_nasabah | Mapplet | mapplet `mpl_consent_nasabah` |
+| mpl_alamat_last | Mapplet | mapplet `mpl_alamat_last` |
+| mpl_jenis_identitas | Mapplet | mapplet `mpl_jenis_identitas` |
+| mpl_status_pekerjaan | Mapplet | mapplet `mpl_status_pekerjaan` |
+| mpl_jabatan_pengurus | Mapplet | mapplet `mpl_jabatan_pengurus` |
+| mpl_nama_pengurus | Mapplet | mapplet `mpl_nama_pengurus` |
+| mpl_kelompok_nasabah | Mapplet | mapplet `mpl_kelompok_nasabah` |
+| mpl_hubungan_nasabah | Mapplet | mapplet `mpl_hubungan_nasabah` |
+| mpl_negara | Mapplet | mapplet `mpl_negara` |
+| mpl_recover_lagi | Mapplet | mapplet `mpl_recover_lagi` |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | O_MAINCUS | string(255) | 'IIF(SRC_SYSTEM='CORE BANKING', IIF(ISNULL(MAINCUS),CIF,MAINCUS),MAINCUS)' |
-| Expression | O_LAST_UPDATE_DATE | date/time(29) | 'ADD_TO_DATE(LAST_UPDATE_DATE, 'SS', 1)' |
-| Expression | PENDIDIKAN | string(255) | 'PENDIDIKAN' |
-| Expression | RISK_PROFILE | string(255) | 'RISK_PROFILE' |
-| Expression | AGAMA | string(255) | 'AGAMA' |
-| Expression | STATUS_PERKAWINAN | string(50) | 'STATUS_PERKAWINAN' |
-| Expression | STATUS_PERNIKAHAN_BO | string(50) | 'STATUS_PERNIKAHAN_BO' |
-| Expression | CONSENT_NASABAH | string(255) | 'CONSENT_NASABAH' |
-| Expression | PROVINSI | string(255) | 'PROVINSI' |
-| Expression | KABUPATEN | string(255) | 'KABUPATEN' |
-| Expression | JENIS_IDENTITAS | string(255) | 'JENIS_IDENTITAS' |
-| Expression | JENIS_IDENTITAS_BO | string(255) | 'JENIS_IDENTITAS_BO' |
-| Expression | JENIS_IDENTITAS_PENGURUS | string(255) | 'JENIS_IDENTITAS_PENGURUS' |
-| Expression | STATUS_PEKERJAAN | string(255) | 'STATUS_PEKERJAAN' |
-| Expression | JABATAN_PENGURUS | string(255) | 'JABATAN_PENGURUS' |
-| Expression | NAMA_PENGURUS | string(255) | 'NAMA_PENGURUS' |
-| Expression | KELOMPOK_NASABAH | string(255) | 'KELOMPOK_NASABAH' |
-| Expression | HUBUNGAN_NASABAH_DENGAN_BANK | string(255) | 'HUBUNGAN_NASABAH_DENGAN_BANK' |
-| Expression | NEGARA | string(255) | 'NEGARA' |
-| Expression | NEGARA_1 | string(255) | 'NEGARA_1' |
-| Expression | WARGA_NEGARA | string(255) | 'WARGA_NEGARA' |
-| Expression | KEWARGANEGARAAN_BO | string(255) | 'KEWARGANEGARAAN_BO' |
-| Expression | NEGARA_PENGURUS | string(255) | 'NEGARA_PENGURUS' |
+| Expression | O_MAINCUS | string(255) | `IIF(SRC_SYSTEM='CORE BANKING', IIF(ISNULL(MAINCUS),CIF,MAINCUS),MAINCUS)` |
+| Expression | O_LAST_UPDATE_DATE | date/time(29) | `ADD_TO_DATE(LAST_UPDATE_DATE, 'SS', 1)` |
+| Expression | PENDIDIKAN | string(255) | `PENDIDIKAN` |
+| Expression | RISK_PROFILE | string(255) | `RISK_PROFILE` |
+| Expression | AGAMA | string(255) | `AGAMA` |
+| Expression | STATUS_PERKAWINAN | string(50) | `STATUS_PERKAWINAN` |
+| Expression | STATUS_PERNIKAHAN_BO | string(50) | `STATUS_PERNIKAHAN_BO` |
+| Expression | CONSENT_NASABAH | string(255) | `CONSENT_NASABAH` |
+| Expression | PROVINSI | string(255) | `PROVINSI` |
+| Expression | KABUPATEN | string(255) | `KABUPATEN` |
+| Expression | JENIS_IDENTITAS | string(255) | `JENIS_IDENTITAS` |
+| Expression | JENIS_IDENTITAS_BO | string(255) | `JENIS_IDENTITAS_BO` |
+| Expression | JENIS_IDENTITAS_PENGURUS | string(255) | `JENIS_IDENTITAS_PENGURUS` |
+| Expression | STATUS_PEKERJAAN | string(255) | `STATUS_PEKERJAAN` |
+| Expression | JABATAN_PENGURUS | string(255) | `JABATAN_PENGURUS` |
+| Expression | NAMA_PENGURUS | string(255) | `NAMA_PENGURUS` |
+| Expression | KELOMPOK_NASABAH | string(255) | `KELOMPOK_NASABAH` |
+| Expression | HUBUNGAN_NASABAH_DENGAN_BANK | string(255) | `HUBUNGAN_NASABAH_DENGAN_BANK` |
+| Expression | NEGARA | string(255) | `NEGARA` |
+| Expression | NEGARA_1 | string(255) | `NEGARA_1` |
+| Expression | WARGA_NEGARA | string(255) | `WARGA_NEGARA` |
+| Expression | KEWARGANEGARAAN_BO | string(255) | `KEWARGANEGARAAN_BO` |
+| Expression | NEGARA_PENGURUS | string(255) | `NEGARA_PENGURUS` |
 
 ## Target `CUSTOMER_ALL`
 
@@ -254,8 +254,8 @@ DB columns: 115, mapped: 114, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-09 | Medium | NOT NULL ROWID_OBJECT is not mapped in 94 targets |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-10 | Medium | NOT NULL ROWID_OBJECT is not mapped in 79 targets (94 mapping/target pairs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

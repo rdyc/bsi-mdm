@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ref_guarantor_code |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_C_BO_GUARANTOR_CODE | Source | 'C_BO_GUARANTOR_CODE' @ CMX_ORS, 24 ports; filter '"C_BO_GUARANTOR_CODE"."HUB_STATE_IND" = 1' |
-| Write_C_BO_GUARANTOR_CODE_DQ | Target | 'C_BO_GUARANTOR_CODE_DQ' @ Stg_Connection; load=Normal; truncate |
+| Read_C_BO_GUARANTOR_CODE | Source | `C_BO_GUARANTOR_CODE` @ CMX_ORS, 24 ports; filter `"C_BO_GUARANTOR_CODE"."HUB_STATE_IND" = 1` |
+| Write_C_BO_GUARANTOR_CODE_DQ | Target | `C_BO_GUARANTOR_CODE_DQ` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `C_BO_GUARANTOR_CODE_DQ`
 

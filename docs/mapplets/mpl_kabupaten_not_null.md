@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kabupaten_not_null |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,13 +46,31 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | KABUPATEN | 'UPPER(REPLACESTR(1,LTRIM(REG_REPLACE(O_KABUPATEN, '[;\\|]', '')),'KAB.', 'KABUPATEN '))' |
+| Expression | KABUPATEN | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+UPPER(
+    REPLACESTR(
+        1,
+        LTRIM(REG_REPLACE(O_KABUPATEN, '[;|]', '')),
+        'KAB.',
+        'KABUPATEN '
+    )
+)
+```
+
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| KABUPATEN | (from mapplet input ports) | Expression.KABUPATEN = UPPER(REPLACESTR(1,LTRIM(REG_REPLACE(O_KABUPATEN, '[;\\|]', '')),'KAB.', 'KABUPATEN ')); Standardizer1.O_KABUPATEN <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:uNxPIeMvEfG7Bjwn97Umgw; Standardizer.O_KABUPATEN <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:nLGjzbVzEfG7z-AauAse1A |
+| KABUPATEN | (from mapplet input ports) | Expression.KABUPATEN = UPPER(REPLACESTR(1,LTRIM(REG_REPLACE(O_KABUPATEN, '[;\|]', '')),'KAB.', 'KABUPATEN ')); Standardizer1.O_KABUPATEN <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:uNxPIeMvEfG7Bjwn97Umgw; Standardizer.O_KABUPATEN <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:nLGjzbVzEfG7z-AauAse1A |
 
 ---
 _MDM_BSI-MPL-mpl_kabupaten_not_null | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_alamat_last |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -45,7 +45,7 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 5 output expressions |
-| Lookup_Reference_Alamat_Gabungan | Lookup | 'Reference_Alamat_Indonesia' @ Ref_Connection; cond 'Field1 = KODE_POS1'; multi-match=returnAny; persistent cache=false |
+| Lookup_Reference_Alamat_Gabungan | Lookup | `Reference_Alamat_Indonesia` @ Ref_Connection; cond `Field1 = KODE_POS1`; multi-match=returnAny; persistent cache=false |
 | Expression1 | Expression | 4 output expressions |
 | Standardizer | TokenStandardiser | Standardizer1: O_PROVINSI -> O_PROVINSI via Reference_Provinsi |
 | Expression2 | Expression | 2 output expressions |
@@ -54,17 +54,17 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | KODE_POS | 'KODE_POS' |
-| Expression | ALAMAT | 'ALAMAT' |
-| Expression | KECAMATAN | 'KECAMATAN' |
-| Expression | KABUPATEN | 'KABUPATEN' |
-| Expression | PROVINSI | 'PROVINSI' |
-| Expression1 | O_KODEPOS | 'IIF(ISNULL(KODEPOS), KODE_POS1, KODEPOS)' |
-| Expression1 | O_PROVINSI | 'IIF(ISNULL(PROVINSI), PROVINSI1, PROVINSI)' |
-| Expression1 | O_KABUPATEN | 'IIF(ISNULL(KABUPATEN), KABUPATEN1, KABUPATEN)' |
-| Expression1 | O_KECAMATAN | 'IIF(ISNULL(KECAMATAN), KECAMATAN1, KECAMATAN)' |
-| Expression2 | O_PROVINSI | 'O_PROVINSI' |
-| Expression2 | PROVINSI | 'REG_REPLACE(O_PROVINSI, '[;\\|]','')' |
+| Expression | KODE_POS | `KODE_POS` |
+| Expression | ALAMAT | `ALAMAT` |
+| Expression | KECAMATAN | `KECAMATAN` |
+| Expression | KABUPATEN | `KABUPATEN` |
+| Expression | PROVINSI | `PROVINSI` |
+| Expression1 | O_KODEPOS | `IIF(ISNULL(KODEPOS), KODE_POS1, KODEPOS)` |
+| Expression1 | O_PROVINSI | `IIF(ISNULL(PROVINSI), PROVINSI1, PROVINSI)` |
+| Expression1 | O_KABUPATEN | `IIF(ISNULL(KABUPATEN), KABUPATEN1, KABUPATEN)` |
+| Expression1 | O_KECAMATAN | `IIF(ISNULL(KECAMATAN), KECAMATAN1, KECAMATAN)` |
+| Expression2 | O_PROVINSI | `O_PROVINSI` |
+| Expression2 | PROVINSI | `REG_REPLACE(O_PROVINSI, '[;\|]','')` |
 
 ## Output lineage
 

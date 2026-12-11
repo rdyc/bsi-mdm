@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_consent_nasabah |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,39 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | CONSENT_NASABAH | 'CONSENT_NASABAH' |
-| Expression | O_CONSENT_NASABAH | 'IIF(SRC_SYSTEM = 'EXA', NULL,IIF(IN(CONSENT_NASABAH,'MEMBERIKAN DAN/ATAU MENYEBARL','MENERIMA INFORMASI PROGRAM/PR'),REG_REPLACE(REG_REPLACE(CONSENT_NASABAH, 'MEMBERIKAN DAN/ATAU MENYEBARL', 'MEMBERIKAN DAN/ATAU MENYEBARLUASKAN DATA PRIBADI'), 'MENERIMA INFORMASI PROGRAM/PR', 'MENERIMA INFORMASI PROGRAM/PRODUK BANK'),CONSENT_NASABAH))' |
+| Expression | CONSENT_NASABAH | `CONSENT_NASABAH` |
+| Expression | O_CONSENT_NASABAH | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    SRC_SYSTEM = 'EXA',
+    NULL,
+    IIF(
+        IN(
+            CONSENT_NASABAH,
+            'MEMBERIKAN DAN/ATAU MENYEBARL',
+            'MENERIMA INFORMASI PROGRAM/PR'
+        ),
+        REG_REPLACE(
+            REG_REPLACE(
+                CONSENT_NASABAH,
+                'MEMBERIKAN DAN/ATAU MENYEBARL',
+                'MEMBERIKAN DAN/ATAU MENYEBARLUASKAN DATA PRIBADI'
+            ),
+            'MENERIMA INFORMASI PROGRAM/PR',
+            'MENERIMA INFORMASI PROGRAM/PRODUK BANK'
+        ),
+        CONSENT_NASABAH
+    )
+)
+```
+
 
 ## Output lineage
 

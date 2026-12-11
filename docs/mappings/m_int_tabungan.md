@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_tabungan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -47,12 +47,12 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 1 output expressions |
-| Write_REPL_TAB_ACCOUNT | Target | 'REPL_TAB_ACCOUNT' @ Stg_Connection; load=Normal; truncate |
+| Write_REPL_TAB_ACCOUNT | Target | `REPL_TAB_ACCOUNT` @ Stg_Connection; load=Normal; truncate |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_DS_ACCOUNT_SHORT_CLONE | Source | 'VW_DS_ACCOUNT_SHORT_CLONE' @ Stg_Connection, 6 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_DS_ACCOUNT_SHORT_CLONE | Source | `VW_DS_ACCOUNT_SHORT_CLONE` @ Stg_Connection, 6 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -76,12 +76,12 @@ DATE_TIME>$P_UPDATED_AT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''1D'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''Account'' |
-| Expression1 | TABLE_NAME | string(255) | ''DS_ACCOUNT_SHORT'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'1D'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'Account'` |
+| Expression1 | TABLE_NAME | string(255) | `'DS_ACCOUNT_SHORT'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_TAB_ACCOUNT`
 

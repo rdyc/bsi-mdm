@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_tgl_expired_id_yyyymmdd |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,32 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah = 'R' AND ( UPPER(Jenis_Pekerjaan) = 'PELAJAR/MAHASISWA' OR UPPER(Jenis_Pekerjaan) = 'IBU RUMAH TANGGA' OR UPPER(Jenis_Pekerjaan) = 'ORANG TANPA PEKERJAAN' ) , IIF( UPPER(Jenis_Identitas_BO) = 'PASSPORT' AND ( ISNULL(TGL_EXPIRED_ID_YYYYMMDD) =0 ), 'TRUE','FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah = 'R'
+    AND (
+        UPPER(Jenis_Pekerjaan) = 'PELAJAR/MAHASISWA'
+        OR UPPER(Jenis_Pekerjaan) = 'IBU RUMAH TANGGA'
+        OR UPPER(Jenis_Pekerjaan) = 'ORANG TANPA PEKERJAAN'
+    ),
+    IIF(
+        UPPER(Jenis_Identitas_BO) = 'PASSPORT'
+        AND (ISNULL(TGL_EXPIRED_ID_YYYYMMDD) =0),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

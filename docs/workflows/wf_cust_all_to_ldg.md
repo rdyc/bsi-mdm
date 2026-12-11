@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_cust_all_to_ldg |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Independent, App_Main_Process |
 | Tasks | Start 1, End 1, ParallelAndGateway 1, Mapping 16, ExclusiveGateway 1, Assignment 1 |
 | Sequence flows | 33 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | (not set) |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 16 / 0 |
 
 ## Flow
 
@@ -107,24 +117,170 @@ flowchart TD
 | Start_Event | Start |  |
 | End_Event | End |  |
 | Inclusive_Gateway | ParallelAndGateway |  |
-| m_cust_all_to_ldg_appik | Mapping | runs mapping 'm_cust_all_to_ldg_appik' |
-| m_cust_all_to_ldg_bsi_smart | Mapping | runs mapping 'm_cust_all_to_ldg_bsi_smart' |
-| m_cust_all_to_ldg_byond | Mapping | runs mapping 'm_cust_all_to_ldg_byond' |
-| m_cust_all_to_ldg_core_banking | Mapping | runs mapping 'm_cust_all_to_ldg_core_banking' |
-| m_cust_all_to_ldg_deposito | Mapping | runs mapping 'm_cust_all_to_ldg_deposito' |
-| m_cust_all_to_ldg_exa | Mapping | runs mapping 'm_cust_all_to_ldg_exa' |
-| m_cust_all_to_ldg_hc | Mapping | runs mapping 'm_cust_all_to_ldg_hc' |
-| m_cust_all_to_ldg_jfast | Mapping | runs mapping 'm_cust_all_to_ldg_jfast' |
-| m_cust_all_to_ldg_nos | Mapping | runs mapping 'm_cust_all_to_ldg_nos' |
-| m_cust_all_to_ldg_nos_medina | Mapping | runs mapping 'm_cust_all_to_ldg_nos_medina' |
-| m_cust_all_to_ldg_pmbyn | Mapping | runs mapping 'm_cust_all_to_ldg_pmbyn' |
-| m_cust_all_to_ldg_supercif | Mapping | runs mapping 'm_cust_all_to_ldg_supercif' |
-| m_cust_all_to_ldg_tabungan | Mapping | runs mapping 'm_cust_all_to_ldg_tabungan' |
-| m_cust_all_to_ldg_wise | Mapping | runs mapping 'm_cust_all_to_ldg_wise' |
+| m_cust_all_to_ldg_appik | Mapping | runs mapping `m_cust_all_to_ldg_appik` |
+| m_cust_all_to_ldg_bsi_smart | Mapping | runs mapping `m_cust_all_to_ldg_bsi_smart` |
+| m_cust_all_to_ldg_byond | Mapping | runs mapping `m_cust_all_to_ldg_byond` |
+| m_cust_all_to_ldg_core_banking | Mapping | runs mapping `m_cust_all_to_ldg_core_banking` |
+| m_cust_all_to_ldg_deposito | Mapping | runs mapping `m_cust_all_to_ldg_deposito` |
+| m_cust_all_to_ldg_exa | Mapping | runs mapping `m_cust_all_to_ldg_exa` |
+| m_cust_all_to_ldg_hc | Mapping | runs mapping `m_cust_all_to_ldg_hc` |
+| m_cust_all_to_ldg_jfast | Mapping | runs mapping `m_cust_all_to_ldg_jfast` |
+| m_cust_all_to_ldg_nos | Mapping | runs mapping `m_cust_all_to_ldg_nos` |
+| m_cust_all_to_ldg_nos_medina | Mapping | runs mapping `m_cust_all_to_ldg_nos_medina` |
+| m_cust_all_to_ldg_pmbyn | Mapping | runs mapping `m_cust_all_to_ldg_pmbyn` |
+| m_cust_all_to_ldg_supercif | Mapping | runs mapping `m_cust_all_to_ldg_supercif` |
+| m_cust_all_to_ldg_tabungan | Mapping | runs mapping `m_cust_all_to_ldg_tabungan` |
+| m_cust_all_to_ldg_wise | Mapping | runs mapping `m_cust_all_to_ldg_wise` |
 | Exclusive_Gateway | ExclusiveGateway |  |
-| at_get_status | Assignment | 'DECODE($var:v_status_1,0,'m_cust_all FAILED','m_cust_all SUCCESS')\\|\\|';'\\|\\|DECODE($var:v_status_6,0,'m_cust_all_to_ldg_nos_medina FAILED','m_cust_all_to_ldg_nos_medina SUCCESS')\\|\\|';'\\|\\|DECODE($var:v_status_7,0,'m_cust_all_to_ldg_nos FAILED','m_cust_all_to_ldg_nos SUCCESS')\\|\\|';'\\|\\|DECODE($var...' |
-| m_write_status | Mapping | runs mapping 'm_write_status' |
-| m_cust_all | Mapping | runs mapping 'm_cust_all' |
+| at_get_status | Assignment | see **E1** below |
+| m_write_status | Mapping | runs mapping `m_write_status` |
+| m_cust_all | Mapping | runs mapping `m_cust_all` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+DECODE($var:v_status_1, 0, 'm_cust_all FAILED', 'm_cust_all SUCCESS')
+|| ';'
+|| DECODE(
+    $var:v_status_6,
+    0,
+    'm_cust_all_to_ldg_nos_medina FAILED',
+    'm_cust_all_to_ldg_nos_medina SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_7,
+    0,
+    'm_cust_all_to_ldg_nos FAILED',
+    'm_cust_all_to_ldg_nos SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_8,
+    0,
+    'm_cust_all_to_ldg_jfast FAILED',
+    'm_cust_all_to_ldg_jfast SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_9,
+    0,
+    'm_cust_all_to_ldg_hc FAILED',
+    'm_cust_all_to_ldg_hc SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_10,
+    0,
+    'm_cust_all_to_ldg_exa FAILED',
+    'm_cust_all_to_ldg_exa SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_11,
+    0,
+    'm_cust_all_to_ldg_deposito FAILED',
+    'm_cust_all_to_ldg_deposito SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_12,
+    0,
+    'm_cust_all_to_ldg_core_banking FAILED',
+    'm_cust_all_to_ldg_core_banking SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_13,
+    0,
+    'm_cust_all_to_ldg_byond FAILED',
+    'm_cust_all_to_ldg_byond SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_14,
+    0,
+    'm_cust_all_to_ldg_bsi_smart FAILED',
+    'm_cust_all_to_ldg_bsi_smart SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_15,
+    0,
+    'm_cust_all_to_ldg_appik FAILED',
+    'm_cust_all_to_ldg_appik SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_5,
+    0,
+    'm_cust_all_to_ldg_pmbyn FAILED',
+    'm_cust_all_to_ldg_pmbyn SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_4,
+    0,
+    'm_cust_all_to_ldg_supercif',
+    'm_cust_all_to_ldg_supercif SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_3,
+    0,
+    'm_cust_all_to_ldg_tabungan FAILED',
+    'm_cust_all_to_ldg_tabungan SUCCESS'
+)
+|| ';'
+|| DECODE(
+    $var:v_status_2,
+    0,
+    'm_cust_all_to_ldg_wise FAILED',
+    'm_cust_all_to_ldg_wise SUCCESS'
+)
+```
+
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 16 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 16 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| m_cust_all_to_ldg_appik and 15 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_cust_all_to_ldg_appik | output | taskStatus | v_status_15 | taskStatus |
+| m_cust_all_to_ldg_bsi_smart | output | taskStatus | v_status_14 | taskStatus |
+| m_cust_all_to_ldg_byond | output | taskStatus | v_status_13 | taskStatus |
+| m_cust_all_to_ldg_core_banking | output | taskStatus | v_status_12 | taskStatus |
+| m_cust_all_to_ldg_deposito | output | taskStatus | v_status_11 | taskStatus |
+| m_cust_all_to_ldg_exa | output | taskStatus | v_status_10 | taskStatus |
+| m_cust_all_to_ldg_hc | output | taskStatus | v_status_9 | taskStatus |
+| m_cust_all_to_ldg_jfast | output | taskStatus | v_status_8 | taskStatus |
+| m_cust_all_to_ldg_nos | output | taskStatus | v_status_7 | taskStatus |
+| m_cust_all_to_ldg_nos_medina | output | taskStatus | v_status_6 | taskStatus |
+| m_cust_all_to_ldg_pmbyn | output | taskStatus | v_status_5 | taskStatus |
+| m_cust_all_to_ldg_supercif | output | taskStatus | v_status_4 | taskStatus |
+| m_cust_all_to_ldg_tabungan | output | taskStatus | v_status_3 | taskStatus |
+| m_cust_all_to_ldg_wise | output | taskStatus | v_status_2 | taskStatus |
+| at_get_status | output | ExpressionName | v_status | expression |
+| m_write_status | input | p_id | ${var:seedContainer/WF_SYS_InstanceID} | Variable |
+| m_write_status | input | p_workflow_name | ${var:seedContainer/WF_SYS_WorkflowName} | Variable |
+| m_write_status | input | p_start_date | ${var:seedContainer/WF_SYS_StartTime} | Variable |
+| m_write_status | input | p_status | ${var:v_status} | Variable |
+| m_cust_all | output | taskStatus | v_status_1 | taskStatus |
 
 ## Sequence flows
 
@@ -163,6 +319,14 @@ flowchart TD
 | at_get_status | m_write_status |  |  |
 | m_write_status | End_Event |  |  |
 | m_cust_all | Inclusive_Gateway |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-37 | Low | Recovery is not enabled on 16 of 49 workflows |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_cust_all_to_ldg | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

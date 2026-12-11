@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_get_last_update_date_ms |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_TABLE_REFRESH_CONTROL | Source | 'TABLE_REFRESH_CONTROL' @ Stg_Connection, 5 ports; **SQL override** (SEMI); filter '"TABLE_REFRESH_CONTROL"."ID"=$p_id' |
-| Filter | Filter | 'ID=$p_id' |
+| Read_TABLE_REFRESH_CONTROL | Source | `TABLE_REFRESH_CONTROL` @ Stg_Connection, 5 ports; **SQL override** (SEMI); filter `"TABLE_REFRESH_CONTROL"."ID"=$p_id` |
+| Filter | Filter | `ID=$p_id` |
 | Expression1 | Expression | 1 output expressions |
-| Write_LAST_UPDATE_WISE | Target | 'LAST_UPDATE_WISE' @ FLAT_FILE; load=None |
+| Write_LAST_UPDATE_WISE | Target | `LAST_UPDATE_WISE` @ FLAT_FILE; load=None |
 
 ## Source SQL overrides
 
@@ -63,7 +63,7 @@ FROM "TABLE_REFRESH_CONTROL"
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression1 | O_LAST_UPDATE_DATE_INT | string(19) | 'TO_CHAR(LAST_UPDATE_DATE,'YYYYMMDDHH24MISSMS')' |
+| Expression1 | O_LAST_UPDATE_DATE_INT | string(19) | `TO_CHAR(LAST_UPDATE_DATE,'YYYYMMDDHH24MISSMS')` |
 
 ## Target `LAST_UPDATE_WISE`
 

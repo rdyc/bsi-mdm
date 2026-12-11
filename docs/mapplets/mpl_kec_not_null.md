@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kec_not_null |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -52,9 +52,27 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_KECAMATAN | 'LTRIM(REPLACESTR(1,REPLACESTR(1,REG_REPLACE(KECAMATAN, '[;\\|]', ''),'KECAMATAN', ''), 'KOT.', 'KOTA'))' |
-| Expression1 | O_KECAMATAN | 'UPPER(KECAMATAN)' |
-| Expression2 | O_KECAMATAN | 'UPPER(KECAMATAN)' |
+| Expression | O_KECAMATAN | see **E1** below |
+| Expression1 | O_KECAMATAN | `UPPER(KECAMATAN)` |
+| Expression2 | O_KECAMATAN | `UPPER(KECAMATAN)` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+LTRIM(
+    REPLACESTR(
+        1,
+        REPLACESTR(1, REG_REPLACE(KECAMATAN, '[;|]', ''), 'KECAMATAN', ''),
+        'KOT.',
+        'KOTA'
+    )
+)
+```
+
 
 ## Output lineage
 

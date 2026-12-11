@@ -16,7 +16,8 @@ Options
 Relative paths are taken from the folder you run the command in. The Markdown step deletes every *.md in --out and in its
 mappings/, mapplets/ and workflows/ subfolders, so use a folder that is only for this output.
 
-Steps: extract -> findings -> gen_docs -> report_pdf.
+Steps: extract -> findings -> gen_docs -> report_pdf -> check_sync.
+check_sync compares the counts in README.md, docs/ and the workbook with the model and stops with a list of stale values.
 Needs Python 3 with openpyxl. The PDF step needs Edge, Chrome or Chromium (set BROWSER_BIN to use a specific one).
 """
 import argparse, os, subprocess, sys, time
@@ -85,7 +86,7 @@ def main():
     print('Output: %s' % out)
     print('Dictionaries: %s' % dic)
 
-    total = 3 + (0 if a.no_pdf else 1) + (1 if a.verify else 0)
+    total = 4 + (0 if a.no_pdf else 1) + (1 if a.verify else 0)
     t0 = time.time(); n = 0
     n += 1; step(n, total, 'Extract model from the XML', 'extract.py', xml, MODEL)
     n += 1; step(n, total, 'Run the findings rules', 'findings.py', MODEL, FIND, dic)
@@ -94,6 +95,8 @@ def main():
         n += 1; step(n, total, 'Write the PDF report', 'report_pdf.py', MODEL, FIND, xml, pdf)
     if a.verify:
         n += 1; step(n, total, 'Spot-check against the raw XML', 'verify_raw.py', xml, out)
+    # last: compare README.md, docs/ and the workbook with the model. A mismatch means a hand-written number is stale.
+    n += 1; step(n, total, 'Check that the documents agree with the model', 'check_sync.py', MODEL, FIND, out, os.path.join(HERE, 'README.md'), xml)
     print('\nAll done in %.0f s. Output: %s' % (time.time() - t0, out))
     print('Reminder: some sentences in the scripts contain fixed numbers; see README.md "After a new export".')
 

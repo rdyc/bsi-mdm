@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_kodepos |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,47 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_nasabah = 'R', IIF( ISNULL(Kodepos) = 0 AND LENGTH(Kodepos) = 5 AND REG_MATCH(Kodepos, '^[0-9]{5}$') AND NOT REG_MATCH(Kodepos, '^(.)\1{4}$'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
-| Expression | Output_Lama | 'IIF( Tipe_nasabah = 'R', IIF( ISNULL(Kodepos) = 0 AND LENGTH(Kodepos) = 5 AND REG_MATCH(Kodepos, '^[0-9]{5}$') AND NOT REG_MATCH(Kodepos, '^(.)\1{4}$'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_nasabah = 'R',
+    IIF(
+        ISNULL(Kodepos) = 0
+        AND LENGTH(Kodepos) = 5
+        AND REG_MATCH(Kodepos, '^[0-9]{5}$')
+        AND NOT REG_MATCH(Kodepos, '^(.)\1{4}$'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    Tipe_nasabah = 'R',
+    IIF(
+        ISNULL(Kodepos) = 0
+        AND LENGTH(Kodepos) = 5
+        AND REG_MATCH(Kodepos, '^[0-9]{5}$')
+        AND NOT REG_MATCH(Kodepos, '^(.)\1{4}$'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

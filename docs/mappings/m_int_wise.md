@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_wise |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -63,23 +63,46 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 2 output expressions |
-| Read_V_REPL_WISE_CLONE | Source | 'V_REPL_WISE_CLONE' @ Stg_Connection, 102 ports |
-| Lookup_TBL_KELURAHAN | Lookup | 'TBL_KELURAHAN' @ WISE_GRIYA; cond 'ID_KELURAHAN = DESA_KELURAHAN'; multi-match=returnAny; persistent cache=false |
-| Write_REPL_WISE | Target | 'REPL_WISE' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_wise','m_int_wise', 'IN PROGRESS');' |
-| Lookup_TBL_KECAMATAN | Lookup | 'TBL_KECAMATAN' @ WISE_GRIYA; cond 'KODE_KECAMATAN = KECAMATAN'; multi-match=returnAny; persistent cache=false |
-| Lookup_TBL_PROVINSI | Lookup | 'TBL_PROVINSI' @ WISE_GRIYA; cond 'KODE_PROVINSI = PROVINSI'; multi-match=returnAny; persistent cache=false |
-| Lookup_TBL_KABUPATEN | Lookup | 'TBL_KABUPATEN' @ WISE_GRIYA; cond 'KODE_KABUPATEN = KABUPATEN'; multi-match=returnAny; persistent cache=false |
-| Lookup_JENIS_KELAMIN | Lookup | 'TBL_LOOKUP' @ WISE_GRIYA; cond 'LOOKUP_VALUE = JENIS_KELAMIN'; multi-match=returnAny; persistent cache=false |
-| Lookup_JENIS_PEKERJAAN_MITRAGUNA | Lookup | 'TBL_LOOKUP' @ WISE_GRIYA; cond 'LOOKUP_VALUE = JENIS_PEKERJAAN'; multi-match=returnAny; persistent cache=false |
-| Lookup_JENIS_PEKERJAAN_GRIYA | Lookup | 'TBL_LOOKUP' @ WISE_GRIYA; cond 'LOOKUP_VALUE = JENIS_PEKERJAAN'; multi-match=returnAny; persistent cache=false |
-| Lookup_JENIS_PEKERJAAN_PENSIUN | Lookup | 'TBL_LOOKUP' @ WISE_GRIYA; cond 'LOOKUP_VALUE = JENIS_PEKERJAAN'; multi-match=returnAny; persistent cache=false |
+| Read_V_REPL_WISE_CLONE | Source | `V_REPL_WISE_CLONE` @ Stg_Connection, 102 ports |
+| Lookup_TBL_KELURAHAN | Lookup | `TBL_KELURAHAN` @ WISE_GRIYA; cond `ID_KELURAHAN = DESA_KELURAHAN`; multi-match=returnAny; persistent cache=false |
+| Write_REPL_WISE | Target | `REPL_WISE` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_wise','m_int_wise', 'IN PROGRESS');` |
+| Lookup_TBL_KECAMATAN | Lookup | `TBL_KECAMATAN` @ WISE_GRIYA; cond `KODE_KECAMATAN = KECAMATAN`; multi-match=returnAny; persistent cache=false |
+| Lookup_TBL_PROVINSI | Lookup | `TBL_PROVINSI` @ WISE_GRIYA; cond `KODE_PROVINSI = PROVINSI`; multi-match=returnAny; persistent cache=false |
+| Lookup_TBL_KABUPATEN | Lookup | `TBL_KABUPATEN` @ WISE_GRIYA; cond `KODE_KABUPATEN = KABUPATEN`; multi-match=returnAny; persistent cache=false |
+| Lookup_JENIS_KELAMIN | Lookup | `TBL_LOOKUP` @ WISE_GRIYA; cond `LOOKUP_VALUE = JENIS_KELAMIN`; multi-match=returnAny; persistent cache=false |
+| Lookup_JENIS_PEKERJAAN_MITRAGUNA | Lookup | `TBL_LOOKUP` @ WISE_GRIYA; cond `LOOKUP_VALUE = JENIS_PEKERJAAN`; multi-match=returnAny; persistent cache=false |
+| Lookup_JENIS_PEKERJAAN_GRIYA | Lookup | `TBL_LOOKUP` @ WISE_GRIYA; cond `LOOKUP_VALUE = JENIS_PEKERJAAN`; multi-match=returnAny; persistent cache=false |
+| Lookup_JENIS_PEKERJAAN_PENSIUN | Lookup | `TBL_LOOKUP` @ WISE_GRIYA; cond `LOOKUP_VALUE = JENIS_PEKERJAAN`; multi-match=returnAny; persistent cache=false |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression | O_JENIS_PEKERJAAN | string(255) | 'IIF(IN(JENIS_PRODUK, 'MITRAGUNA','BSM MITRAGUNA'), LOOKUP_LABEL_MITRAGUNA, IIF(IN(JENIS_PRODUK, 'BSM GRIYA' ,'GRIYA'), LOOKUP_LABEL_GRIYA, IIF(IN(JENIS_PRODUK , 'BSM PENSIUN','PENSIUN'), LOOKUP_LABEL_PENSIUN, JENIS_PEKERJAAN ) ) )' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression | O_JENIS_PEKERJAAN | string(255) | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    IN(JENIS_PRODUK, 'MITRAGUNA', 'BSM MITRAGUNA'),
+    LOOKUP_LABEL_MITRAGUNA,
+    IIF(
+        IN(JENIS_PRODUK, 'BSM GRIYA', 'GRIYA'),
+        LOOKUP_LABEL_GRIYA,
+        IIF(
+            IN(JENIS_PRODUK, 'BSM PENSIUN', 'PENSIUN'),
+            LOOKUP_LABEL_PENSIUN,
+            JENIS_PEKERJAAN
+        )
+    )
+)
+```
+
 
 ## Target `REPL_WISE`
 
@@ -196,8 +219,8 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-12 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-13 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

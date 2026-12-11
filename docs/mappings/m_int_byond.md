@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_byond |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,13 +46,13 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_OPEN_ACCOUNT_USER | Source | 'OPEN_ACCOUNT_USER' @ BYOND, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_BYOND | Target | 'REPL_BYOND' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_byond','m_int_byond', 'IN PROGRESS')...' |
+| Read_OPEN_ACCOUNT_USER | Source | `OPEN_ACCOUNT_USER` @ BYOND, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_BYOND | Target | `REPL_BYOND` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_byond','m_int_byond', 'IN PROGRESS')...` |
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 
 ## Source SQL overrides
 
@@ -201,12 +201,12 @@ WHERE A.CIF IS NOT NULL
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''12'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''BYOND'' |
-| Expression1 | TABLE_NAME | string(255) | ''OPEN_ACCOUNT_USER'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'12'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'BYOND'` |
+| Expression1 | TABLE_NAME | string(255) | `'OPEN_ACCOUNT_USER'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_BYOND`
 
@@ -337,7 +337,7 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

@@ -1,0 +1,29 @@
+def cell(c):
+    """Table cell text: one line, a single level of | escaping, backticks kept so code spans survive."""
+    if c is None: return ''
+    t = re.sub(r'\s+', ' ', str(c)).strip()
+    return re.sub(r'(?<!\\)\|', r'\\|', t)
+
+
+INLINE_MAX = 80
+
+
+def code_ref(expr, blocks, tag):
+    """Cell text for an expression: inline code when short, else a pointer to a code block listed under the table."""
+    flat = re.sub(r'\s+', ' ', expr or '').strip()
+    if not flat: return ''
+    if len(flat) <= INLINE_MAX: return '`%s`' % flat.replace('`', "'")
+    n = len(blocks) + 1
+    blocks.append(('%s%d' % (tag, n), expr))
+    return 'see **%s%d** below' % (tag, n)
+
+
+def code_blocks(L, blocks):
+    """Append the long expressions as fenced code blocks, laid out over several lines."""
+    if not blocks: return
+    L.append('\n### Long expressions\n')
+    L.append('Expressions over %d characters are shown here with line breaks added. Only whitespace outside quoted text was changed.\n' % INLINE_MAX)
+    for tag, expr in blocks:
+        L.append('**%s**\n\n```sql\n%s\n```\n' % (tag, exprfmt.format_expr(expr).replace('```', "'''")))
+
+

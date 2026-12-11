@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_jenis_pekerjaan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,15 +37,51 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Lookup_C_BO_JOBTITLE | Lookup | 'C_BO_JOBTITLE' @ CMX_ORS; cond 'DESCRIPTION = Jenis_Pekerjaan'; multi-match=returnAny; persistent cache=true |
+| Lookup_C_BO_JOBTITLE | Lookup | `C_BO_JOBTITLE` @ CMX_ORS; cond `DESCRIPTION = Jenis_Pekerjaan`; multi-match=returnAny; persistent cache=true |
 | Expression | Expression | 2 output expressions |
 
 ## Expressions
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF ( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R' , IIF ( INSTR( UPPER(LTRIM(RTRIM(Jenis_Identitas))) , 'NOMOR INDU')=0 AND ISNULL(Jenis_Pekerjaan) = 0 AND UPPER(LTRIM(RTRIM(Jenis_Pekerjaan))) <> 'LAINNYA' , 'TRUE', 'FALSE') , 'OTHERS')' |
-| Expression | Output_lama | 'IIF ( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R', IIF( INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0 AND ISNULL(Jenis_Pekerjaan)=0, 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF (
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF (
+        INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU')=0
+        AND ISNULL(Jenis_Pekerjaan) = 0
+        AND UPPER(LTRIM(RTRIM(Jenis_Pekerjaan))) <> 'LAINNYA',
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF (
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF(
+        INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0
+        AND ISNULL(Jenis_Pekerjaan)=0,
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 
@@ -58,7 +94,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-22 | Low | Persistent lookup cache on CMX_ORS reference tables |
+| F-26 | Low | Persistent lookup cache on CMX_ORS reference tables |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

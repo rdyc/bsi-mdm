@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_rec_core_banking |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_REPL_CORE_BANKING1 | Source | 'REPL_CORE_BANKING1' @ Stg_Connection, 107 ports; **SQL override** (SEMI) |
-| Write_REPL_CORE_BANKING_2 | Target | 'REPL_CORE_BANKING_2' @ Stg_Connection; load=Normal; truncate |
+| Read_REPL_CORE_BANKING1 | Source | `REPL_CORE_BANKING1` @ Stg_Connection, 107 ports; **SQL override** (SEMI) |
+| Write_REPL_CORE_BANKING_2 | Target | `REPL_CORE_BANKING_2` @ Stg_Connection; load=Normal; truncate |
 
 ## Source SQL overrides
 
@@ -469,8 +469,8 @@ DB columns: 107, mapped: 107, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-19 | Low | Pushdown optimisation is set on 10 of 285 mappings and not on the rest |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-23 | Low | Pushdown optimisation is set on 10 of 285 mappings and not on the rest |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

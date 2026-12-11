@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_jfast |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -61,15 +61,15 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_APPL_CUST_IND | Source | 'APPL_CUST_IND' @ JFAST, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_JFAST | Target | 'REPL_JFAST' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_jfast','m_int_jfast', 'IN PROGRESS')...' |
-| Read_APPL_CUST_BADAN_USAHA | Source | 'APPL_CUST_IND' @ JFAST, 101 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_APPL_CUST_IND | Source | `APPL_CUST_IND` @ JFAST, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_JFAST | Target | `REPL_JFAST` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_jfast','m_int_jfast', 'IN PROGRESS')...` |
+| Read_APPL_CUST_BADAN_USAHA | Source | `APPL_CUST_IND` @ JFAST, 101 ports; **SQL override** (SEMI) |
 | Aggregator1 | Aggregator | 2 aggregate ports |
 | Expression2 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL1 | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy1 | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL1 | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy1 | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 | Union | Union | 2 input groups + output |
 
 ## Source SQL overrides
@@ -328,17 +328,17 @@ FROM APPL.APPL_CUST_COY, APPL.APPL_MST_CUSTOMER AMC, APPL.APPL
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''16A'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''JFAST_IND'' |
-| Expression1 | TABLE_NAME | string(255) | ''APPL_CUST_IND'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression2 | ID | string(10) | ''16B'' |
-| Expression2 | SRC_SYSTEM | string(255) | ''JFAST_BU'' |
-| Expression2 | TABLE_NAME | string(255) | ''APPL_CUST_COY'' |
-| Expression2 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression2 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'16A'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'JFAST_IND'` |
+| Expression1 | TABLE_NAME | string(255) | `'APPL_CUST_IND'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression2 | ID | string(10) | `'16B'` |
+| Expression2 | SRC_SYSTEM | string(255) | `'JFAST_BU'` |
+| Expression2 | TABLE_NAME | string(255) | `'APPL_CUST_COY'` |
+| Expression2 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression2 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -493,7 +493,7 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-23 | Low | SQL override aliases differ from source port names (positional match is OK, names misleading) |
+| F-27 | Low | SQL override aliases differ from source port names (positional match is OK, names misleading) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

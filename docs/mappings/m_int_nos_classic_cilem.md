@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_nos_classic_cilem |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -61,15 +61,15 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_OSUSR_R41_APLIKASICICILEMAS | Source | 'OSUSR_R41_APLIKASICICILEMAS' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_NOS_CILEM | Target | 'REPL_NOS_CILEM' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_cicil_emas','m_int_nos_classic_c...' |
-| Read_OSUSR_H2G_CILEM_TR_APPLICATION | Source | 'OSUSR_R41_APLIKASICICILEMAS' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_OSUSR_R41_APLIKASICICILEMAS | Source | `OSUSR_R41_APLIKASICICILEMAS` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_NOS_CILEM | Target | `REPL_NOS_CILEM` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_cicil_emas','m_int_nos_classic_c...` |
+| Read_OSUSR_H2G_CILEM_TR_APPLICATION | Source | `OSUSR_R41_APLIKASICICILEMAS` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
 | Aggregator1 | Aggregator | 2 aggregate ports |
 | Expression2 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL1 | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy1 | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL1 | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy1 | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 | Union1 | Union | 2 input groups + output |
 
 ## Source SQL overrides
@@ -315,17 +315,17 @@ SELECT * FROM Q WHERE UPDATE_TIME > CONVERT(DATETIME2,STUFF(STUFF(STUFF($P_UPDAT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''2A'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''NOS Classic Cilem'' |
-| Expression1 | TABLE_NAME | string(255) | ''OSUSR_R41_APLIKASICICILEMAS'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression2 | ID | string(10) | ''2B'' |
-| Expression2 | SRC_SYSTEM | string(255) | ''NOS Classic Cilem'' |
-| Expression2 | TABLE_NAME | string(255) | ''OSUSR_H2G_CILEM_TR_APPLICATION'' |
-| Expression2 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression2 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'2A'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'NOS Classic Cilem'` |
+| Expression1 | TABLE_NAME | string(255) | `'OSUSR_R41_APLIKASICICILEMAS'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression2 | ID | string(10) | `'2B'` |
+| Expression2 | SRC_SYSTEM | string(255) | `'NOS Classic Cilem'` |
+| Expression2 | TABLE_NAME | string(255) | `'OSUSR_H2G_CILEM_TR_APPLICATION'` |
+| Expression2 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression2 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -480,7 +480,7 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-12 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
+| F-13 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

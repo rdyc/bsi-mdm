@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_nos_migol_top_up_rec |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -38,8 +38,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_OSUSR_STE_MGT_TR_CUSTOMER_PROFILE | Source | 'OSUSR_STE_MGT_TR_CUSTOMER_PROFILE' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_NOS_MIGOL_TOPUP | Target | 'REPL_NOS_MIGOL_TOPUP' @ Stg_Connection; load=Normal; truncate |
+| Read_OSUSR_STE_MGT_TR_CUSTOMER_PROFILE | Source | `OSUSR_STE_MGT_TR_CUSTOMER_PROFILE` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_NOS_MIGOL_TOPUP | Target | `REPL_NOS_MIGOL_TOPUP` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 1 output expressions |
 
 ## Source SQL overrides
@@ -165,7 +165,7 @@ WHERE CIF IS NOT NULL
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_NOS_MIGOL_TOPUP`
 
@@ -282,7 +282,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

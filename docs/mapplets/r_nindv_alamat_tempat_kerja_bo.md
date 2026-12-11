@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_alamat_tempat_kerja_bo |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,22 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output_Offaddr | 'IIF(Tipe_Nasabah != 'R', IIF(ISNULL(Input_Offaddr) = 1 , 'FALSE', 'TRUE'),'OTHERS')' |
+| Expression | Output_Offaddr | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah != 'R',
+    IIF(ISNULL(Input_Offaddr) = 1, 'FALSE', 'TRUE'),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

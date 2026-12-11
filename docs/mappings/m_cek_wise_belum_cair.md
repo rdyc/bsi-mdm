@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_cek_wise_belum_cair |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_HIST_WISE | Source | 'HIST_WISE' @ Stg_Connection, 102 ports; **SQL override** (SEMI) |
-| Write_WISE_BELUM_CAIR | Target | 'WISE_BELUM_CAIR' @ Stg_Connection; load=Normal |
+| Read_HIST_WISE | Source | `HIST_WISE` @ Stg_Connection, 102 ports; **SQL override** (SEMI) |
+| Write_WISE_BELUM_CAIR | Target | `WISE_BELUM_CAIR` @ Stg_Connection; load=Normal |
 
 ## Source SQL overrides
 
@@ -163,7 +163,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

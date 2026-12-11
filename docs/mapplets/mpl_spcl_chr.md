@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_spcl_chr |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,14 +40,114 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_JUMLAH_SUMBER_DANA | 'REG_REPLACE(REG_REPLACE(UPPER(JUMLAH_SUMBER_DANA),'[!@#$%&*()?/""]',''), CHR(39), '')' |
-| Expression | O_TEMPAT_LAHIR | 'RTRIM(LTRIM(REG_REPLACE(REPLACESTR(1,REG_REPLACE(UPPER(TEMPAT_LAHIR),'[\r\n\\t!@#.$%,&*()_?/""-]',''), 'CIF TIDAK DIGUNAKAN', ''), CHR(39),'')))' |
-| Expression | O_TEMPAT_LAHIR_BO | 'REG_REPLACE(REPLACESTR(1,REG_REPLACE(UPPER(TEMPAT_LAHIR_BO),'[!@#_$%&-*.,()?/""]',''), 'CIF TIDAK DIGUNAKAN', ''), CHR(39), '')' |
-| Expression | O_PEKERJAAN_BO | 'REG_REPLACE(REG_REPLACE(UPPER(PEKERJAAN_BO),'[!@#$%&*()?""]',''), CHR(39), '')' |
-| Expression | O_NAMA_WALI | 'REG_REPLACE(REG_REPLACE((NAMA_WALI),'[!@#$_%&*()?""]',''), CHR(39), '')' |
-| Expression | O_PROVINSI_PENGURUS | 'LTRIM(REPLACESTR(1,REG_REPLACE(UPPER(PROVINSI_PENGURUS),'[,.!@#$%&*/]',''), 'PROVINSI', '', 'PROPINSI', '', 'PROV', ''))' |
-| Expression | O_KECAMATAN_PENGURUS | 'LTRIM(REPLACESTR(1,REG_REPLACE(UPPER(KECAMATAN_PENGURUS),'[,.!@#$%&*/]',''), 'KECAMATAN', '', 'KEC', ''))' |
-| Expression | O_KELURAHAN_PENGURUS | 'LTRIM(REPLACESTR(1,REG_REPLACE(UPPER(KELURAHAN_PENGURUS),'[,.!@#$%&*/]',''), 'KELURAHAN', '', 'KEL', ''))' |
+| Expression | O_JUMLAH_SUMBER_DANA | see **E1** below |
+| Expression | O_TEMPAT_LAHIR | see **E2** below |
+| Expression | O_TEMPAT_LAHIR_BO | see **E3** below |
+| Expression | O_PEKERJAAN_BO | `REG_REPLACE(REG_REPLACE(UPPER(PEKERJAAN_BO),'[!@#$%&*()?""]',''), CHR(39), '')` |
+| Expression | O_NAMA_WALI | `REG_REPLACE(REG_REPLACE((NAMA_WALI),'[!@#$_%&*()?""]',''), CHR(39), '')` |
+| Expression | O_PROVINSI_PENGURUS | see **E4** below |
+| Expression | O_KECAMATAN_PENGURUS | see **E5** below |
+| Expression | O_KELURAHAN_PENGURUS | see **E6** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REG_REPLACE(
+    REG_REPLACE(UPPER(JUMLAH_SUMBER_DANA), '[!@#$%&*()?/""]', ''),
+    CHR(39),
+    ''
+)
+```
+
+**E2**
+
+```sql
+RTRIM(
+    LTRIM(
+        REG_REPLACE(
+            REPLACESTR(
+                1,
+                REG_REPLACE(
+                    UPPER(TEMPAT_LAHIR),
+                    '[\r\n\\t!@#.$%,&*()_?/""-]',
+                    ''
+                ),
+                'CIF TIDAK DIGUNAKAN',
+                ''
+            ),
+            CHR(39),
+            ''
+        )
+    )
+)
+```
+
+**E3**
+
+```sql
+REG_REPLACE(
+    REPLACESTR(
+        1,
+        REG_REPLACE(UPPER(TEMPAT_LAHIR_BO), '[!@#_$%&-*.,()?/""]', ''),
+        'CIF TIDAK DIGUNAKAN',
+        ''
+    ),
+    CHR(39),
+    ''
+)
+```
+
+**E4**
+
+```sql
+LTRIM(
+    REPLACESTR(
+        1,
+        REG_REPLACE(UPPER(PROVINSI_PENGURUS), '[,.!@#$%&*/]', ''),
+        'PROVINSI',
+        '',
+        'PROPINSI',
+        '',
+        'PROV',
+        ''
+    )
+)
+```
+
+**E5**
+
+```sql
+LTRIM(
+    REPLACESTR(
+        1,
+        REG_REPLACE(UPPER(KECAMATAN_PENGURUS), '[,.!@#$%&*/]', ''),
+        'KECAMATAN',
+        '',
+        'KEC',
+        ''
+    )
+)
+```
+
+**E6**
+
+```sql
+LTRIM(
+    REPLACESTR(
+        1,
+        REG_REPLACE(UPPER(KELURAHAN_PENGURUS), '[,.!@#$%&*/]', ''),
+        'KELURAHAN',
+        '',
+        'KEL',
+        ''
+    )
+)
+```
+
 
 ## Output lineage
 
@@ -66,7 +166,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-08 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
+| F-09 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

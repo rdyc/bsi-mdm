@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_marital_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -43,8 +43,45 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUT_STATUS_PERKAWINAN | 'IIF( UPPER(STATUS_PERKAWINAN) = 'DUDA/JANDA', IIF(JENIS_KELAMIN = 'FEMALE', 'WIDOWED', IIF(JENIS_KELAMIN = 'MALE', 'WIDOWED2', UPPER(STATUS_PERKAWINAN))), UPPER(STATUS_PERKAWINAN))' |
-| Expression | OUT_STATUS_PERNIKAHAN_BO | 'IIF( UPPER(STATUS_PERNIKAHAN_BO) = 'DUDA/JANDA', IIF(JENIS_KELAMIN_BO = 'FEMALE', 'WIDOWED', IIF(JENIS_KELAMIN_BO = 'MALE', 'WIDOWED2', UPPER(STATUS_PERNIKAHAN_BO))), UPPER(STATUS_PERNIKAHAN_BO))' |
+| Expression | OUT_STATUS_PERKAWINAN | see **E1** below |
+| Expression | OUT_STATUS_PERNIKAHAN_BO | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    UPPER(STATUS_PERKAWINAN) = 'DUDA/JANDA',
+    IIF(
+        JENIS_KELAMIN = 'FEMALE',
+        'WIDOWED',
+        IIF(JENIS_KELAMIN = 'MALE', 'WIDOWED2', UPPER(STATUS_PERKAWINAN))
+    ),
+    UPPER(STATUS_PERKAWINAN)
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(STATUS_PERNIKAHAN_BO) = 'DUDA/JANDA',
+    IIF(
+        JENIS_KELAMIN_BO = 'FEMALE',
+        'WIDOWED',
+        IIF(
+            JENIS_KELAMIN_BO = 'MALE',
+            'WIDOWED2',
+            UPPER(STATUS_PERNIKAHAN_BO)
+        )
+    ),
+    UPPER(STATUS_PERNIKAHAN_BO)
+)
+```
+
 
 ## Output lineage
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_nos_medina |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,10 +49,10 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Write_REPL_NOS_MEDINA | Target | 'REPL_NOS_MEDINA' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_medina','m_int_nos_medina', 'IN ...' |
-| Read_OSUSR_L2P_APPLICA4 | Source | 'OSUSR_L2P_APPLICA4' @ NOS_MEDINA, 102 ports; **SQL override** (SEMI) |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Write_REPL_NOS_MEDINA | Target | `REPL_NOS_MEDINA` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_medina','m_int_nos_medina', 'IN ...` |
+| Read_OSUSR_L2P_APPLICA4 | Source | `OSUSR_L2P_APPLICA4` @ NOS_MEDINA, 102 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
 
 ## Source SQL overrides
 
@@ -182,12 +182,12 @@ LEFT JOIN "MEDINANOSUSER".OSUSR_L2P_A
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''8'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''NOS Medina'' |
-| Expression1 | TABLE_NAME | string(255) | ''OSUSR_L2P_APPLICA4'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'8'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'NOS Medina'` |
+| Expression1 | TABLE_NAME | string(255) | `'OSUSR_L2P_APPLICA4'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_NOS_MEDINA`
 
@@ -318,8 +318,8 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-12 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-13 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

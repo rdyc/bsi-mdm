@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_get_last_update_date |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -39,10 +39,10 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_TABLE_REFRESH_CONTROL | Source | 'TABLE_REFRESH_CONTROL' @ Stg_Connection, 5 ports; **SQL override** (SEMI); filter '"TABLE_REFRESH_CONTROL"."ID"=$p_id' |
-| Filter | Filter | 'ID=$p_id' |
+| Read_TABLE_REFRESH_CONTROL | Source | `TABLE_REFRESH_CONTROL` @ Stg_Connection, 5 ports; **SQL override** (SEMI); filter `"TABLE_REFRESH_CONTROL"."ID"=$p_id` |
+| Filter | Filter | `ID=$p_id` |
 | Expression1 | Expression | 0 output expressions |
-| Write_DUMMY_TARGET_DATE | Target | 'DUMMY_TARGET_DATE' @ Stg_Connection; load=Normal; truncate |
+| Write_DUMMY_TARGET_DATE | Target | `DUMMY_TARGET_DATE` @ Stg_Connection; load=Normal; truncate |
 
 ## Source SQL overrides
 

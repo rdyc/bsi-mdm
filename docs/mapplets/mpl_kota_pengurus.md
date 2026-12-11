@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kota_pengurus |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -43,14 +43,14 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | KOTA_PENGURUS | 'KOTA_PENGURUS' |
-| Expression | O_KOTA_PENGURUS | 'LTRIM(RTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\\|]','')))' |
+| Expression | KOTA_PENGURUS | `KOTA_PENGURUS` |
+| Expression | O_KOTA_PENGURUS | `LTRIM(RTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\|]','')))` |
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| KOTA_PENGURUS | (from mapplet input ports) | Expression.O_KOTA_PENGURUS = LTRIM(RTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\\|]',''))); Expression.KOTA_PENGURUS = KOTA_PENGURUS; Standardizer.KOTA_PENGURUS <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:uNxPIeMvEfG7Bjwn97Umgw |
+| KOTA_PENGURUS | (from mapplet input ports) | Expression.O_KOTA_PENGURUS = LTRIM(RTRIM(REG_REPLACE(KOTA_PENGURUS, '[;\|]',''))); Expression.KOTA_PENGURUS = KOTA_PENGURUS; Standardizer.KOTA_PENGURUS <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:uNxPIeMvEfG7Bjwn97Umgw |
 
 ---
 _MDM_BSI-MPL-mpl_kota_pengurus | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

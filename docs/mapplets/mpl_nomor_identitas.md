@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nomor_identitas |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,10 +40,56 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_NOMOR_IDENTITAS | 'IIF( ISNULL(JENIS_IDENTITAS) OR IN(JENIS_IDENTITAS,'NPWP','NIK','KTP' ),REG_REPLACE(NOMOR_IDENTITAS,'[^0-9]',''),NOMOR_IDENTITAS)' |
-| Expression | O_NO_IDENTITAS_BO | 'IIF( ISNULL(JENIS_IDENTITAS_BO) OR IN(JENIS_IDENTITAS_BO,'KTP','NPWP','NIK'),REG_REPLACE(NO_IDENTITAS_BO,'[^0-9]',''),NO_IDENTITAS_BO)' |
-| Expression | O_NOMOR_IDENTITAS_PASANGAN | 'IIF( ISNULL(JENIS_IDENTITAS) OR IN(JENIS_IDENTITAS,'KTP','NPWP','NIK'),REG_REPLACE(NOMOR_IDENTITAS_PASANGAN,'[^0-9]',''), REG_REPLACE(NOMOR_IDENTITAS_PASANGAN, '[^0-9]',''))' |
-| Expression | O_NOMOR_IDENTITAS_PENGURUS | 'IIF( ISNULL(JENIS_IDENTITAS_PENGURUS) OR IN(JENIS_IDENTITAS_PENGURUS,'KTP','NPWP','NIK'),REG_REPLACE(NOMOR_IDENTITAS_PENGURUS,'[^0-9]',''), NOMOR_IDENTITAS_PENGURUS)' |
+| Expression | O_NOMOR_IDENTITAS | see **E1** below |
+| Expression | O_NO_IDENTITAS_BO | see **E2** below |
+| Expression | O_NOMOR_IDENTITAS_PASANGAN | see **E3** below |
+| Expression | O_NOMOR_IDENTITAS_PENGURUS | see **E4** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    ISNULL(JENIS_IDENTITAS) OR IN(JENIS_IDENTITAS, 'NPWP', 'NIK', 'KTP'),
+    REG_REPLACE(NOMOR_IDENTITAS, '[^0-9]', ''),
+    NOMOR_IDENTITAS
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    ISNULL(JENIS_IDENTITAS_BO) OR IN(JENIS_IDENTITAS_BO, 'KTP', 'NPWP', 'NIK'),
+    REG_REPLACE(NO_IDENTITAS_BO, '[^0-9]', ''),
+    NO_IDENTITAS_BO
+)
+```
+
+**E3**
+
+```sql
+IIF(
+    ISNULL(JENIS_IDENTITAS) OR IN(JENIS_IDENTITAS, 'KTP', 'NPWP', 'NIK'),
+    REG_REPLACE(NOMOR_IDENTITAS_PASANGAN, '[^0-9]', ''),
+    REG_REPLACE(NOMOR_IDENTITAS_PASANGAN, '[^0-9]', '')
+)
+```
+
+**E4**
+
+```sql
+IIF(
+    ISNULL(JENIS_IDENTITAS_PENGURUS)
+    OR IN(JENIS_IDENTITAS_PENGURUS, 'KTP', 'NPWP', 'NIK'),
+    REG_REPLACE(NOMOR_IDENTITAS_PENGURUS, '[^0-9]', ''),
+    NOMOR_IDENTITAS_PENGURUS
+)
+```
+
 
 ## Output lineage
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_jenis_kelamin |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,64 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( UPPER(LTRIM(RTRIM(Tipe_nasabah))) = 'R', IIF( INSTR(UPPER(LTRIM(RTRIM(jenis_identitas))), 'NOMOR INDU') = 0 AND ISNULL(Jenis_Kelamin) = 0 AND REG_MATCH(LTRIM(RTRIM(UPPER(nomor_identitas))), '^[0-9]+$') AND IN(UPPER(LTRIM(RTRIM(JENIS_KELAMIN))),'MALE','FEMALE') AND ( UPPER(LTRIM(RTRIM(jenis_identitas))) <> 'KTP' OR ( UPPER(LTRIM(RTRIM(jenis_identitas))) = 'KTP' AND ( ( UPPER(LTRIM(RTRIM(Jenis_Kelamin))) = 'MALE' AND SUBSTR(nomor_identitas,7,2) = TO_CHAR(Tgl_Lahir,'DD') ) OR ( UPPER(LTRIM(RTRIM(Jenis_Kelamin))) = 'FEMALE' AND SUBSTR(LTRIM(RTRIM(nomor_identitas)),7,2) = TO_CHAR(TO_INTEGER(TO...' |
-| Expression | Output_lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R', IIF( INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0 AND ISNULL(Jenis_Kelamin) = 0 AND ( UPPER(Jenis_Kelamin) = 'MALE' OR UPPER(Jenis_Kelamin) = 'FEMALE' ), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_nasabah))) = 'R',
+    IIF(
+        INSTR(UPPER(LTRIM(RTRIM(jenis_identitas))), 'NOMOR INDU') = 0
+        AND ISNULL(Jenis_Kelamin) = 0
+        AND REG_MATCH(LTRIM(RTRIM(UPPER(nomor_identitas))), '^[0-9]+$')
+        AND IN(UPPER(LTRIM(RTRIM(JENIS_KELAMIN))), 'MALE', 'FEMALE')
+        AND (
+            UPPER(LTRIM(RTRIM(jenis_identitas))) <> 'KTP'
+            OR (
+                UPPER(LTRIM(RTRIM(jenis_identitas))) = 'KTP'
+                AND (
+                    (
+                        UPPER(LTRIM(RTRIM(Jenis_Kelamin))) = 'MALE'
+                        AND SUBSTR(nomor_identitas, 7, 2) = TO_CHAR(Tgl_Lahir, 'DD')
+                    )
+                    OR (
+                        UPPER(LTRIM(RTRIM(Jenis_Kelamin))) = 'FEMALE'
+                        AND SUBSTR(LTRIM(RTRIM(nomor_identitas)), 7, 2) = TO_CHAR(
+                            TO_INTEGER(TO_CHAR(Tgl_Lahir, 'DD')) + 40
+                        )
+                    )
+                )
+            )
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF(
+        INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0
+        AND ISNULL(Jenis_Kelamin) = 0
+        AND (UPPER(Jenis_Kelamin) = 'MALE' OR UPPER(Jenis_Kelamin) = 'FEMALE'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

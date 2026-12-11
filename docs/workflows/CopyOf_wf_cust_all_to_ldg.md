@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-CopyOf_wf_cust_all_to_ldg |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | **none** |
 | Tasks | Start 1, End 1, ParallelAndGateway 1, Mapping 11, ExclusiveGateway 1, Command 1 |
 | Sequence flows | 24 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | (not set) |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 16 / 0 |
 
 ## Flow
 
@@ -93,19 +103,47 @@ flowchart TD
 | Start_Event | Start |  |
 | End_Event | End |  |
 | Inclusive_Gateway | ParallelAndGateway |  |
-| m_cust_all_to_ldg_appik | Mapping | runs mapping 'm_cust_all_to_ldg_appik' |
-| m_cust_all_to_ldg_bsi_smart | Mapping | runs mapping 'm_cust_all_to_ldg_bsi_smart' |
-| m_cust_all_to_ldg_byond | Mapping | runs mapping 'm_cust_all_to_ldg_byond' |
-| m_cust_all_to_ldg_core_banking | Mapping | runs mapping 'm_cust_all_to_ldg_core_banking' |
-| m_cust_all_to_ldg_exa | Mapping | runs mapping 'm_cust_all_to_ldg_exa' |
-| m_cust_all_to_ldg_hc | Mapping | runs mapping 'm_cust_all_to_ldg_hc' |
-| m_cust_all_to_ldg_jfast | Mapping | runs mapping 'm_cust_all_to_ldg_jfast' |
-| m_cust_all_to_ldg_nos | Mapping | runs mapping 'm_cust_all_to_ldg_nos' |
-| m_cust_all_to_ldg_nos_medina | Mapping | runs mapping 'm_cust_all_to_ldg_nos_medina' |
-| m_cust_all_to_ldg_wise | Mapping | runs mapping 'm_cust_all_to_ldg_wise' |
+| m_cust_all_to_ldg_appik | Mapping | runs mapping `m_cust_all_to_ldg_appik` |
+| m_cust_all_to_ldg_bsi_smart | Mapping | runs mapping `m_cust_all_to_ldg_bsi_smart` |
+| m_cust_all_to_ldg_byond | Mapping | runs mapping `m_cust_all_to_ldg_byond` |
+| m_cust_all_to_ldg_core_banking | Mapping | runs mapping `m_cust_all_to_ldg_core_banking` |
+| m_cust_all_to_ldg_exa | Mapping | runs mapping `m_cust_all_to_ldg_exa` |
+| m_cust_all_to_ldg_hc | Mapping | runs mapping `m_cust_all_to_ldg_hc` |
+| m_cust_all_to_ldg_jfast | Mapping | runs mapping `m_cust_all_to_ldg_jfast` |
+| m_cust_all_to_ldg_nos | Mapping | runs mapping `m_cust_all_to_ldg_nos` |
+| m_cust_all_to_ldg_nos_medina | Mapping | runs mapping `m_cust_all_to_ldg_nos_medina` |
+| m_cust_all_to_ldg_wise | Mapping | runs mapping `m_cust_all_to_ldg_wise` |
 | Exclusive_Gateway | ExclusiveGateway |  |
-| Mapping1 | Mapping | runs mapping 'Mapping1' |
-| Command_Task | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn INFA_BSI_DIS_PROD -dn INFA_BSI_PROD -un Administrator -a App_Recover_Data -wf CopyOf_wf_ldg_pt_dq_mdm -w' |
+| Mapping1 | Mapping | runs mapping `Mapping1` |
+| Command_Task | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn INFA_BSI_DIS_PROD -dn INFA_BSI_PROD -un Administrator -a App_Recover_Data -wf CopyOf_wf_ldg_pt_dq_mdm -w` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| (all 11 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 11 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (all 1 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| m_cust_all_to_ldg_appik and 10 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_cust_all_to_ldg_appik | output | taskStatus | v_status_15 | taskStatus |
+| m_cust_all_to_ldg_bsi_smart | output | taskStatus | v_status_14 | taskStatus |
+| m_cust_all_to_ldg_byond | output | taskStatus | v_status_13 | taskStatus |
+| m_cust_all_to_ldg_core_banking | output | taskStatus | v_status_12 | taskStatus |
+| m_cust_all_to_ldg_exa | output | taskStatus | v_status_10 | taskStatus |
+| m_cust_all_to_ldg_hc | output | taskStatus | v_status_9 | taskStatus |
+| m_cust_all_to_ldg_jfast | output | taskStatus | v_status_8 | taskStatus |
+| m_cust_all_to_ldg_nos | output | taskStatus | v_status_7 | taskStatus |
+| m_cust_all_to_ldg_nos_medina | output | taskStatus | v_status_6 | taskStatus |
+| m_cust_all_to_ldg_wise | output | taskStatus | v_status_2 | taskStatus |
 
 ## Sequence flows
 
@@ -140,7 +178,9 @@ flowchart TD
 
 | ID | Severity | Title |
 |---|---|---|
-| F-18 | Medium | Workflows that are not part of any application (cannot be deployed/started by infacmd wfs) |
+| F-20 | Medium | Workflows that are not part of any application (cannot be deployed/started by infacmd wfs) |
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+| F-37 | Low | Recovery is not enabled on 16 of 49 workflows |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

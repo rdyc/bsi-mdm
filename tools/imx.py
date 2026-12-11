@@ -387,45 +387,86 @@ def parse_refTable(el):
 
 
 def parse_workflow(el):
-    wf = {'id': gid(el), 'name': U(el.get('name')), 'first': el.get('firstInstance'), 'vars': [], 'tasks': [], 'flows': []}
+    """One Workflow element -> dict. Reads every child path found in the export (see scratch_exploration/probe_wf_paths.py):
+    characteristics (recovery, log level), parameters, variables (string, date), task instances with their command / mapping /
+    expression / session / command settings, annotations, input and output bindings (resolved to names) and sequence flows.
+    A binding that carries a secret variable keeps only the variable name, never a value."""
+    wf = {'id': gid(el), 'name': U(el.get('name')), 'first': el.get('firstInstance'), 'vars': [], 'tasks': [], 'flows': [],
+          'chars': [], 'params': []}
+    for ch in el.findall('characteristics/Characteristic'):
+        wf['chars'].append({L(k): v for k, v in ch.attrib.items() if L(k) not in ('id', 'type')})
+    for p in el.findall('parameters/UserDefinedParameter'):
+        dv = p.find('defaultValue')
+        wf['params'].append({'id': gid(p), 'name': U(p.get('name')), 'precision': p.get('precision'), 'type': tname(p.get('typeinfo')),
+                             'default': U(dv.get('valueLiteral')) if dv is not None else None})
+    pid2name = {p['id']: p['name'] for p in wf['params']}
+    vid2name = {}
     for v in el.findall('workflowVariables/Variable'):
         iv = v.find('initialValue')
         val = None
         if iv is not None:
-            val = U(iv.get('stringValue') or iv.get('integerValue') or iv.get('value') or
+            val = U(iv.get('stringValue') or iv.get('integerValue') or iv.get('dateValue') or iv.get('value') or
                     next((x for k, x in iv.attrib.items() if k.endswith('Value')), None))
         nm = U(v.get('name'))
+        vid2name[gid(v)] = nm
         sec = bool(SECRET_RE.search(nm or '')) and bool(val)
         wf['vars'].append({'name': nm, 'type': tname(v.get('type')), 'initial': '***MASKED***' if sec else val,
                            'secret': sec, 'secretLen': len(val) if sec else 0})
     iid2name = {}
     for ti in el.findall('taskInstances/TaskInstance'):
         iid2name[gid(ti)] = U(ti.get('name'))
+
+    boxes = {}
+    for c in el.iter('mappingTaskConfig'):                       # ids of session settings, filled before the bindings are read
+        for b in c: boxes[gid(b)] = L(b.tag)
+
+    def vname(i):
+        return vid2name.get(i) or pid2name.get(i) or boxes.get(i) or (U(i).split('.')[-1] if i else None)
+
     for ti in el.findall('taskInstances/TaskInstance'):
         at = ti.find('anonymousTask')
         ty = (at.get(XSI) if at is not None else None) or ''
         t = {'id': gid(ti), 'name': U(ti.get('name')), 'type': ty.split(':')[-1], 'mapping_id': None, 'command': None,
-             'assign': [], 'bindings': []}
+             'assign': [], 'bindings': [], 'outBindings': [], 'endMode': None, 'notes': {}, 'cmdCfg': None}
         if at is not None:
             t['mapping_id'] = at.get('mapping')
             t['command'] = U(at.get('command'))
+            t['endMode'] = at.get('endMode')
             for ex in at.findall('expressions/AssignmentExpression'):
-                t['assign'].append({'expr': U(ex.get('expressionString')),
-                                    'var': ex.get('variable') or ex.get('target')})
-            for ex in at.findall('expressions/AssignmentExpression'):
-                for k, v in ex.attrib.items():
-                    if L(k) not in ('id', 'type', 'expressionString'):
-                        t['assign'][-1].setdefault('other', {})[L(k)] = v
+                t['assign'].append({'expr': U(ex.get('expressionString')), 'var': ex.get('variable') or ex.get('target'),
+                                    'id': gid(ex)})
             cfg = at.find('mappingTaskConfig')
             if cfg is not None:
+                for c in cfg: boxes[gid(c)] = L(c.tag)          # a binding can target a session setting by its id
                 t['cfg'] = {L(c.tag): U(c.get('value')) for c in cfg if c.get('value') is not None}
+                for c in cfg:                      # settings stored as a flag or an empty box, not as a value
+                    if c.get('value') is None:
+                        t['cfg'].setdefault('_empty', []).append(L(c.tag) + ('(receiving)' if c.get('isReceiving') == 'true' else ''))
+            cc = at.find('commandTaskConfig')
+            if cc is not None:
+                t['cmdCfg'] = {L(c.tag): (U(c.get('value')) if c.get('value') is not None else None) for c in cc}
+            for nv in at.findall('annotations/Annotation/nameValuePairs/NameValuePair'):
+                vv = nv.find('value')
+                t['notes'][U(nv.get('name'))] = U(vv.get('valueLiteral')) if vv is not None and vv.get('valueLiteral') is not None else None
         for ib in ti.findall('inputBindings/InputBinding'):
-            vals = ib.find('value')
-            t['bindings'].append({
-                'target': next((x for k, x in ib.find('input').attrib.items() if k.endswith('Object') or k.endswith('parameter')), None) if ib.find('input') is not None else None,
-                'valueType': (vals.get(XSI) if vals is not None else None),
-                'value': (U(vals.get('parameter')) or U(vals.get('stringValue')) or U(vals.get('expression'))) if vals is not None else None,
-                'raw': {L(k): U(v) for k, v in (vals.attrib.items() if vals is not None else []) if not k.endswith('}id') and k != XSI}})
+            i = ib.find('input'); v = ib.find('value')
+            if i is None or v is None: continue
+            tgt = U(i.get('name')) or vname(i.get('parameter')) or vname(i.get('boxedReceiverObject')) or ''
+            vt = (v.get(XSI) or '').split(':')[-1]
+            if v.get('variable'):
+                val = '${var:%s}' % vname(v.get('variable'))
+            elif v.get('parameter'):
+                val = '${par:%s}' % vname(v.get('parameter'))
+            else:
+                lv = v.find('value')
+                val = (U(lv.get('stringValue')) if lv is not None and lv.get('stringValue') is not None else '') if vt.endswith('LiteralValue') else None
+            t['bindings'].append({'target': tgt, 'kind': vt.replace('Rollup', '').replace('Value', ''), 'value': val})
+        for ob in ti.findall('outputBindings/OutputBinding'):
+            o = ob.find('output'); g = ob.find('target')
+            if o is None or g is None: continue
+            t['outBindings'].append({'output': U(o.get('name')), 'source': (U(o.get('taskOutput')).split('.')[-1] if o.get('taskOutput') else
+                                     ('expression' if o.get('expression') else 'mapping output')),
+                                     'to': vname(g.get('variable'))})
         for sf in ti.findall('outgoingSequenceFlows/SequenceFlow'):
             wf['flows'].append({'from': t['name'], 'to': iid2name.get(sf.get('toInstance')), 'name': U(sf.get('name')),
                                 'cond': U(sf.get('condition')), 'default': sf.get('isDefault') == 'true'})

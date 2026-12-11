@@ -1,0 +1,17 @@
+_page_seen = {}
+
+
+def page(x):
+    """File stem for an object's page. Informatica allows two objects with one name; the first keeps the plain name,
+    later ones get a short id suffix so no page overwrites another."""
+    key = (x.get('id'), x['name'])
+    if key in _page_seen: return _page_seen[key]
+    used = {v for v in _page_seen.values()}
+    stem = x['name']
+    if stem in used:
+        stem = '%s__%s' % (x['name'], re.sub(r'[^A-Za-z0-9]', '', str(x.get('id') or ''))[-6:] or str(len(used)))
+        while stem in used: stem += '_'
+    _page_seen[key] = stem
+    return stem
+
+

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_kewarganegaraan_pengurus_penanggungjawab |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,64 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah != 'R', IIF( ISNULL(kewarganegaraan_pengurus) = 1 OR UPPER(RTRIM(LTRIM(kewarganegaraan_pengurus))) = '' OR ((UPPER(RTRIM(LTRIM(kewarganegaraan_pengurus))) = 'WNA' AND UPPER(RTRIM(LTRIM(jenis_identitas_pengurus))) = 'KTP')) OR ((UPPER(RTRIM(LTRIM(kewarganegaraan_pengurus))) = 'WNI' AND UPPER(RTRIM(LTRIM(jenis_identitas_pengurus))) != 'KTP')), 'FALSE', 'TRUE' ), 'OTHERS' )' |
-| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R', IIF( ISNULL(jenis_identitas_pengurus) = 0 AND ( ( UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) = 'KTP' AND UPPER(LTRIM(RTRIM(kewarganegaraan_pengurus))) = 'WNI' ) OR ( UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) != 'KTP' AND UPPER(LTRIM(RTRIM(kewarganegaraan_pengurus))) = 'WNA' ) ), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah != 'R',
+    IIF(
+        ISNULL(kewarganegaraan_pengurus) = 1
+        OR UPPER(RTRIM(LTRIM(kewarganegaraan_pengurus))) = ''
+        OR (
+            (
+                UPPER(RTRIM(LTRIM(kewarganegaraan_pengurus))) = 'WNA'
+                AND UPPER(RTRIM(LTRIM(jenis_identitas_pengurus))) = 'KTP'
+            )
+        )
+        OR (
+            (
+                UPPER(RTRIM(LTRIM(kewarganegaraan_pengurus))) = 'WNI'
+                AND UPPER(RTRIM(LTRIM(jenis_identitas_pengurus))) != 'KTP'
+            )
+        ),
+        'FALSE',
+        'TRUE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R',
+    IIF(
+        ISNULL(jenis_identitas_pengurus) = 0
+        AND (
+            (
+                UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) = 'KTP'
+                AND UPPER(LTRIM(RTRIM(kewarganegaraan_pengurus))) = 'WNI'
+            )
+            OR (
+                UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) != 'KTP'
+                AND UPPER(LTRIM(RTRIM(kewarganegaraan_pengurus))) = 'WNA'
+            )
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

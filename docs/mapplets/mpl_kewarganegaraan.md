@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kewarganegaraan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -44,9 +44,33 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUT_WARGA_NEGARA | 'IIF(UPPER(WARGA_NEGARA) = 'ID', 'ID', UPPER(WARGA_NEGARA))' |
-| Expression | OUT_KEWARGANEGARAAN_BO | 'IIF(UPPER(KEWARGANEGARAAN_BO) = 'ID', 'ID', UPPER(KEWARGANEGARAAN_BO))' |
-| Expression | OUT_KEWARGANEGARAAN_PENGURUS | 'IIF(ISNULL(KEWARGANEGARAAN_PENGURUS) OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS)))='',NULL, IIF( UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='ID' OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='RESIDENCE' OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='Y' OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='WNI' OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS)))='INDONESIA','WNI','WNA'))' |
+| Expression | OUT_WARGA_NEGARA | `IIF(UPPER(WARGA_NEGARA) = 'ID', 'ID', UPPER(WARGA_NEGARA))` |
+| Expression | OUT_KEWARGANEGARAAN_BO | `IIF(UPPER(KEWARGANEGARAAN_BO) = 'ID', 'ID', UPPER(KEWARGANEGARAAN_BO))` |
+| Expression | OUT_KEWARGANEGARAAN_PENGURUS | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    ISNULL(KEWARGANEGARAAN_PENGURUS)
+    OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS)))='',
+    NULL,
+    IIF(
+        UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='ID'
+        OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='RESIDENCE'
+        OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='Y'
+        OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS))) ='WNI'
+        OR UPPER(LTRIM(RTRIM(KEWARGANEGARAAN_PENGURUS)))='INDONESIA',
+        'WNI',
+        'WNA'
+    )
+)
+```
+
 
 ## Output lineage
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-DOC-10 |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -31,10 +31,10 @@
 
 ## What was and was not read from the XML
 
-The export has 248 distinct element types. The file was parsed completely by script, but it was **not read line by line**, and the parser only extracts the object types listed in step 2.
+The export has 230 distinct element types. The file was parsed completely by script, but it was **not read line by line**, and the parser only extracts the object types listed in step 2.
 
-* **Extracted and analysed:** mappings and mapplets (transformations, ports, links, expressions, SQL), workflows (tasks, variables, flows, command lines), applications, profiles (including the 1,734 rule bindings), table and reference-table definitions (including column annotations), connections, the REST endpoint and the flat file.
-* **Checked in a second pass and found to need no action:** the 378 session settings on workflow mapping tasks (all 378 are identical: date format, tracing level, log save type, sort order, optimisation level); streaming settings on mappings (the same on all 230 that have them; the pushdown setting is not uniform and is reported as a finding); profile tuning values and sampling (the same in all 17 profiles, no sampling); the update-strategy expressions (40, all `IIF(ISNULL(key), DD_INSERT, DD_UPDATE)`); and the 94 workflow tasks whose session log name differs from the task name (they are clones of one reused mapping, `m_get_wf_status`, with a numeric suffix).
+* **Extracted and analysed:** mappings and mapplets (transformations, ports, links, expressions, SQL), workflows (every setting the export stores: recovery and log level, parameters, variables, tasks with their end mode, restartability, session and command-task settings, input and output bindings, command lines, expressions and flows), applications, profiles (including the 1,836 rule bindings), table and reference-table definitions (including column annotations), connections, the REST endpoint and the flat file.
+* **Checked in a second pass and found to need no action:** the session settings on the 509 workflow mapping tasks (all 509 are identical: date format, tracing level, log save type, sort order, optimisation level); the runtime settings on the 285 mappings (maximumDataErrors is set on 138 and left at the default on 147; this is reported in the finding on source precision; the pushdown setting is not uniform and is reported as a finding); profile type and sampling (ColumnProfile in 18 profiles, no sampling; 2 profile(s) carry a filter, which was not examined further); the update-strategy expressions (45, `IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)` and `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)`); and the 83 workflow tasks whose session log name differs from the task name (m_get_wf_status x65, m_get_last_update_date x9, m_job_log_status x8, m_write_status x1). Most are clones of one reused status mapping, with a numeric suffix in the log name.
 * **Port and field definitions** (about 40,000 elements such as `ExpressionField` or `JoinerField`) are not read as separate objects. Ports are read through their owning transformation.
 * **Not examined:** the REST schema (`XSDContent`), the flat-file record layout beyond the column list, and the internal type-library definitions. None of them carries mapping logic.
 * This means "no finding" for an area is **not** proof that the area was checked and found correct. It means no rule flagged it. The rules are listed in `tools/findings.py`.

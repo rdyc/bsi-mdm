@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_desa_kelurahan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,50 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah != 'R', IIF( ISNULL(Desa_kelurahan) = 0 AND LENGTH(LTRIM(RTRIM(Desa_kelurahan))) >= 2 AND REG_MATCH(UPPER(Desa_kelurahan), '^[A-Za-z]+( [A-Za-z]+)*$') = 1 AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'BRIS' AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'BNIS' AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'KELURAHAN' AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'CLEANSING', 'TRUE', 'FALSE' ), 'OTHERS' )' |
-| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) != 'R', IIF( ISNULL(Desa_kelurahan) = 0 AND LENGTH(LTRIM(RTRIM(Desa_kelurahan))) > 2 AND REG_MATCH(UPPER(Desa_kelurahan), '^[A-Za-z ]+$') AND NOT IN(UPPER(LTRIM(RTRIM(Desa_kelurahan))), 'BRIS', 'BNIS'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah != 'R',
+    IIF(
+        ISNULL(Desa_kelurahan) = 0
+        AND LENGTH(LTRIM(RTRIM(Desa_kelurahan))) >= 2
+        AND REG_MATCH(UPPER(Desa_kelurahan), '^[A-Za-z]+( [A-Za-z]+)*$') = 1
+        AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'BRIS'
+        AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'BNIS'
+        AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'KELURAHAN'
+        AND UPPER(LTRIM(RTRIM(Desa_kelurahan))) <> 'CLEANSING',
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) != 'R',
+    IIF(
+        ISNULL(Desa_kelurahan) = 0
+        AND LENGTH(LTRIM(RTRIM(Desa_kelurahan))) > 2
+        AND REG_MATCH(UPPER(Desa_kelurahan), '^[A-Za-z ]+$')
+        AND NOT IN(UPPER(LTRIM(RTRIM(Desa_kelurahan))), 'BRIS', 'BNIS'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

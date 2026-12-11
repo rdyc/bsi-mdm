@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_status_perkawinan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -38,7 +38,7 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Lookup_C_BO_MARITAL_STATUS | Lookup | 'C_BO_MARITAL_STATUS' @ CMX_ORS; cond 'DESCRIPTION = Status_Perkawinan'; multi-match=returnAny; persistent cache=true |
+| Lookup_C_BO_MARITAL_STATUS | Lookup | `C_BO_MARITAL_STATUS` @ CMX_ORS; cond `DESCRIPTION = Status_Perkawinan`; multi-match=returnAny; persistent cache=true |
 | Expression | Expression | 2 output expressions |
 | Expression1 | Expression | 4 output expressions |
 
@@ -46,12 +46,52 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF ( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R' , IIF ( INSTR( UPPER(LTRIM(RTRIM(Jenis_Identitas))) , 'NOMOR INDU') = 0 AND ISNULL(LTRIM(RTRIM(Status_Perkawinan))) = 0 AND UPPER(LTRIM(RTRIM(Status_Perkawinan))) <> 'LAINNYA' AND (DATE_DIFF(SYSDATE, Tgl_Lahir, 'YYYY') >= 10 OR UPPER(LTRIM(RTRIM(Status_Perkawinan))) = 'SINGLE') , 'TRUE' , 'FALSE' ) , 'OTHERS')' |
-| Expression | Output_lama | 'IIF ( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R', IIF ( INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0 AND ISNULL(Status_Perkawinan) = 0 , 'TRUE', 'FALSE' ), 'OTHERS' )' |
-| Expression1 | Tgl_Lahir | 'Tgl_Lahir' |
-| Expression1 | out_status_perkawinan | 'UPPER(status_perkawinan)' |
-| Expression1 | out_tipe_nasabah | 'UPPER(tipe_nasabah)' |
-| Expression1 | out_jenis_identitas | 'UPPER(jenis_identitas)' |
+| Expression | Output | see **E1** below |
+| Expression | Output_lama | see **E2** below |
+| Expression1 | Tgl_Lahir | `Tgl_Lahir` |
+| Expression1 | out_status_perkawinan | `UPPER(status_perkawinan)` |
+| Expression1 | out_tipe_nasabah | `UPPER(tipe_nasabah)` |
+| Expression1 | out_jenis_identitas | `UPPER(jenis_identitas)` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF (
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF (
+        INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0
+        AND ISNULL(LTRIM(RTRIM(Status_Perkawinan))) = 0
+        AND UPPER(LTRIM(RTRIM(Status_Perkawinan))) <> 'LAINNYA'
+        AND (
+            DATE_DIFF(SYSDATE, Tgl_Lahir, 'YYYY') >= 10
+            OR UPPER(LTRIM(RTRIM(Status_Perkawinan))) = 'SINGLE'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF (
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF (
+        INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0
+        AND ISNULL(Status_Perkawinan) = 0,
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 
@@ -64,7 +104,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-22 | Low | Persistent lookup cache on CMX_ORS reference tables |
+| F-26 | Low | Persistent lookup cache on CMX_ORS reference tables |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

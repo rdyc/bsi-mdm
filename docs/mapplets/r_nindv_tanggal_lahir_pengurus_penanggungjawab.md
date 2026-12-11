@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_tanggal_lahir_pengurus_penanggungjawab |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,45 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah !='R', IIF( UPPER(jenis_identitas_pengurus )= 'KTP' AND ISNULL(Tgl_Lahir_Pengurus) = 0 AND SUBSTR(TO_CHAR(Tgl_Lahir_Pengurus, 'YYYY'), 3, 2) = SUBSTR(nomor_identitas_pengurus, 11, 2), 'TRUE', 'FALSE' ) , 'OTHERS' )' |
-| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R', IIF( ISNULL(Tgl_Lahir_Pengurus) = 0 AND UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) = 'KTP' AND SUBSTR(TO_CHAR(Tgl_Lahir_Pengurus, 'YYYY'), 3, 2) = SUBSTR(nomor_identitas_pengurus, 11, 2), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah !='R',
+    IIF(
+        UPPER(jenis_identitas_pengurus)= 'KTP'
+        AND ISNULL(Tgl_Lahir_Pengurus) = 0
+        AND SUBSTR(TO_CHAR(Tgl_Lahir_Pengurus, 'YYYY'), 3, 2) = SUBSTR(nomor_identitas_pengurus, 11, 2),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R',
+    IIF(
+        ISNULL(Tgl_Lahir_Pengurus) = 0
+        AND UPPER(LTRIM(RTRIM(jenis_identitas_pengurus))) = 'KTP'
+        AND SUBSTR(TO_CHAR(Tgl_Lahir_Pengurus, 'YYYY'), 3, 2) = SUBSTR(nomor_identitas_pengurus, 11, 2),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

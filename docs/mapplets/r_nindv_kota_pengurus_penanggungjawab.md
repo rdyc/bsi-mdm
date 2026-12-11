@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_kota_pengurus_penanggungjawab |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,48 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF(Tipe_Nasabah !='R', IIF( --not blank ISNULL(kota_pengurus_penanggungjwab)=0 -- tidak terisi BRIS BRIN AND NOT IN(UPPER(kota_pengurus_penanggungjwab), 'BRIS', 'BRIN') , 'TRUE', 'FALSE'),'OTHERS')' |
-| Expression | Output_Lama | 'IIF( UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R', IIF( ISNULL(kota_pengurus_penanggungjwab) = 0 AND NOT IN(UPPER(LTRIM(RTRIM(kota_pengurus_penanggungjwab))), 'BRIS', 'BRIN', 'CLEANSING'), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah !='R',
+    IIF(
+        --not blank ISNULL(kota_pengurus_penanggungjwab)=0 -- tidak terisi BRIS BRIN
+        AND NOT IN(UPPER(kota_pengurus_penanggungjwab), 'BRIS', 'BRIN'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_nasabah))) != 'R',
+    IIF(
+        ISNULL(kota_pengurus_penanggungjwab) = 0
+        AND NOT IN(
+            UPPER(LTRIM(RTRIM(kota_pengurus_penanggungjwab))),
+            'BRIS',
+            'BRIN',
+            'CLEANSING'
+        ),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

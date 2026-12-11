@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_bsi_smart_old |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,13 +46,13 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_customer | Source | 'customer' @ BSI_SMART, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_BSI_SMART | Target | 'REPL_BSI_SMART' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_bsi_smart','m_int_bsi_smart', 'IN PR...' |
+| Read_customer | Source | `customer` @ BSI_SMART, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_BSI_SMART | Target | `REPL_BSI_SMART` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_bsi_smart','m_int_bsi_smart', 'IN PR...` |
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 
 ## Source SQL overrides
 
@@ -180,12 +180,12 @@ END AS TGL_LAHIR
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''15'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''BSI Smart'' |
-| Expression1 | TABLE_NAME | string(255) | ''CUSTOMER'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'15'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'BSI Smart'` |
+| Expression1 | TABLE_NAME | string(255) | `'CUSTOMER'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_BSI_SMART`
 
@@ -317,9 +317,9 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 | ID | Severity | Title |
 |---|---|---|
 | F-03 | High | SQL override column order differs from source port order (values bound to the wrong port) |
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-12 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-13 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_cek_status_dwh_repl |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,8 +37,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_WF_STATUS | Source | 'WF_STATUS' @ Stg_Connection, 1 ports; **SQL override** (SEMI) |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal |
+| Read_WF_STATUS | Source | `WF_STATUS` @ Stg_Connection, 1 ports; **SQL override** (SEMI) |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal |
 | Expression | Expression | 0 output expressions |
 
 ## Source SQL overrides

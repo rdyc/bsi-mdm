@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ldg_perusahaan_pembiayaan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_C_LDG_PERUSAHAAN_PMBYN_STG | Source | 'C_LDG_PERUSAHAAN_PMBYN_STG' @ Stg_Connection, 16 ports |
-| Write_C_LDG_PERUSAHAAN_PMBYN | Target | 'C_LDG_PERUSAHAAN_PMBYN' @ CMX_ORS; load=Normal; truncate |
+| Read_C_LDG_PERUSAHAAN_PMBYN_STG | Source | `C_LDG_PERUSAHAAN_PMBYN_STG` @ Stg_Connection, 16 ports |
+| Write_C_LDG_PERUSAHAAN_PMBYN | Target | `C_LDG_PERUSAHAAN_PMBYN` @ CMX_ORS; load=Normal; truncate |
 
 ## Target `C_LDG_PERUSAHAAN_PMBYN`
 
@@ -67,8 +67,8 @@ DB columns: 16, mapped: 16, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
-| F-27 | Low | 20 landing mappings (m_ldg_*) are not run by any workflow, and no stage table feeds them |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
+| F-31 | Low | 20 landing mappings (m_ldg_*) are not run by any workflow, and no stage table feeds them |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

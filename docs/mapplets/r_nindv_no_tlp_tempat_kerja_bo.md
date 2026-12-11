@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_nindv_no_tlp_tempat_kerja_bo |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,31 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah !='R', IIF( -- Jika value tidak null, maka kondisinya True ISNULL(NO_TLP_TEMPAT_KERJA_BO) = 0 AND --AND REG_MATCH(NO_TLP_TEMPAT_KERJA_BO, '^[0-9])+$') REG_MATCH(NO_TLP_TEMPAT_KERJA_BO, '([0-9]){6,}$') AND -- Jika value TIDAK berisi angka berulang sebanyak 5 kali, maka kondisinya True -- Jika salah satu kondisi diatas tidak semuanya True, maka hasilnya "FALSE" NOT REG_MATCH(NO_TLP_TEMPAT_KERJA_BO, '.*([0-9])\1{4,}.*') , 'TRUE', 'FALSE') , 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah !='R',
+    IIF(
+        -- Jika value tidak null,
+        maka kondisinya True ISNULL(NO_TLP_TEMPAT_KERJA_BO) = 0
+        AND --AND REG_MATCH(NO_TLP_TEMPAT_KERJA_BO, '^[0-9])+$') REG_MATCH(NO_TLP_TEMPAT_KERJA_BO, '([0-9]){6,}$')
+        AND -- Jika value TIDAK berisi angka berulang sebanyak 5 kali,
+        maka kondisinya True -- Jika salah satu kondisi diatas tidak semuanya True,
+        maka hasilnya "FALSE" NOT REG_MATCH(NO_TLP_TEMPAT_KERJA_BO, '.*([0-9])\1{4,}.*'),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

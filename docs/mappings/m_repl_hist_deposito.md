@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_repl_hist_deposito |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,9 +37,9 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_HIST_DEPOSITO | Target | 'HIST_DEPOSITO' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Read_REPL_DEPOSITO | Source | 'REPL_DEPOSITO' @ Stg_Connection, 18 ports |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)' |
+| Write_HIST_DEPOSITO | Target | `HIST_DEPOSITO` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Read_REPL_DEPOSITO | Source | `REPL_DEPOSITO` @ Stg_Connection, 18 ports |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)` |
 
 ## Target `HIST_DEPOSITO`
 
@@ -56,7 +56,7 @@ DB columns: 2, mapped: 2, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-14 | Medium | Update-else-insert targets have no primary key defined in the table definition |
+| F-15 | Medium | Update-else-insert targets have no primary key defined in the table definition |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

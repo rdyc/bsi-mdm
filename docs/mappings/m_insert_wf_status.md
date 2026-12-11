@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_insert_wf_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,8 +37,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_WF_STATUS | Target | 'WF_STATUS' @ Stg_Connection; load=Normal; preSQL 'DELETE FROM WF_STATUS WHERE SOURCE='DWH_SURROUNDING'' |
-| Read_V_WORKFLOW_STATUS | Source | 'V_WORKFLOW_STATUS' @ Stg_Connection, 2 ports; **SQL override** (SEMI) |
+| Write_WF_STATUS | Target | `WF_STATUS` @ Stg_Connection; load=Normal; preSQL `DELETE FROM WF_STATUS WHERE SOURCE='DWH_SURROUNDING'` |
+| Read_V_WORKFLOW_STATUS | Source | `V_WORKFLOW_STATUS` @ Stg_Connection, 2 ports; **SQL override** (SEMI) |
 | Expression | Expression | 2 output expressions |
 
 ## Source SQL overrides
@@ -56,8 +56,8 @@ GROUP BY WF_NAME
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | SOURCE_NAME | string(100) | ''DWH_SURROUNDING'' |
-| Expression | STATUS | string(10) | '$p_status' |
+| Expression | SOURCE_NAME | string(100) | `'DWH_SURROUNDING'` |
+| Expression | STATUS | string(10) | `$p_status` |
 
 ## Target `WF_STATUS`
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_insert_into_table_wf_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal; truncate; preSQL 'INSERT INTO WF_STATUS VALUES (SYSDATE,'DWH_SURROUNDING','READY')'; postSQL 'INSERT INTO WF_STATUS VALUES (SYSDATE,'REPL_SURROUNDING','READY')' |
-| Read_DUMMY_SOURCE | Source | 'DUMMY_SOURCE' @ Stg_Connection, 1 ports |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal; truncate; preSQL `INSERT INTO WF_STATUS VALUES (SYSDATE,'DWH_SURROUNDING','READY')`; postSQL `INSERT INTO WF_STATUS VALUES (SYSDATE,'REPL_SURROUNDING','READY')` |
+| Read_DUMMY_SOURCE | Source | `DUMMY_SOURCE` @ Stg_Connection, 1 ports |
 
 ## Target `DUMMY_TARGET`
 
@@ -54,7 +54,7 @@ DB columns: 2, mapped: 1, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

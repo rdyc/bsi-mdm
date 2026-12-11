@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,34 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_Nasabah = 'R', IIF( ( UPPER(Jenis_Pekerjaan) = 'PELAJAR/MAHASISWA' OR UPPER(Jenis_Pekerjaan) = 'IBU RUMAH TANGGA' OR UPPER(Jenis_Pekerjaan) = 'ORANG TANPA PEKERJAAN' ) = 1 AND ISNULL(Nama_Identitas) = 0 AND LENGTH(LTRIM(RTRIM(Nama_Identitas))) >= 3 AND REG_MATCH(UPPER(Nama_Identitas), '^[A-Za-z ]+$') AND UPPER(Nama_Identitas )<> UPPER(Tempat_Lahir_BO), 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_Nasabah = 'R',
+    IIF(
+        (
+            UPPER(Jenis_Pekerjaan) = 'PELAJAR/MAHASISWA'
+            OR UPPER(Jenis_Pekerjaan) = 'IBU RUMAH TANGGA'
+            OR UPPER(Jenis_Pekerjaan) = 'ORANG TANPA PEKERJAAN'
+        ) = 1
+        AND ISNULL(Nama_Identitas) = 0
+        AND LENGTH(LTRIM(RTRIM(Nama_Identitas))) >= 3
+        AND REG_MATCH(UPPER(Nama_Identitas), '^[A-Za-z ]+$')
+        AND UPPER(Nama_Identitas)<> UPPER(Tempat_Lahir_BO),
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

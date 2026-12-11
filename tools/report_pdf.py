@@ -38,6 +38,15 @@ SRC_NAME = os.path.basename(SRC)
 dic_files = [d for d in DIC]
 today = datetime.date.today().strftime('%d %B %Y')
 env_vars = {v['name']: v['initial'] for w in m['workflows'] if w['name'] == 'wf_main' for v in w['vars']}
+_envw = {}
+for _w in m['workflows']:
+    for _v in _w['vars']:
+        if _v['name'] in ('v_service_name', 'v_domain_name', 'v_mrs_name') and _v['initial']:
+            _envw.setdefault(_v['initial'], set()).add(_w['name'])
+_ann = m['meta'].get('projectAnn') or []
+ENV_TEXT = ('Workflow variables name %s. The project annotation says %s. See finding %s.'
+            % ('; '.join('<code>%s</code> in %d workflow(s)' % (E(k), len(v)) for k, v in sorted(_envw.items(), key=lambda kv: -len(kv[1]))[:6]) or 'no environment',
+               E(', '.join(_ann)) or 'nothing', fid('Environment markers') or 'n/a in this export'))
 saved = sorted({x for p in m['profiles'] for x in [p['saved']] if x})
 n_cols = sum(len(x['targetCols']) for x in m['mappings'])
 
@@ -59,7 +68,7 @@ P.append('<div class="cover"><h1>BSI MDM &ndash; Configuration Review</h1><div c
 P.append(kv([('Document', 'MDM_BSI-RPT-01'), ('Version', carbon.DOC_VERSION), ('Classification', carbon.CLASSIFICATION), ('Report date', today), ('Subject', 'Project <b>%s</b> (%s) and %d dictionary files' % (E(m['meta']['project']), E(SRC_NAME), len(DIC))),
              ('Review type', 'Static analysis of the exported configuration. Nothing was executed against a database or an Informatica domain.'),
              ('Audience', 'MDM / ETL / data-quality developers and the team leads who decide on the open questions in section 7'),
-             ('Companion material', 'Full documentation set in the folder <code>%s</code> (%d mapping pages, %d mapplets, %d workflows) and the filterable workbook <code>09_MDM_BSI_Specification.xlsx</code>' % (E(os.path.basename(os.path.dirname(os.path.abspath(OUTPDF)))), len(m['mappings']), len(m['mapplets']), len(m['workflows'])))]))
+             ('Companion material', 'Full documentation set in the folder <code>%s</code> (%d mapping pages, %d mapplets, %d workflows) and the filterable workbook <code>09_MDM_BSI_Specification.xlsx</code>. For a failed run use <code>11_Troubleshooting_Guide.md</code>' % (E(os.path.basename(os.path.dirname(os.path.abspath(OUTPDF)))), len(m['mappings']), len(m['mapplets']), len(m['workflows'])))]))
 P.append('<h2>Result in one glance</h2>')
 mx = max(CNT.values())
 P.append('<table><tr><th style="width:15%">Severity</th><th style="width:8%">Findings</th><th>&nbsp;</th></tr>' + ''.join(
@@ -78,7 +87,7 @@ P.append(kv([
     ('Format', 'Informatica IMX export, serialization spec version 14.0 (Informatica Developer / Data Integration Service project export)'),
     ('Project', '<code>%s</code>; internal annotation <code>projectName = %s</code>' % (E(m['meta']['project']), E((m['meta']['projectAnn'] or ['?'])[0]))),
     ('Latest activity visible in file', 'Profile save timestamps range %s to %s. The export date itself is not stored in the file.' % (E(saved[0].split(':')[0]) if saved else '?', E(saved[-1].split(':')[0]) if saved else '?')),
-    ('Environment', 'Unclear. The file name and project annotation say UAT, but the workflow variables point at DEV services (<code>%s</code>, <code>%s</code>, <code>%s</code>) and the main staging connection is named <code>Stg_Bsi_Dev</code> with internal id <code>Stg_Bsi_Uat</code>. See finding %s.' % (E(env_vars.get('v_service_name')), E(env_vars.get('v_domain_name')), E(env_vars.get('v_mrs_name')), fid('Environment markers') or 'n/a in this export')),
+    ('Environment', ENV_TEXT),
     ('Who exported it / from which host', 'Not recorded in the file. Please add this to the report if you know it.'),
 ]))
 P.append('<p><b>What the file contains</b></p>')
@@ -156,7 +165,7 @@ qs = [('Are the TOP / FETCH FIRST / LIMIT caps in the source queries test leftov
       ('Do the staging and landing tables have a default / sequence / trigger for ROWID_OBJECT?', 'Otherwise inserts fail on NOT NULL.', fid('ROWID_OBJECT')),
       ('What is the real key of the HIST_* tables, and is there a unique index?', 'Determines whether update-else-insert duplicates rows.', fid('no primary key')),
       ('Which DIS version is in use, and what does "maximum data errors = 1" do there?', 'Decides whether one oversized value rejects one row or fails the load.', fid('Source precision larger')),
-      ('Is the environment label wrong (UAT vs DEV), and who owns the export?', 'Needed before the config is promoted anywhere.', fid('Environment markers'))]
+      ('Which environment is this export meant for, and do the workflows that point at another one belong there? Who owns the export?', 'Needed before the config is promoted anywhere.', fid('Environment markers'))]
 qs = [q for q in qs if q[2]]                   # drop a question when this export has no matching finding
 for i, (a, b, c) in enumerate(qs, 1): P.append('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td></td></tr>' % (i, E(a), E(b), c))
 P.append('</table>')
@@ -167,9 +176,11 @@ P.append('<h2>8. Limits of this review</h2><ul>'
          '<li>Lineage through expressions is name-based. Long multi-step logic is shown as text and not proven equivalent.</li>'
          '<li>Lineage in the %d profiling mappings shows rule inputs as sources, which is correct for rules but is not a data copy.</li>'
          '<li>The password found in the export is masked everywhere in this report and in the documentation set. It is still present in the original XML file, so handle that file accordingly.</li>'
-         '<li>Coverage: the export has 248 element types. The whole file was parsed by script but not read line by line. Mappings, mapplets, workflows, profiles (with their rule bindings), tables, reference tables and connections were analysed. '
+         '<li>Coverage: the export has @ET@ element types. The whole file was parsed by script but not read line by line. Mappings, mapplets, workflows (including recovery, restart, session, command-task settings and parameter bindings), profiles (with their rule bindings), tables, reference tables and connections were analysed.'
          'Session settings, streaming settings, profile tuning and update-strategy expressions were checked and are uniform, so they produce no finding (the pushdown setting is not uniform and is reported). The REST schema and type-library definitions were not examined. A missing finding for an area does not prove the area is correct.</li>'
-         '<li>The reproducible scripts are in <code>bsi-mdm/tools</code>.</li></ul>' % sum(1 for x in m['mappings'] if x['name'].startswith('m_prf_')))
+         '<li>The reproducible scripts are in <code>bsi-mdm/tools</code>.</li></ul>'
+         % sum(1 for x in m['mappings'] if x['name'].startswith('m_prf_')))
+P[-1] = P[-1].replace('@ET@', str(m['meta'].get('elementTypes', 'an unknown number of')))
 P.append('</body></html>')
 
 out_html = os.path.splitext(OUTPDF)[0] + '.html'

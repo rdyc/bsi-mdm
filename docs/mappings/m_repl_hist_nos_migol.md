@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_repl_hist_nos_migol |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,9 +40,9 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_REPL_NOS_MIGOL | Source | 'REPL_NOS_MIGOL' @ Stg_Connection, 102 ports; **SQL override** (SEMI) |
-| Write_HIST_NOS_MIGOL | Target | 'HIST_NOS_MIGOL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert; preSQL 'CALL SP_NOS_MIGOL_INT();' |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)' |
+| Read_REPL_NOS_MIGOL | Source | `REPL_NOS_MIGOL` @ Stg_Connection, 102 ports; **SQL override** (SEMI) |
+| Write_HIST_NOS_MIGOL | Target | `HIST_NOS_MIGOL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert; preSQL `CALL SP_NOS_MIGOL_INT();` |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(CIF), DD_INSERT, DD_UPDATE)` |
 | Expression | Expression | 1 output expressions |
 
 ## Source SQL overrides
@@ -267,7 +267,7 @@ SELECT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `HIST_NOS_MIGOL`
 
@@ -384,7 +384,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-14 | Medium | Update-else-insert targets have no primary key defined in the table definition |
+| F-15 | Medium | Update-else-insert targets have no primary key defined in the table definition |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

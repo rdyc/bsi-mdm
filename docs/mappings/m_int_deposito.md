@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_deposito |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,13 +46,13 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Write_REPL_DEPOSITO | Target | 'REPL_DEPOSITO' @ Stg_Connection; load=Normal; truncate |
+| Write_REPL_DEPOSITO | Target | `REPL_DEPOSITO` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_DS_AZ_ACCOUNT_N_CLONE | Source | 'DS_AZ_ACCOUNT_N_CLONE' @ Stg_Connection, 4 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_DS_AZ_ACCOUNT_N_CLONE | Source | `DS_AZ_ACCOUNT_N_CLONE` @ Stg_Connection, 4 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -76,12 +76,12 @@ AND DATE_TIME > $P_UPDATED_AT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''1B'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''Deposito'' |
-| Expression1 | TABLE_NAME | string(255) | ''DS_AZ_ACCOUNT_N'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'1B'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'Deposito'` |
+| Expression1 | TABLE_NAME | string(255) | `'DS_AZ_ACCOUNT_N'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_DEPOSITO`
 

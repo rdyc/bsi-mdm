@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_supercif |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,9 +37,9 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Filter | Filter | 'SUPERCIF = CIF' |
-| Write_REPL_SUPERCIF_SINGLE | Target | 'REPL_SUPERCIF_SINGLE' @ Stg_Connection; load=Normal; truncate; postSQL 'CALL SP_REPL_SUPERCIF();' |
-| Read_DS_CIF_DUP1 | Source | 'DS_CIF_DUP1' @ Stg_Connection, 4 ports; **SQL override** (SEMI) |
+| Filter | Filter | `SUPERCIF = CIF` |
+| Write_REPL_SUPERCIF_SINGLE | Target | `REPL_SUPERCIF_SINGLE` @ Stg_Connection; load=Normal; truncate; postSQL `CALL SP_REPL_SUPERCIF();` |
+| Read_DS_CIF_DUP1 | Source | `DS_CIF_DUP1` @ Stg_Connection, 4 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -79,7 +79,7 @@ DB columns: 2, mapped: 2, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

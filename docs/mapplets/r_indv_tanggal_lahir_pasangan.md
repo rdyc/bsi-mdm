@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_tanggal_lahir_pasangan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -38,13 +38,36 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 1 output expressions |
-| Lookup_HIST_LOAN | Lookup | 'HIST_LOAN' @ Stg_Connection; cond 'CIF = CIF1'; multi-match=returnAny; persistent cache=false |
+| Lookup_HIST_LOAN | Lookup | `HIST_LOAN` @ Stg_Connection; cond `CIF = CIF1`; multi-match=returnAny; persistent cache=false |
 
 ## Expressions
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R' , IIF( INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0 AND ISNULL(Tanggal_Lahir_Pasangan) = 0 AND UPPER(LTRIM(RTRIM(Status_Perkawinan))) = 'MARRIED' AND AMOUNT > 0 AND ISNULL(AMOUNT) = 0, 'TRUE', 'FALSE' ) ,'OTHERS')' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    UPPER(LTRIM(RTRIM(Tipe_Nasabah))) = 'R',
+    IIF(
+        INSTR(UPPER(LTRIM(RTRIM(Jenis_Identitas))), 'NOMOR INDU') = 0
+        AND ISNULL(Tanggal_Lahir_Pasangan) = 0
+        AND UPPER(LTRIM(RTRIM(Status_Perkawinan))) = 'MARRIED'
+        AND AMOUNT > 0
+        AND ISNULL(AMOUNT) = 0,
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

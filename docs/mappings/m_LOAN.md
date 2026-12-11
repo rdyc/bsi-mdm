@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_LOAN |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -61,32 +61,32 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_REPL_LOAN | Source | 'REPL_LOAN' @ Stg_Connection, 19 ports |
-| mpl_kewarganegaraan_standalone | Mapplet | mapplet 'mpl_kewarganegaraan_standalone' |
-| mpl_nomor_identitas_standalone | Mapplet | mapplet 'mpl_nomor_identitas_standalone' |
-| mpl_spcl_chr_standalone | Mapplet | mapplet 'mpl_spcl_chr_standalone' |
-| mpl_tipe_nasabah_standalone | Mapplet | mapplet 'mpl_tipe_nasabah_standalone' |
-| mpl_alamat_gabungan2 | Mapplet | mapplet 'mpl_alamat_gabungan2' |
-| mpl_gender_standalone | Mapplet | mapplet 'mpl_gender_standalone' |
+| Read_REPL_LOAN | Source | `REPL_LOAN` @ Stg_Connection, 19 ports |
+| mpl_kewarganegaraan_standalone | Mapplet | mapplet `mpl_kewarganegaraan_standalone` |
+| mpl_nomor_identitas_standalone | Mapplet | mapplet `mpl_nomor_identitas_standalone` |
+| mpl_spcl_chr_standalone | Mapplet | mapplet `mpl_spcl_chr_standalone` |
+| mpl_tipe_nasabah_standalone | Mapplet | mapplet `mpl_tipe_nasabah_standalone` |
+| mpl_alamat_gabungan2 | Mapplet | mapplet `mpl_alamat_gabungan2` |
+| mpl_gender_standalone | Mapplet | mapplet `mpl_gender_standalone` |
 | Expression | Expression | 10 output expressions |
-| mpl_nama_identitas_standalone | Mapplet | mapplet 'mpl_nama_identitas_standalone' |
-| mpl_nama_ibu_kandung | Mapplet | mapplet 'mpl_nama_ibu_kandung' |
-| Write_STG_LOAN | Target | 'STG_LOAN' @ Stg_Connection; load=Normal; truncate |
+| mpl_nama_identitas_standalone | Mapplet | mapplet `mpl_nama_identitas_standalone` |
+| mpl_nama_ibu_kandung | Mapplet | mapplet `mpl_nama_ibu_kandung` |
+| Write_STG_LOAN | Target | `STG_LOAN` @ Stg_Connection; load=Normal; truncate |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | NOMOR_IDENTITAS | string(255) | 'NOMOR_IDENTITAS' |
-| Expression | NAMA_IDENTITAS | string(255) | 'NAMA_IDENTITAS' |
-| Expression | JENIS_KELAMIN | string(255) | 'JENIS_KELAMIN' |
-| Expression | TEMPAT_LAHIR | string(255) | 'TEMPAT_LAHIR' |
-| Expression | WARGA_NEGARA | string(255) | 'WARGA_NEGARA' |
-| Expression | TIPE_NASABAH | string(10) | 'TIPE_NASABAH' |
-| Expression | ALAMAT | string(255) | 'ALAMAT' |
-| Expression | NAMA_IBU_KANDUNG | string(50) | 'NAMA_IBU_KANDUNG' |
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression | UPDATE_TIME | date/time(29) | 'UPDATE_TIME' |
+| Expression | NOMOR_IDENTITAS | string(255) | `NOMOR_IDENTITAS` |
+| Expression | NAMA_IDENTITAS | string(255) | `NAMA_IDENTITAS` |
+| Expression | JENIS_KELAMIN | string(255) | `JENIS_KELAMIN` |
+| Expression | TEMPAT_LAHIR | string(255) | `TEMPAT_LAHIR` |
+| Expression | WARGA_NEGARA | string(255) | `WARGA_NEGARA` |
+| Expression | TIPE_NASABAH | string(10) | `TIPE_NASABAH` |
+| Expression | ALAMAT | string(255) | `ALAMAT` |
+| Expression | NAMA_IBU_KANDUNG | string(50) | `NAMA_IBU_KANDUNG` |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression | UPDATE_TIME | date/time(29) | `UPDATE_TIME` |
 
 ## Target `STG_LOAN`
 

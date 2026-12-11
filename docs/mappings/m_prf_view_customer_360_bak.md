@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_prf_view_customer_360_bak |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -30,268 +30,268 @@ _Diagram omitted (more than 45 objects, or no explicit links). Object list below
 
 | Name | Type | Detail |
 |---|---|---|
-| r_indv_alamat | Mapplet | mapplet 'r_indv_alamat' |
-| r_indv_alamat_perusahaan | Mapplet | mapplet 'r_indv_alamat_perusahaan' |
-| r_indv_alamat_sesuai_domisili_bo | Mapplet | mapplet 'r_indv_alamat_sesuai_domisili_bo' |
-| r_indv_alamat_tempat_kerja_bo | Mapplet | mapplet 'r_indv_alamat_tempat_kerja_bo' |
+| r_indv_alamat | Mapplet | mapplet `r_indv_alamat` |
+| r_indv_alamat_perusahaan | Mapplet | mapplet `r_indv_alamat_perusahaan` |
+| r_indv_alamat_sesuai_domisili_bo | Mapplet | mapplet `r_indv_alamat_sesuai_domisili_bo` |
+| r_indv_alamat_tempat_kerja_bo | Mapplet | mapplet `r_indv_alamat_tempat_kerja_bo` |
 | Expression | Expression | 154 output expressions |
-| r_indv_desa_kelurahan | Mapplet | mapplet 'r_indv_kelurahan' |
-| r_indv_gol_nasabah_lbus | Mapplet | mapplet 'r_indv_gol_nasabah_lbus' |
-| r_indv_hubungan_nasabah_siswa_nasabah_exa | Mapplet | mapplet 'r_indv_hubungan_nasabah_siswa_nasabah_exa' |
-| r_indv_jenis_identitas | Mapplet | mapplet 'r_indv_jenis_identitas' |
-| r_indv_jenis_identitas_bo | Mapplet | mapplet 'r_indv_jenis_identitas_bo' |
-| r_indv_jenis_kelamin | Mapplet | mapplet 'r_indv_jenis_kelamin' |
-| r_indv_jenis_kelamin_bo | Mapplet | mapplet 'r_indv_jenis_kelamin_bo' |
-| r_indv_jenis_pekerjaan | Mapplet | mapplet 'r_indv_jenis_pekerjaan' |
-| r_indv_jumlah_tanggungan | Mapplet | mapplet 'r_indv_jumlah_tanggungan' |
-| r_indv_kabupaten | Mapplet | mapplet 'r_indv_kabupaten' |
-| r_indv_kecamatan | Mapplet | mapplet 'r_indv_kecamatan' |
-| r_indv_kewarganegaraan_bo | Mapplet | mapplet 'r_indv_kewarganegaraan_bo' |
-| r_indv_kodepos | Mapplet | mapplet 'r_indv_kodepos' |
-| r_indv_nama_ibu_kandung | Mapplet | mapplet 'r_indv_nama_ibu_kandung' |
-| r_indv_nama_lengkap | Mapplet | mapplet 'r_indv_nama_lengkap' |
-| r_indv_nama_pasangan | Mapplet | mapplet 'r_indv_nama_pasangan' |
-| r_indv_nama_perusahaan_atau_nama_sekolah | Mapplet | mapplet 'r_indv_nama_perusahaan_atau_nama_sekolah' |
-| r_indv_jumlah_sumber_dana | Mapplet | mapplet 'r_indv_jumlah_sumber_dana' |
-| r_indv_nama_sesuai_identitas | Mapplet | mapplet 'r_indv_nama_sesuai_identitas' |
-| r_indv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo | Mapplet | mapplet 'r_indv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo' |
-| r_indv_negara | Mapplet | mapplet 'r_indv_negara' |
-| r_indv_no_identitas_bo | Mapplet | mapplet 'r_indv_no_identitas_bo' |
-| r_indv_no_telp_seluler_bo | Mapplet | mapplet 'r_indv_no_telp_seluler_bo' |
-| r_indv_no_tlp | Mapplet | mapplet 'r_indv_no_tlp' |
-| r_indv_no_tlp_hp | Mapplet | mapplet 'r_indv_no_tlp_hp' |
-| r_indv_no_tlp_tempat_kerja_bo | Mapplet | mapplet 'r_indv_no_tlp_tempat_kerja_bo' |
-| r_indv_nomor_identitas | Mapplet | mapplet 'r_indv_nomor_identitas' |
-| r_indv_npwp | Mapplet | mapplet 'r_indv_npwp' |
-| r_indv_pekerjaan_bo | Mapplet | mapplet 'r_indv_pekerjaan_bo' |
-| r_indv_pendidikan | Mapplet | mapplet 'r_indv_pendidikan' |
-| r_indv_provinsi | Mapplet | mapplet 'r_indv_provinsi' |
-| r_indv_status_perkawinan | Mapplet | mapplet 'r_indv_status_perkawinan' |
-| r_indv_status_pernikahan_bo | Mapplet | mapplet 'r_indv_status_pernikahan_bo' |
-| r_indv_sumber_dana | Mapplet | mapplet 'r_indv_sumber_dana' |
-| r_indv_sumber_dana_bo | Mapplet | mapplet 'r_indv_sumber_dana_bo' |
-| r_indv_tanggal_lahir_bo | Mapplet | mapplet 'r_indv_tanggal_lahir_bo' |
-| r_indv_tanggal_lahir_pasangan | Mapplet | mapplet 'r_indv_tanggal_lahir_pasangan' |
-| r_indv_tempat_lahir | Mapplet | mapplet 'r_indv_tempat_lahir' |
-| r_indv_tempat_lahir_bo | Mapplet | mapplet 'r_indv_tempat_lahir_bo' |
-| r_indv_tgl_expired_id_yyyymmdd | Mapplet | mapplet 'r_indv_tgl_expired_id_yyyymmdd' |
-| r_indv_tgl_lahir | Mapplet | mapplet 'r_indv_tgl_lahir' |
-| r_indv_warga_negara | Mapplet | mapplet 'r_indv_warga_negara' |
-| r_nindv_alamat_perusahaan | Mapplet | mapplet 'r_nindv_alamat_perusahaan' |
-| r_nindv_alamat_sesuai_domisili_bo | Mapplet | mapplet 'r_nindv_alamat_sesuai_domisili_bo' |
-| r_nindv_alamat_tempat_kerja_bo | Mapplet | mapplet 'r_nindv_alamat_tempat_kerja_bo' |
-| r_nindv_alamatpengurus_alamatpenanggungjawab1 | Mapplet | mapplet 'r_nindv_alamatpengurus_alamatpenanggungjawab1' |
-| r_nindv_bentuk_badan_usaha | Mapplet | mapplet 'r_nindv_bentuk_badan_usaha' |
-| r_nindv_bidangusaha_jenisaktivitas_jeniskegiatan | Mapplet | mapplet 'r_nindv_bidangusaha_jenisaktivitas_jeniskegiatan' |
-| r_indv_nomor_identitas_pasangan | Mapplet | mapplet 'r_indv_nomor_identitas_pasangan' |
-| r_nindv_desa_kelurahan | Mapplet | mapplet 'r_nindv_desa_kelurahan' |
-| r_nindv_gol_nasabah_lbus | Mapplet | mapplet 'r_nindv_gol_nasabah_lbus' |
-| r_nindv_jabatanpengurus_jabatanpenanggungjawab | Mapplet | mapplet 'r_nindv_jabatanpengurus_jabatanpenanggungjawab' |
-| r_nindv_jenis_identitas_bo | Mapplet | mapplet 'r_nindv_jenis_identitas_bo' |
-| r_nindv_jenis_identitas_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_jenis_identitas_pengurus_penanggungjawab' |
-| r_nindv_jeniskelaminpengurus_jeniskelaminpenanggungjawab | Mapplet | mapplet 'r_nindv_jeniskelaminpengurus_jeniskelaminpenanggungjawab' |
-| r_nindv_jenispekerjaan_pengurus | Mapplet | mapplet 'r_nindv_jenispekerjaan_pengurus' |
-| r_nindv_jumlah_sumber_dana | Mapplet | mapplet 'r_nindv_jumlah_sumber_dana' |
-| r_nindv_kecamatan | Mapplet | mapplet 'r_nindv_kecamatan' |
-| r_nindv_kecamatan_pengurus | Mapplet | mapplet 'r_nindv_kecamatan_pengurus' |
-| r_nindv_kelurahan_pengurus | Mapplet | mapplet 'r_nindv_kelurahan_pengurus' |
-| r_nindv_kewarganegaraan | Mapplet | mapplet 'r_nindv_kewarganegaraan' |
-| r_nindv_kewarganegaraan_bo | Mapplet | mapplet 'r_nindv_kewarganegaraan_bo' |
-| r_nindv_kewarganegaraan_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_kewarganegaraan_pengurus_penanggungjawab' |
-| r_nindv_kode_pos | Mapplet | mapplet 'r_nindv_kode_pos' |
-| r_nindv_kode_pos_pengurus | Mapplet | mapplet 'r_nindv_kode_pos_pengurus' |
-| r_nindv_kota_kabupaten | Mapplet | mapplet 'r_nindv_kota_kabupaten' |
-| r_nindv_kota_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_kota_pengurus_penanggungjawab' |
-| r_nindv_nama_lengkap | Mapplet | mapplet 'r_nindv_nama_lengkap' |
-| r_nindv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo | Mapplet | mapplet 'r_nindv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo' |
-| r_nindv_namapengurus_namapenanggungjawab | Mapplet | mapplet 'r_nindv_namapengurus_namapenanggungjawab' |
-| r_nindv_negara | Mapplet | mapplet 'r_nindv_negara' |
-| r_nindv_negara_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_negara_pengurus_penanggungjawab' |
-| r_nindv_no_akta | Mapplet | mapplet 'r_nindv_no_akta' |
-| r_nindv_no_hp_pengurus | Mapplet | mapplet 'r_nindv_no_hp_pengurus' |
-| r_nindv_no_identitas_bo | Mapplet | mapplet 'r_nindv_no_identitas_bo' |
-| r_nindv_no_telp_seluler_bo | Mapplet | mapplet 'r_nindv_no_telp_seluler_bo' |
-| r_nindv_no_tlp_kantor | Mapplet | mapplet 'r_nindv_no_tlp_kantor' |
-| r_nindv_no_tlp_tempat_kerja_bo | Mapplet | mapplet 'r_nindv_no_tlp_tempat_kerja_bo' |
-| r_nindv_nomor_identitas_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_nomor_identitas_pengurus_penanggungjawab' |
-| r_nindv_nosiup_nolegalitas | Mapplet | mapplet 'r_nindv_nosiup_nolegalitas' |
-| r_nindv_npwp | Mapplet | mapplet 'r_nindv_npwp' |
-| r_nindv_npwp_pengurus | Mapplet | mapplet 'r_nindv_npwp_pengurus' |
-| r_nindv_pekerjaan_bo | Mapplet | mapplet 'r_nindv_pekerjaan_bo' |
-| r_nindv_propinsi | Mapplet | mapplet 'r_nindv_propinsi' |
-| r_nindv_provinsi_pengurus | Mapplet | mapplet 'r_nindv_provinsi_pengurus' |
-| r_nindv_status_pernikahan_bo | Mapplet | mapplet 'r_nindv_status_pernikahan_bo' |
-| r_nindv_sumber_dana | Mapplet | mapplet 'r_nindv_sumber_dana' |
-| r_nindv_sumber_dana_bo | Mapplet | mapplet 'r_nindv_sumber_dana_bo' |
-| r_nindv_tanggal_lahir_bo | Mapplet | mapplet 'r_nindv_tanggal_lahir_bo' |
-| r_nindv_tanggal_lahir_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_tanggal_lahir_pengurus_penanggungjawab' |
-| r_nindv_tempat_lahir_bo | Mapplet | mapplet 'r_nindv_tempat_lahir_bo' |
-| r_nindv_tempat_lahir_pengurus_penanggungjawab | Mapplet | mapplet 'r_nindv_tempat_lahir_pengurus_penanggungjawab' |
-| r_nindv_tempat_pendirian | Mapplet | mapplet 'r_nindv_tempat_pendirian' |
-| r_nindv_tgl_akta | Mapplet | mapplet 'r_nindv_tgl_akta' |
-| r_nindv_tgl_expired_id_yyyymmdd_bo | Mapplet | mapplet 'r_nindv_tgl_expired_id_yyyymmdd_bo' |
-| r_nindv_tglterbitsiup_legalitas | Mapplet | mapplet 'r_nindv_tglterbitsiup_legalitas' |
-| Read_VIEW_CUSTOMER360 | Source | 'VIEW_CUSTOMER360' @ CMX_ORS, 125 ports |
-| Write_PRF_CUSTOMER360 | Target | 'PRF_CUSTOMER360' @ Stg_Connection; load=Normal; truncate |
+| r_indv_desa_kelurahan | Mapplet | mapplet `r_indv_kelurahan` |
+| r_indv_gol_nasabah_lbus | Mapplet | mapplet `r_indv_gol_nasabah_lbus` |
+| r_indv_hubungan_nasabah_siswa_nasabah_exa | Mapplet | mapplet `r_indv_hubungan_nasabah_siswa_nasabah_exa` |
+| r_indv_jenis_identitas | Mapplet | mapplet `r_indv_jenis_identitas` |
+| r_indv_jenis_identitas_bo | Mapplet | mapplet `r_indv_jenis_identitas_bo` |
+| r_indv_jenis_kelamin | Mapplet | mapplet `r_indv_jenis_kelamin` |
+| r_indv_jenis_kelamin_bo | Mapplet | mapplet `r_indv_jenis_kelamin_bo` |
+| r_indv_jenis_pekerjaan | Mapplet | mapplet `r_indv_jenis_pekerjaan` |
+| r_indv_jumlah_tanggungan | Mapplet | mapplet `r_indv_jumlah_tanggungan` |
+| r_indv_kabupaten | Mapplet | mapplet `r_indv_kabupaten` |
+| r_indv_kecamatan | Mapplet | mapplet `r_indv_kecamatan` |
+| r_indv_kewarganegaraan_bo | Mapplet | mapplet `r_indv_kewarganegaraan_bo` |
+| r_indv_kodepos | Mapplet | mapplet `r_indv_kodepos` |
+| r_indv_nama_ibu_kandung | Mapplet | mapplet `r_indv_nama_ibu_kandung` |
+| r_indv_nama_lengkap | Mapplet | mapplet `r_indv_nama_lengkap` |
+| r_indv_nama_pasangan | Mapplet | mapplet `r_indv_nama_pasangan` |
+| r_indv_nama_perusahaan_atau_nama_sekolah | Mapplet | mapplet `r_indv_nama_perusahaan_atau_nama_sekolah` |
+| r_indv_jumlah_sumber_dana | Mapplet | mapplet `r_indv_jumlah_sumber_dana` |
+| r_indv_nama_sesuai_identitas | Mapplet | mapplet `r_indv_nama_sesuai_identitas` |
+| r_indv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo | Mapplet | mapplet `r_indv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo` |
+| r_indv_negara | Mapplet | mapplet `r_indv_negara` |
+| r_indv_no_identitas_bo | Mapplet | mapplet `r_indv_no_identitas_bo` |
+| r_indv_no_telp_seluler_bo | Mapplet | mapplet `r_indv_no_telp_seluler_bo` |
+| r_indv_no_tlp | Mapplet | mapplet `r_indv_no_tlp` |
+| r_indv_no_tlp_hp | Mapplet | mapplet `r_indv_no_tlp_hp` |
+| r_indv_no_tlp_tempat_kerja_bo | Mapplet | mapplet `r_indv_no_tlp_tempat_kerja_bo` |
+| r_indv_nomor_identitas | Mapplet | mapplet `r_indv_nomor_identitas` |
+| r_indv_npwp | Mapplet | mapplet `r_indv_npwp` |
+| r_indv_pekerjaan_bo | Mapplet | mapplet `r_indv_pekerjaan_bo` |
+| r_indv_pendidikan | Mapplet | mapplet `r_indv_pendidikan` |
+| r_indv_provinsi | Mapplet | mapplet `r_indv_provinsi` |
+| r_indv_status_perkawinan | Mapplet | mapplet `r_indv_status_perkawinan` |
+| r_indv_status_pernikahan_bo | Mapplet | mapplet `r_indv_status_pernikahan_bo` |
+| r_indv_sumber_dana | Mapplet | mapplet `r_indv_sumber_dana` |
+| r_indv_sumber_dana_bo | Mapplet | mapplet `r_indv_sumber_dana_bo` |
+| r_indv_tanggal_lahir_bo | Mapplet | mapplet `r_indv_tanggal_lahir_bo` |
+| r_indv_tanggal_lahir_pasangan | Mapplet | mapplet `r_indv_tanggal_lahir_pasangan` |
+| r_indv_tempat_lahir | Mapplet | mapplet `r_indv_tempat_lahir` |
+| r_indv_tempat_lahir_bo | Mapplet | mapplet `r_indv_tempat_lahir_bo` |
+| r_indv_tgl_expired_id_yyyymmdd | Mapplet | mapplet `r_indv_tgl_expired_id_yyyymmdd` |
+| r_indv_tgl_lahir | Mapplet | mapplet `r_indv_tgl_lahir` |
+| r_indv_warga_negara | Mapplet | mapplet `r_indv_warga_negara` |
+| r_nindv_alamat_perusahaan | Mapplet | mapplet `r_nindv_alamat_perusahaan` |
+| r_nindv_alamat_sesuai_domisili_bo | Mapplet | mapplet `r_nindv_alamat_sesuai_domisili_bo` |
+| r_nindv_alamat_tempat_kerja_bo | Mapplet | mapplet `r_nindv_alamat_tempat_kerja_bo` |
+| r_nindv_alamatpengurus_alamatpenanggungjawab1 | Mapplet | mapplet `r_nindv_alamatpengurus_alamatpenanggungjawab1` |
+| r_nindv_bentuk_badan_usaha | Mapplet | mapplet `r_nindv_bentuk_badan_usaha` |
+| r_nindv_bidangusaha_jenisaktivitas_jeniskegiatan | Mapplet | mapplet `r_nindv_bidangusaha_jenisaktivitas_jeniskegiatan` |
+| r_indv_nomor_identitas_pasangan | Mapplet | mapplet `r_indv_nomor_identitas_pasangan` |
+| r_nindv_desa_kelurahan | Mapplet | mapplet `r_nindv_desa_kelurahan` |
+| r_nindv_gol_nasabah_lbus | Mapplet | mapplet `r_nindv_gol_nasabah_lbus` |
+| r_nindv_jabatanpengurus_jabatanpenanggungjawab | Mapplet | mapplet `r_nindv_jabatanpengurus_jabatanpenanggungjawab` |
+| r_nindv_jenis_identitas_bo | Mapplet | mapplet `r_nindv_jenis_identitas_bo` |
+| r_nindv_jenis_identitas_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_jenis_identitas_pengurus_penanggungjawab` |
+| r_nindv_jeniskelaminpengurus_jeniskelaminpenanggungjawab | Mapplet | mapplet `r_nindv_jeniskelaminpengurus_jeniskelaminpenanggungjawab` |
+| r_nindv_jenispekerjaan_pengurus | Mapplet | mapplet `r_nindv_jenispekerjaan_pengurus` |
+| r_nindv_jumlah_sumber_dana | Mapplet | mapplet `r_nindv_jumlah_sumber_dana` |
+| r_nindv_kecamatan | Mapplet | mapplet `r_nindv_kecamatan` |
+| r_nindv_kecamatan_pengurus | Mapplet | mapplet `r_nindv_kecamatan_pengurus` |
+| r_nindv_kelurahan_pengurus | Mapplet | mapplet `r_nindv_kelurahan_pengurus` |
+| r_nindv_kewarganegaraan | Mapplet | mapplet `r_nindv_kewarganegaraan` |
+| r_nindv_kewarganegaraan_bo | Mapplet | mapplet `r_nindv_kewarganegaraan_bo` |
+| r_nindv_kewarganegaraan_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_kewarganegaraan_pengurus_penanggungjawab` |
+| r_nindv_kode_pos | Mapplet | mapplet `r_nindv_kode_pos` |
+| r_nindv_kode_pos_pengurus | Mapplet | mapplet `r_nindv_kode_pos_pengurus` |
+| r_nindv_kota_kabupaten | Mapplet | mapplet `r_nindv_kota_kabupaten` |
+| r_nindv_kota_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_kota_pengurus_penanggungjawab` |
+| r_nindv_nama_lengkap | Mapplet | mapplet `r_nindv_nama_lengkap` |
+| r_nindv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo | Mapplet | mapplet `r_nindv_nama1_nama_orang_tua1_nama_sesuai_identitas_bo` |
+| r_nindv_namapengurus_namapenanggungjawab | Mapplet | mapplet `r_nindv_namapengurus_namapenanggungjawab` |
+| r_nindv_negara | Mapplet | mapplet `r_nindv_negara` |
+| r_nindv_negara_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_negara_pengurus_penanggungjawab` |
+| r_nindv_no_akta | Mapplet | mapplet `r_nindv_no_akta` |
+| r_nindv_no_hp_pengurus | Mapplet | mapplet `r_nindv_no_hp_pengurus` |
+| r_nindv_no_identitas_bo | Mapplet | mapplet `r_nindv_no_identitas_bo` |
+| r_nindv_no_telp_seluler_bo | Mapplet | mapplet `r_nindv_no_telp_seluler_bo` |
+| r_nindv_no_tlp_kantor | Mapplet | mapplet `r_nindv_no_tlp_kantor` |
+| r_nindv_no_tlp_tempat_kerja_bo | Mapplet | mapplet `r_nindv_no_tlp_tempat_kerja_bo` |
+| r_nindv_nomor_identitas_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_nomor_identitas_pengurus_penanggungjawab` |
+| r_nindv_nosiup_nolegalitas | Mapplet | mapplet `r_nindv_nosiup_nolegalitas` |
+| r_nindv_npwp | Mapplet | mapplet `r_nindv_npwp` |
+| r_nindv_npwp_pengurus | Mapplet | mapplet `r_nindv_npwp_pengurus` |
+| r_nindv_pekerjaan_bo | Mapplet | mapplet `r_nindv_pekerjaan_bo` |
+| r_nindv_propinsi | Mapplet | mapplet `r_nindv_propinsi` |
+| r_nindv_provinsi_pengurus | Mapplet | mapplet `r_nindv_provinsi_pengurus` |
+| r_nindv_status_pernikahan_bo | Mapplet | mapplet `r_nindv_status_pernikahan_bo` |
+| r_nindv_sumber_dana | Mapplet | mapplet `r_nindv_sumber_dana` |
+| r_nindv_sumber_dana_bo | Mapplet | mapplet `r_nindv_sumber_dana_bo` |
+| r_nindv_tanggal_lahir_bo | Mapplet | mapplet `r_nindv_tanggal_lahir_bo` |
+| r_nindv_tanggal_lahir_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_tanggal_lahir_pengurus_penanggungjawab` |
+| r_nindv_tempat_lahir_bo | Mapplet | mapplet `r_nindv_tempat_lahir_bo` |
+| r_nindv_tempat_lahir_pengurus_penanggungjawab | Mapplet | mapplet `r_nindv_tempat_lahir_pengurus_penanggungjawab` |
+| r_nindv_tempat_pendirian | Mapplet | mapplet `r_nindv_tempat_pendirian` |
+| r_nindv_tgl_akta | Mapplet | mapplet `r_nindv_tgl_akta` |
+| r_nindv_tgl_expired_id_yyyymmdd_bo | Mapplet | mapplet `r_nindv_tgl_expired_id_yyyymmdd_bo` |
+| r_nindv_tglterbitsiup_legalitas | Mapplet | mapplet `r_nindv_tglterbitsiup_legalitas` |
+| Read_VIEW_CUSTOMER360 | Source | `VIEW_CUSTOMER360` @ CMX_ORS, 125 ports |
+| Write_PRF_CUSTOMER360 | Target | `PRF_CUSTOMER360` @ Stg_Connection; load=Normal; truncate |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | R_ALMT_SESUAI_DMSLI_BARU | string(10) | 'R_ALMT_SESUAI_DMSLI_BARU' |
-| Expression | R_ALMT_PERUSH_BARU | string(10) | 'R_ALMT_PERUSH_BARU' |
-| Expression | R_ALMT_TEMPAT_KRJ_BARU | string(10) | 'R_ALMT_TEMPAT_KRJ_BARU' |
-| Expression | R_INDV_ALMT_BARU | string(10) | 'R_INDV_ALMT_BARU' |
-| Expression | R_INDV_ALMT_LAMA | string(10) | 'R_INDV_ALMT_LAMA' |
-| Expression | R_DESA_KEL_LAMA | string(10) | 'R_DESA_KEL_LAMA' |
-| Expression | R_DESA_KEL_BARU | string(10) | 'R_DESA_KEL_BARU' |
-| Expression | R_INDV_GOL_NSBH_LBUS_BARU | string(19) | 'R_INDV_GOL_NSBH_LBUS_BARU' |
-| Expression | R_INDV_GOL_NSBH_LBUS_LAMA | string(10) | 'R_INDV_GOL_NSBH_LBUS_LAMA' |
-| Expression | R_INDV_HUB_NSBH_SISWA_NSBH_EXA_BARU | string(10) | 'R_INDV_HUB_NSBH_SISWA_NSBH_EXA_BARU' |
-| Expression | R_INDV_JNS_ID_BARU | string(10) | 'R_INDV_JNS_ID_BARU' |
-| Expression | R_INDV_JNS_ID_LAMA | string(10) | 'R_INDV_JNS_ID_LAMA' |
-| Expression | R_INDV_JNS_IDENTITAS_BO_BARU | string(10) | 'R_INDV_JNS_IDENTITAS_BO_BARU' |
-| Expression | R_INDV_JNS_KLMN_BARU | string(10) | 'R_INDV_JNS_KLMN_BARU' |
-| Expression | R_INDV_JNS_KLMN_LAMA | string(10) | 'R_INDV_JNS_KLMN_LAMA' |
-| Expression | R_INDV_JNS_KEL_BO | string(10) | 'R_INDV_JNS_KEL_BO' |
-| Expression | R_INDV_JNS_PKRJN_BARU | string(10) | 'R_INDV_JNS_PKRJN_BARU' |
-| Expression | R_INDV_JNS_PKRJN_LAMA | string(10) | 'R_INDV_JNS_PKRJN_LAMA' |
-| Expression | R_INDV_JML_SB_DANA_BARU | string(50) | 'R_INDV_JML_SB_DANA_BARU' |
-| Expression | R_INDV_JML_SB_DANA_LAMA | string(50) | 'R_INDV_JML_SB_DANA_LAMA' |
-| Expression | R_INDV_JML_TGGNG | string(10) | 'R_INDV_JML_TGGNG' |
-| Expression | R_INDV_KAB_BARU | string(10) | 'R_INDV_KAB_BARU' |
-| Expression | R_INDV_KAB_LAMA | string(10) | 'R_INDV_KAB_LAMA' |
-| Expression | R_INDV_KEC_BARU | string(10) | 'R_INDV_KEC_BARU' |
-| Expression | R_INDV_KEC_LAMA | string(10) | 'R_INDV_KEC_LAMA' |
-| Expression | R_INDV_KEWARGANEGARAAN_BO_BARU | string(10) | 'R_INDV_KEWARGANEGARAAN_BO_BARU' |
-| Expression | R_INDV_KODEPOS_BARU | string(10) | 'R_INDV_KODEPOS_BARU' |
-| Expression | R_INDV_KODEPOS_LAMA | string(10) | 'R_INDV_KODEPOS_LAMA' |
-| Expression | R_INDV_NM_IBU_KNDNG_BARU | string(10) | 'R_INDV_NM_IBU_KNDNG_BARU' |
-| Expression | R_INDV_NM_IBU_KNDNG_LAMA | string(10) | 'R_INDV_NM_IBU_KNDNG_LAMA' |
-| Expression | R_INDV_NM_LNGKP_BARU | string(10) | 'R_INDV_NM_LNGKP_BARU' |
-| Expression | R_INDV_NM_LNGKP_LAMA | string(10) | 'R_INDV_NM_LNGKP_LAMA' |
-| Expression | R_INDV_NM_PSNGN_BARU | string(10) | 'R_INDV_NM_PSNGN_BARU' |
-| Expression | R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_BARU | string(10) | 'R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_BARU' |
-| Expression | R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_LAMA | string(10) | 'R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_LAMA' |
-| Expression | R_INDV_NM_SS_IDENTITAS | string(10) | 'R_INDV_NM_SS_IDENTITAS' |
-| Expression | R_INDV_NM1_NM_ORTU1 | string(10) | 'R_INDV_NM1_NM_ORTU1' |
-| Expression | R_INDV_NEGARA_BARU | string(10) | 'R_INDV_NEGARA_BARU' |
-| Expression | R_INDV_NEGARA_LAMA | string(10) | 'R_INDV_NEGARA_LAMA' |
-| Expression | R_INDV_NO_IDENTITAS_BO | string(10) | 'R_INDV_NO_IDENTITAS_BO' |
-| Expression | R_INDV_NO_TLP_SLR_BO | string(10) | 'R_INDV_NO_TLP_SLR_BO' |
-| Expression | R_INDV_NO_TLP_BARU | string(10) | 'R_INDV_NO_TLP_BARU' |
-| Expression | R_INDV_NO_TLP_LAMA | string(10) | 'R_INDV_NO_TLP_LAMA' |
-| Expression | R_INDV_NO_TLP_HP_BARU | string(10) | 'R_INDV_NO_TLP_HP_BARU' |
-| Expression | R_INDV_NO_TLP_HP_LAMA | string(10) | 'R_INDV_NO_TLP_HP_LAMA' |
-| Expression | R_INDV_NO_TLP_TMP_KRJ_BO | string(10) | 'R_INDV_NO_TLP_TMP_KRJ_BO' |
-| Expression | R_INDV_NMR_IDENTITAS | string(10) | 'R_INDV_NMR_IDENTITAS' |
-| Expression | R_INDV_NMR_IDENTITAS_PSNGN | string(10) | 'R_INDV_NMR_IDENTITAS_PSNGN' |
-| Expression | R_INDV_NPWP_BARU | string(10) | 'R_INDV_NPWP_BARU' |
-| Expression | R_INDV_NPWP_LAMA | string(10) | 'R_INDV_NPWP_LAMA' |
-| Expression | R_INDV_PEKERJAAN_BO | string(10) | 'R_INDV_PEKERJAAN_BO' |
-| Expression | R_INDV_PENDIDIKAN_BARU | string(10) | 'R_INDV_PENDIDIKAN_BARU' |
-| Expression | R_INDV_PENDIDIKAN_LAMA | string(10) | 'R_INDV_PENDIDIKAN_LAMA' |
-| Expression | R_INDV_PROVINSI_BARU | string(10) | 'R_INDV_PROVINSI_BARU' |
-| Expression | R_INDV_PROVINSI_LAMA | string(10) | 'R_INDV_PROVINSI_LAMA' |
-| Expression | R_INDV_STATUS_PRKWN_BARU | string(10) | 'R_INDV_STATUS_PRKWN_BARU' |
-| Expression | R_INDV_STATUS_PRKWN_LAMA | string(10) | 'R_INDV_STATUS_PRKWN_LAMA' |
-| Expression | R_INDV_STATUS_PERNIKAHAN_BO_BARU | string(10) | 'R_INDV_STATUS_PERNIKAHAN_BO_BARU' |
-| Expression | R_INDV_SUMBER_DANA_BARU | string(10) | 'R_INDV_SUMBER_DANA_BARU' |
-| Expression | R_INDV_SUMBER_DANA_BO_BARU | string(10) | 'R_INDV_SUMBER_DANA_BO_BARU' |
-| Expression | R_INDV_TGL_LAHIR_BO_BARU | string(10) | 'R_INDV_TGL_LAHIR_BO_BARU' |
-| Expression | R_INDV_TGL_LHR_PSGN_BARU | string(10) | 'R_INDV_TGL_LHR_PSGN_BARU' |
-| Expression | R_INDV_TMPT_LHR_BARU | string(10) | 'R_INDV_TMPT_LHR_BARU' |
-| Expression | R_INDV_TMPT_LHR_BO_BARU | string(10) | 'R_INDV_TMPT_LHR_BO_BARU' |
-| Expression | R_INDV_TGL_EXPIRED_ID_YYYYMMDD_BARU | string(10) | 'R_INDV_TGL_EXPIRED_ID_YYYYMMDD_BARU' |
-| Expression | R_INDV_TGL_LHR_BARU | string(10) | 'R_INDV_TGL_LHR_BARU' |
-| Expression | R_INDV_TGL_LHR_LAMA | string(10) | 'R_INDV_TGL_LHR_LAMA' |
-| Expression | R_INDV_WRG_NGR_BARU | string(10) | 'R_INDV_WRG_NGR_BARU' |
-| Expression | R_INDV_NMR_IDNTTS_PSGN_BARU | string(10) | 'R_INDV_NMR_IDNTTS_PSGN_BARU' |
-| Expression | R_INDV_WRG_NGR_LAMA | string(10) | 'R_INDV_WRG_NGR_LAMA' |
-| Expression | R_NINDV_ALMT_PRSHAAN_BARU | string(100) | 'R_NINDV_ALMT_PRSHAAN_BARU' |
-| Expression | R_NINDV_ALMT_PRSHAAN_LAMA | string(100) | 'R_NINDV_ALMT_PRSHAAN_LAMA' |
-| Expression | R_NINDV_ALMT_SESUAI_DMSLI_BO_BARU | string(100) | 'R_NINDV_ALMT_SESUAI_DMSLI_BO_BARU' |
-| Expression | R_NINDV_ALMT_TMPT_KRJA_BO_BARU | string(100) | 'R_NINDV_ALMT_TMPT_KRJA_BO_BARU' |
-| Expression | R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_BARU | string(10) | 'R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_BARU' |
-| Expression | R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_LAMA | string(10) | 'R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_LAMA' |
-| Expression | R_NINDV_BNTK_BDN_USH_BARU | string(20) | 'R_NINDV_BNTK_BDN_USH_BARU' |
-| Expression | R_NINDV_BNTK_BDN_USH_LAMA | string(10) | 'R_NINDV_BNTK_BDN_USH_LAMA' |
-| Expression | R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_BARU | string(10) | 'R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_BARU' |
-| Expression | R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_LAMA | string(10) | 'R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_LAMA' |
-| Expression | R_NINDV_DS_KLRHN_BARU | string(20) | 'R_NINDV_DS_KLRHN_BARU' |
-| Expression | R_NINDV_DS_KLRHN_LAMA | string(10) | 'R_NINDV_DS_KLRHN_LAMA' |
-| Expression | R_NINDV_GOL_NSBH_LBUS_BARU | string(10) | 'R_NINDV_GOL_NSBH_LBUS_BARU' |
-| Expression | R_NINDV_GOL_NSBH_LBUS_LAMA | string(10) | 'R_NINDV_GOL_NSBH_LBUS_LAMA' |
-| Expression | R_NINDV_JBTNPNGRS_JBTNPNGGNGJWB_BARU | string(10) | 'R_NINDV_JBTNPNGRS_JBTNPNGGNGJWB_BARU' |
-| Expression | R_NINDV_JNS_IDNTTS_BO_BARU | string(10) | 'R_NINDV_JNS_IDNTTS_BO_BARU' |
-| Expression | R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_BARU | string(10) | 'R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_BARU' |
-| Expression | R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_LAMA | string(10) | 'R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_LAMA' |
-| Expression | R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_BARU | string(10) | 'R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_BARU' |
-| Expression | R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_LAMA | string(10) | 'R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_LAMA' |
-| Expression | R_NINDV_JNSPKRJAAN_PNGRS_BARU | string(10) | 'R_NINDV_JNSPKRJAAN_PNGRS_BARU' |
-| Expression | R_NINDV_JMLH_SMBR_DN_BARU | string(10) | 'R_NINDV_JMLH_SMBR_DN_BARU' |
-| Expression | R_NINDV_JMLH_SMBR_DN_LAMA | string(10) | 'R_NINDV_JMLH_SMBR_DN_LAMA' |
-| Expression | R_NINDV_KCMTN_BARU | string(20) | 'R_NINDV_KCMTN_BARU' |
-| Expression | R_NINDV_KCMTN_LAMA | string(10) | 'R_NINDV_KCMTN_LAMA' |
-| Expression | R_NINDV_KCMTN_PNGRS_BARU | string(10) | 'R_NINDV_KCMTN_PNGRS_BARU' |
-| Expression | R_NINDV_KLRHN_PNGRS_BARU | string(10) | 'R_NINDV_KLRHN_PNGRS_BARU' |
-| Expression | R_NINDV_KWRGNGRAAN_BARU | string(10) | 'R_NINDV_KWRGNGRAAN_BARU' |
-| Expression | R_NINDV_KWRGNGRAAN_LAMA | string(10) | 'R_NINDV_KWRGNGRAAN_LAMA' |
-| Expression | R_NINDV_KWRGNGRAAN_BO_BARU | string(6) | 'R_NINDV_KWRGNGRAAN_BO_BARU' |
-| Expression | R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_BARU | string(10) | 'R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_BARU' |
-| Expression | R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_LAMA | string(10) | 'R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_LAMA' |
-| Expression | R_NINDV_KODE_POS_BARU | string(10) | 'R_NINDV_KODE_POS_BARU' |
-| Expression | R_NINDV_KODE_POS_LAMA | string(10) | 'R_NINDV_KODE_POS_LAMA' |
-| Expression | R_NINDV_KODE_POS_PNGRS_BARU | string(10) | 'R_NINDV_KODE_POS_PNGRS_BARU' |
-| Expression | R_NINDV_KT_KBPTN_BARU | string(10) | 'R_NINDV_KT_KBPTN_BARU' |
-| Expression | R_NINDV_KT_KBPTN_LAMA | string(10) | 'R_NINDV_KT_KBPTN_LAMA' |
-| Expression | R_NINDV_KT_PNGRS_PNGGNGJWB_BARU | string(10) | 'R_NINDV_KT_PNGRS_PNGGNGJWB_BARU' |
-| Expression | R_NINDV_KT_PNGRS_PNGGNGJWB_LAMA | string(10) | 'R_NINDV_KT_PNGRS_PNGGNGJWB_LAMA' |
-| Expression | R_NINDV_NM_LNGKP_BARU | string(50) | 'R_NINDV_NM_LNGKP_BARU' |
-| Expression | R_NINDV_NM_LNGKP_LAMA | string(50) | 'R_NINDV_NM_LNGKP_LAMA' |
-| Expression | R_NINDV_NM1_NM_ORTU1_NM_SSUAI_IDNTTS_BO_BARU | string(10) | 'R_NINDV_NM1_NM_ORTU1_NM_SSUAI_IDNTTS_BO_BARU' |
-| Expression | R_NINDV_NM_PNGRS_NM_PNGNG_JWB_BARU | string(10) | 'R_NINDV_NM_PNGRS_NM_PNGNG_JWB_BARU' |
-| Expression | R_NINDV_NM_PNGRS_NM_PNGNG_JWB_LAMA | string(10) | 'R_NINDV_NM_PNGRS_NM_PNGNG_JWB_LAMA' |
-| Expression | R_NINDV_NGR_BARU | string(10) | 'R_NINDV_NGR_BARU' |
-| Expression | R_NINDV_NGR_LAMA | string(10) | 'R_NINDV_NGR_LAMA' |
-| Expression | R_NINDV_NGR_PNGRS_PNGGNG_JWB_BARU | string(20) | 'R_NINDV_NGR_PNGRS_PNGGNG_JWB_BARU' |
-| Expression | R_NINDV_NGR_PNGRS_PNGGNG_JWB_LAMA | string(20) | 'R_NINDV_NGR_PNGRS_PNGGNG_JWB_LAMA' |
-| Expression | R_NINDV_NO_AKTA_BARU | string(10) | 'R_NINDV_NO_AKTA_BARU' |
-| Expression | R_NINDV_NO_AKTA_LAMA | string(10) | 'R_NINDV_NO_AKTA_LAMA' |
-| Expression | R_NINDV_NO_HP_PNGRS_BARU | string(20) | 'R_NINDV_NO_HP_PNGRS_BARU' |
-| Expression | R_NINDV_NO_HP_PNGRS_LAMA | string(20) | 'R_NINDV_NO_HP_PNGRS_LAMA' |
-| Expression | R_NINDV_NO_IDENTITAS_BO_BARU | string(10) | 'R_NINDV_NO_IDENTITAS_BO_BARU' |
-| Expression | R_NINDV_NO_TLP_SELULER_BO_BARU | string(14) | 'R_NINDV_NO_TLP_SELULER_BO_BARU' |
-| Expression | R_NINDV_NO_TLP_KANTOR_BARU | string(20) | 'R_NINDV_NO_TLP_KANTOR_BARU' |
-| Expression | R_NINDV_NO_TLP_KANTOR_LAMA | string(20) | 'R_NINDV_NO_TLP_KANTOR_LAMA' |
-| Expression | R_NINDV_NO_TLP_TMP_KERJA_BO_BARU | string(12) | 'R_NINDV_NO_TLP_TMP_KERJA_BO_BARU' |
-| Expression | R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_BARU | string(10) | 'R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_BARU' |
-| Expression | R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_LAMA | string(10) | 'R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_LAMA' |
-| Expression | R_NINDV_NOSIUP_NOLEGALITAS_BARU | string(10) | 'R_NINDV_NOSIUP_NOLEGALITAS_BARU' |
-| Expression | R_NINDV_NOSIUP_NOLEGALITAS_LAMA | string(10) | 'R_NINDV_NOSIUP_NOLEGALITAS_LAMA' |
-| Expression | R_NINDV_NPWP_BARU | string(20) | 'R_NINDV_NPWP_BARU' |
-| Expression | R_NINDV_NPWP_LAMA | string(10) | 'R_NINDV_NPWP_LAMA' |
-| Expression | R_NINDV_NPWP_PENGURUS_BARU | string(20) | 'R_NINDV_NPWP_PENGURUS_BARU' |
-| Expression | R_NINDV_NPWP_PENGURUS_LAMA | string(20) | 'R_NINDV_NPWP_PENGURUS_LAMA' |
-| Expression | R_NINDV_PEKERJAAN_BO_BARU | string(10) | 'R_NINDV_PEKERJAAN_BO_BARU' |
-| Expression | R_NINDV_PROPINSI_BARU | string(10) | 'R_NINDV_PROPINSI_BARU' |
-| Expression | R_NINDV_PROVINSI_PENGURUS_BARU | string(30) | 'R_NINDV_PROVINSI_PENGURUS_BARU' |
-| Expression | R_NINDV_STATUS_PERNIKAHAN_BO_BARU | string(10) | 'R_NINDV_STATUS_PERNIKAHAN_BO_BARU' |
-| Expression | R_NINDV_SUMBER_DANA_BARU | string(10) | 'R_NINDV_SUMBER_DANA_BARU' |
-| Expression | R_NINDV_SUMBER_DANA_BO_BARU | string(10) | 'R_NINDV_SUMBER_DANA_BO_BARU' |
-| Expression | R_NINDV_TANGGAL_LHR_BO_BARU | string(10) | 'R_NINDV_TANGGAL_LHR_BO_BARU' |
-| Expression | R_NINDV_TGL_LHR_PENGURUS_BARU | string(10) | 'R_NINDV_TGL_LHR_PENGURUS_BARU' |
-| Expression | R_NINDV_TGL_LHR_PENGURUS_LAMA | string(10) | 'R_NINDV_TGL_LHR_PENGURUS_LAMA' |
-| Expression | R_NINDV_TEMPAT_LHR_BO_BARU | string(10) | 'R_NINDV_TEMPAT_LHR_BO_BARU' |
-| Expression | R_NINDV_TMPT_LHR_PENGURUS_BARU | string(10) | 'R_NINDV_TMPT_LHR_PENGURUS_BARU' |
-| Expression | R_NINDV_TMPT_LHR_PENGURUS_LAMA | string(10) | 'R_NINDV_TMPT_LHR_PENGURUS_LAMA' |
-| Expression | R_NINDV_TEMPAT_PENDIRIAN_BARU | string(10) | 'R_NINDV_TEMPAT_PENDIRIAN_BARU' |
-| Expression | R_NINDV_TGL_AKTA_BARU | string(10) | 'R_NINDV_TGL_AKTA_BARU' |
-| Expression | R_NINDV_TGL_AKTA_LAMA | string(10) | 'R_NINDV_TGL_AKTA_LAMA' |
-| Expression | R_NINDV_TGL_EXPIRED_BO_BARU | string(100) | 'R_NINDV_TGL_EXPIRED_BO_BARU' |
-| Expression | R_NINDV_TGLTERBIT_SIUP_LEGALITAS_BARU | string(10) | 'R_NINDV_TGLTERBIT_SIUP_LEGALITAS_BARU' |
-| Expression | R_NINDV_TGLTERBIT_SIUP_LEGALITAS_LAMA | string(10) | 'R_NINDV_TGLTERBIT_SIUP_LEGALITAS_LAMA' |
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | R_ALMT_SESUAI_DMSLI_BARU | string(10) | `R_ALMT_SESUAI_DMSLI_BARU` |
+| Expression | R_ALMT_PERUSH_BARU | string(10) | `R_ALMT_PERUSH_BARU` |
+| Expression | R_ALMT_TEMPAT_KRJ_BARU | string(10) | `R_ALMT_TEMPAT_KRJ_BARU` |
+| Expression | R_INDV_ALMT_BARU | string(10) | `R_INDV_ALMT_BARU` |
+| Expression | R_INDV_ALMT_LAMA | string(10) | `R_INDV_ALMT_LAMA` |
+| Expression | R_DESA_KEL_LAMA | string(10) | `R_DESA_KEL_LAMA` |
+| Expression | R_DESA_KEL_BARU | string(10) | `R_DESA_KEL_BARU` |
+| Expression | R_INDV_GOL_NSBH_LBUS_BARU | string(19) | `R_INDV_GOL_NSBH_LBUS_BARU` |
+| Expression | R_INDV_GOL_NSBH_LBUS_LAMA | string(10) | `R_INDV_GOL_NSBH_LBUS_LAMA` |
+| Expression | R_INDV_HUB_NSBH_SISWA_NSBH_EXA_BARU | string(10) | `R_INDV_HUB_NSBH_SISWA_NSBH_EXA_BARU` |
+| Expression | R_INDV_JNS_ID_BARU | string(10) | `R_INDV_JNS_ID_BARU` |
+| Expression | R_INDV_JNS_ID_LAMA | string(10) | `R_INDV_JNS_ID_LAMA` |
+| Expression | R_INDV_JNS_IDENTITAS_BO_BARU | string(10) | `R_INDV_JNS_IDENTITAS_BO_BARU` |
+| Expression | R_INDV_JNS_KLMN_BARU | string(10) | `R_INDV_JNS_KLMN_BARU` |
+| Expression | R_INDV_JNS_KLMN_LAMA | string(10) | `R_INDV_JNS_KLMN_LAMA` |
+| Expression | R_INDV_JNS_KEL_BO | string(10) | `R_INDV_JNS_KEL_BO` |
+| Expression | R_INDV_JNS_PKRJN_BARU | string(10) | `R_INDV_JNS_PKRJN_BARU` |
+| Expression | R_INDV_JNS_PKRJN_LAMA | string(10) | `R_INDV_JNS_PKRJN_LAMA` |
+| Expression | R_INDV_JML_SB_DANA_BARU | string(50) | `R_INDV_JML_SB_DANA_BARU` |
+| Expression | R_INDV_JML_SB_DANA_LAMA | string(50) | `R_INDV_JML_SB_DANA_LAMA` |
+| Expression | R_INDV_JML_TGGNG | string(10) | `R_INDV_JML_TGGNG` |
+| Expression | R_INDV_KAB_BARU | string(10) | `R_INDV_KAB_BARU` |
+| Expression | R_INDV_KAB_LAMA | string(10) | `R_INDV_KAB_LAMA` |
+| Expression | R_INDV_KEC_BARU | string(10) | `R_INDV_KEC_BARU` |
+| Expression | R_INDV_KEC_LAMA | string(10) | `R_INDV_KEC_LAMA` |
+| Expression | R_INDV_KEWARGANEGARAAN_BO_BARU | string(10) | `R_INDV_KEWARGANEGARAAN_BO_BARU` |
+| Expression | R_INDV_KODEPOS_BARU | string(10) | `R_INDV_KODEPOS_BARU` |
+| Expression | R_INDV_KODEPOS_LAMA | string(10) | `R_INDV_KODEPOS_LAMA` |
+| Expression | R_INDV_NM_IBU_KNDNG_BARU | string(10) | `R_INDV_NM_IBU_KNDNG_BARU` |
+| Expression | R_INDV_NM_IBU_KNDNG_LAMA | string(10) | `R_INDV_NM_IBU_KNDNG_LAMA` |
+| Expression | R_INDV_NM_LNGKP_BARU | string(10) | `R_INDV_NM_LNGKP_BARU` |
+| Expression | R_INDV_NM_LNGKP_LAMA | string(10) | `R_INDV_NM_LNGKP_LAMA` |
+| Expression | R_INDV_NM_PSNGN_BARU | string(10) | `R_INDV_NM_PSNGN_BARU` |
+| Expression | R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_BARU | string(10) | `R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_BARU` |
+| Expression | R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_LAMA | string(10) | `R_INDV_NM_PRSHAAN_ATAU_NM_SKLH_LAMA` |
+| Expression | R_INDV_NM_SS_IDENTITAS | string(10) | `R_INDV_NM_SS_IDENTITAS` |
+| Expression | R_INDV_NM1_NM_ORTU1 | string(10) | `R_INDV_NM1_NM_ORTU1` |
+| Expression | R_INDV_NEGARA_BARU | string(10) | `R_INDV_NEGARA_BARU` |
+| Expression | R_INDV_NEGARA_LAMA | string(10) | `R_INDV_NEGARA_LAMA` |
+| Expression | R_INDV_NO_IDENTITAS_BO | string(10) | `R_INDV_NO_IDENTITAS_BO` |
+| Expression | R_INDV_NO_TLP_SLR_BO | string(10) | `R_INDV_NO_TLP_SLR_BO` |
+| Expression | R_INDV_NO_TLP_BARU | string(10) | `R_INDV_NO_TLP_BARU` |
+| Expression | R_INDV_NO_TLP_LAMA | string(10) | `R_INDV_NO_TLP_LAMA` |
+| Expression | R_INDV_NO_TLP_HP_BARU | string(10) | `R_INDV_NO_TLP_HP_BARU` |
+| Expression | R_INDV_NO_TLP_HP_LAMA | string(10) | `R_INDV_NO_TLP_HP_LAMA` |
+| Expression | R_INDV_NO_TLP_TMP_KRJ_BO | string(10) | `R_INDV_NO_TLP_TMP_KRJ_BO` |
+| Expression | R_INDV_NMR_IDENTITAS | string(10) | `R_INDV_NMR_IDENTITAS` |
+| Expression | R_INDV_NMR_IDENTITAS_PSNGN | string(10) | `R_INDV_NMR_IDENTITAS_PSNGN` |
+| Expression | R_INDV_NPWP_BARU | string(10) | `R_INDV_NPWP_BARU` |
+| Expression | R_INDV_NPWP_LAMA | string(10) | `R_INDV_NPWP_LAMA` |
+| Expression | R_INDV_PEKERJAAN_BO | string(10) | `R_INDV_PEKERJAAN_BO` |
+| Expression | R_INDV_PENDIDIKAN_BARU | string(10) | `R_INDV_PENDIDIKAN_BARU` |
+| Expression | R_INDV_PENDIDIKAN_LAMA | string(10) | `R_INDV_PENDIDIKAN_LAMA` |
+| Expression | R_INDV_PROVINSI_BARU | string(10) | `R_INDV_PROVINSI_BARU` |
+| Expression | R_INDV_PROVINSI_LAMA | string(10) | `R_INDV_PROVINSI_LAMA` |
+| Expression | R_INDV_STATUS_PRKWN_BARU | string(10) | `R_INDV_STATUS_PRKWN_BARU` |
+| Expression | R_INDV_STATUS_PRKWN_LAMA | string(10) | `R_INDV_STATUS_PRKWN_LAMA` |
+| Expression | R_INDV_STATUS_PERNIKAHAN_BO_BARU | string(10) | `R_INDV_STATUS_PERNIKAHAN_BO_BARU` |
+| Expression | R_INDV_SUMBER_DANA_BARU | string(10) | `R_INDV_SUMBER_DANA_BARU` |
+| Expression | R_INDV_SUMBER_DANA_BO_BARU | string(10) | `R_INDV_SUMBER_DANA_BO_BARU` |
+| Expression | R_INDV_TGL_LAHIR_BO_BARU | string(10) | `R_INDV_TGL_LAHIR_BO_BARU` |
+| Expression | R_INDV_TGL_LHR_PSGN_BARU | string(10) | `R_INDV_TGL_LHR_PSGN_BARU` |
+| Expression | R_INDV_TMPT_LHR_BARU | string(10) | `R_INDV_TMPT_LHR_BARU` |
+| Expression | R_INDV_TMPT_LHR_BO_BARU | string(10) | `R_INDV_TMPT_LHR_BO_BARU` |
+| Expression | R_INDV_TGL_EXPIRED_ID_YYYYMMDD_BARU | string(10) | `R_INDV_TGL_EXPIRED_ID_YYYYMMDD_BARU` |
+| Expression | R_INDV_TGL_LHR_BARU | string(10) | `R_INDV_TGL_LHR_BARU` |
+| Expression | R_INDV_TGL_LHR_LAMA | string(10) | `R_INDV_TGL_LHR_LAMA` |
+| Expression | R_INDV_WRG_NGR_BARU | string(10) | `R_INDV_WRG_NGR_BARU` |
+| Expression | R_INDV_NMR_IDNTTS_PSGN_BARU | string(10) | `R_INDV_NMR_IDNTTS_PSGN_BARU` |
+| Expression | R_INDV_WRG_NGR_LAMA | string(10) | `R_INDV_WRG_NGR_LAMA` |
+| Expression | R_NINDV_ALMT_PRSHAAN_BARU | string(100) | `R_NINDV_ALMT_PRSHAAN_BARU` |
+| Expression | R_NINDV_ALMT_PRSHAAN_LAMA | string(100) | `R_NINDV_ALMT_PRSHAAN_LAMA` |
+| Expression | R_NINDV_ALMT_SESUAI_DMSLI_BO_BARU | string(100) | `R_NINDV_ALMT_SESUAI_DMSLI_BO_BARU` |
+| Expression | R_NINDV_ALMT_TMPT_KRJA_BO_BARU | string(100) | `R_NINDV_ALMT_TMPT_KRJA_BO_BARU` |
+| Expression | R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_BARU | string(10) | `R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_BARU` |
+| Expression | R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_LAMA | string(10) | `R_NINDV_ALMT_PNGRS_ALMT_PNGGNGJWB1_LAMA` |
+| Expression | R_NINDV_BNTK_BDN_USH_BARU | string(20) | `R_NINDV_BNTK_BDN_USH_BARU` |
+| Expression | R_NINDV_BNTK_BDN_USH_LAMA | string(10) | `R_NINDV_BNTK_BDN_USH_LAMA` |
+| Expression | R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_BARU | string(10) | `R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_BARU` |
+| Expression | R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_LAMA | string(10) | `R_NINDV_BDGUSH_JNSAKTVTS_JNSKGIATAN_LAMA` |
+| Expression | R_NINDV_DS_KLRHN_BARU | string(20) | `R_NINDV_DS_KLRHN_BARU` |
+| Expression | R_NINDV_DS_KLRHN_LAMA | string(10) | `R_NINDV_DS_KLRHN_LAMA` |
+| Expression | R_NINDV_GOL_NSBH_LBUS_BARU | string(10) | `R_NINDV_GOL_NSBH_LBUS_BARU` |
+| Expression | R_NINDV_GOL_NSBH_LBUS_LAMA | string(10) | `R_NINDV_GOL_NSBH_LBUS_LAMA` |
+| Expression | R_NINDV_JBTNPNGRS_JBTNPNGGNGJWB_BARU | string(10) | `R_NINDV_JBTNPNGRS_JBTNPNGGNGJWB_BARU` |
+| Expression | R_NINDV_JNS_IDNTTS_BO_BARU | string(10) | `R_NINDV_JNS_IDNTTS_BO_BARU` |
+| Expression | R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_BARU | string(10) | `R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_BARU` |
+| Expression | R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_LAMA | string(10) | `R_NINDV_JNS_IDNTTSPNGRS_PNGGNGJWB_LAMA` |
+| Expression | R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_BARU | string(10) | `R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_BARU` |
+| Expression | R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_LAMA | string(10) | `R_NINDV_JNSKLMNPNGRS_JNSKLMNPNGGNGJWB_LAMA` |
+| Expression | R_NINDV_JNSPKRJAAN_PNGRS_BARU | string(10) | `R_NINDV_JNSPKRJAAN_PNGRS_BARU` |
+| Expression | R_NINDV_JMLH_SMBR_DN_BARU | string(10) | `R_NINDV_JMLH_SMBR_DN_BARU` |
+| Expression | R_NINDV_JMLH_SMBR_DN_LAMA | string(10) | `R_NINDV_JMLH_SMBR_DN_LAMA` |
+| Expression | R_NINDV_KCMTN_BARU | string(20) | `R_NINDV_KCMTN_BARU` |
+| Expression | R_NINDV_KCMTN_LAMA | string(10) | `R_NINDV_KCMTN_LAMA` |
+| Expression | R_NINDV_KCMTN_PNGRS_BARU | string(10) | `R_NINDV_KCMTN_PNGRS_BARU` |
+| Expression | R_NINDV_KLRHN_PNGRS_BARU | string(10) | `R_NINDV_KLRHN_PNGRS_BARU` |
+| Expression | R_NINDV_KWRGNGRAAN_BARU | string(10) | `R_NINDV_KWRGNGRAAN_BARU` |
+| Expression | R_NINDV_KWRGNGRAAN_LAMA | string(10) | `R_NINDV_KWRGNGRAAN_LAMA` |
+| Expression | R_NINDV_KWRGNGRAAN_BO_BARU | string(6) | `R_NINDV_KWRGNGRAAN_BO_BARU` |
+| Expression | R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_BARU | string(10) | `R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_BARU` |
+| Expression | R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_LAMA | string(10) | `R_NINDV_KWRGNGRAAN_PNGRS_PNGGNGJWB_LAMA` |
+| Expression | R_NINDV_KODE_POS_BARU | string(10) | `R_NINDV_KODE_POS_BARU` |
+| Expression | R_NINDV_KODE_POS_LAMA | string(10) | `R_NINDV_KODE_POS_LAMA` |
+| Expression | R_NINDV_KODE_POS_PNGRS_BARU | string(10) | `R_NINDV_KODE_POS_PNGRS_BARU` |
+| Expression | R_NINDV_KT_KBPTN_BARU | string(10) | `R_NINDV_KT_KBPTN_BARU` |
+| Expression | R_NINDV_KT_KBPTN_LAMA | string(10) | `R_NINDV_KT_KBPTN_LAMA` |
+| Expression | R_NINDV_KT_PNGRS_PNGGNGJWB_BARU | string(10) | `R_NINDV_KT_PNGRS_PNGGNGJWB_BARU` |
+| Expression | R_NINDV_KT_PNGRS_PNGGNGJWB_LAMA | string(10) | `R_NINDV_KT_PNGRS_PNGGNGJWB_LAMA` |
+| Expression | R_NINDV_NM_LNGKP_BARU | string(50) | `R_NINDV_NM_LNGKP_BARU` |
+| Expression | R_NINDV_NM_LNGKP_LAMA | string(50) | `R_NINDV_NM_LNGKP_LAMA` |
+| Expression | R_NINDV_NM1_NM_ORTU1_NM_SSUAI_IDNTTS_BO_BARU | string(10) | `R_NINDV_NM1_NM_ORTU1_NM_SSUAI_IDNTTS_BO_BARU` |
+| Expression | R_NINDV_NM_PNGRS_NM_PNGNG_JWB_BARU | string(10) | `R_NINDV_NM_PNGRS_NM_PNGNG_JWB_BARU` |
+| Expression | R_NINDV_NM_PNGRS_NM_PNGNG_JWB_LAMA | string(10) | `R_NINDV_NM_PNGRS_NM_PNGNG_JWB_LAMA` |
+| Expression | R_NINDV_NGR_BARU | string(10) | `R_NINDV_NGR_BARU` |
+| Expression | R_NINDV_NGR_LAMA | string(10) | `R_NINDV_NGR_LAMA` |
+| Expression | R_NINDV_NGR_PNGRS_PNGGNG_JWB_BARU | string(20) | `R_NINDV_NGR_PNGRS_PNGGNG_JWB_BARU` |
+| Expression | R_NINDV_NGR_PNGRS_PNGGNG_JWB_LAMA | string(20) | `R_NINDV_NGR_PNGRS_PNGGNG_JWB_LAMA` |
+| Expression | R_NINDV_NO_AKTA_BARU | string(10) | `R_NINDV_NO_AKTA_BARU` |
+| Expression | R_NINDV_NO_AKTA_LAMA | string(10) | `R_NINDV_NO_AKTA_LAMA` |
+| Expression | R_NINDV_NO_HP_PNGRS_BARU | string(20) | `R_NINDV_NO_HP_PNGRS_BARU` |
+| Expression | R_NINDV_NO_HP_PNGRS_LAMA | string(20) | `R_NINDV_NO_HP_PNGRS_LAMA` |
+| Expression | R_NINDV_NO_IDENTITAS_BO_BARU | string(10) | `R_NINDV_NO_IDENTITAS_BO_BARU` |
+| Expression | R_NINDV_NO_TLP_SELULER_BO_BARU | string(14) | `R_NINDV_NO_TLP_SELULER_BO_BARU` |
+| Expression | R_NINDV_NO_TLP_KANTOR_BARU | string(20) | `R_NINDV_NO_TLP_KANTOR_BARU` |
+| Expression | R_NINDV_NO_TLP_KANTOR_LAMA | string(20) | `R_NINDV_NO_TLP_KANTOR_LAMA` |
+| Expression | R_NINDV_NO_TLP_TMP_KERJA_BO_BARU | string(12) | `R_NINDV_NO_TLP_TMP_KERJA_BO_BARU` |
+| Expression | R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_BARU | string(10) | `R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_BARU` |
+| Expression | R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_LAMA | string(10) | `R_NINDV_NMR_IDENTITAS_PNGRUS_PJWB_LAMA` |
+| Expression | R_NINDV_NOSIUP_NOLEGALITAS_BARU | string(10) | `R_NINDV_NOSIUP_NOLEGALITAS_BARU` |
+| Expression | R_NINDV_NOSIUP_NOLEGALITAS_LAMA | string(10) | `R_NINDV_NOSIUP_NOLEGALITAS_LAMA` |
+| Expression | R_NINDV_NPWP_BARU | string(20) | `R_NINDV_NPWP_BARU` |
+| Expression | R_NINDV_NPWP_LAMA | string(10) | `R_NINDV_NPWP_LAMA` |
+| Expression | R_NINDV_NPWP_PENGURUS_BARU | string(20) | `R_NINDV_NPWP_PENGURUS_BARU` |
+| Expression | R_NINDV_NPWP_PENGURUS_LAMA | string(20) | `R_NINDV_NPWP_PENGURUS_LAMA` |
+| Expression | R_NINDV_PEKERJAAN_BO_BARU | string(10) | `R_NINDV_PEKERJAAN_BO_BARU` |
+| Expression | R_NINDV_PROPINSI_BARU | string(10) | `R_NINDV_PROPINSI_BARU` |
+| Expression | R_NINDV_PROVINSI_PENGURUS_BARU | string(30) | `R_NINDV_PROVINSI_PENGURUS_BARU` |
+| Expression | R_NINDV_STATUS_PERNIKAHAN_BO_BARU | string(10) | `R_NINDV_STATUS_PERNIKAHAN_BO_BARU` |
+| Expression | R_NINDV_SUMBER_DANA_BARU | string(10) | `R_NINDV_SUMBER_DANA_BARU` |
+| Expression | R_NINDV_SUMBER_DANA_BO_BARU | string(10) | `R_NINDV_SUMBER_DANA_BO_BARU` |
+| Expression | R_NINDV_TANGGAL_LHR_BO_BARU | string(10) | `R_NINDV_TANGGAL_LHR_BO_BARU` |
+| Expression | R_NINDV_TGL_LHR_PENGURUS_BARU | string(10) | `R_NINDV_TGL_LHR_PENGURUS_BARU` |
+| Expression | R_NINDV_TGL_LHR_PENGURUS_LAMA | string(10) | `R_NINDV_TGL_LHR_PENGURUS_LAMA` |
+| Expression | R_NINDV_TEMPAT_LHR_BO_BARU | string(10) | `R_NINDV_TEMPAT_LHR_BO_BARU` |
+| Expression | R_NINDV_TMPT_LHR_PENGURUS_BARU | string(10) | `R_NINDV_TMPT_LHR_PENGURUS_BARU` |
+| Expression | R_NINDV_TMPT_LHR_PENGURUS_LAMA | string(10) | `R_NINDV_TMPT_LHR_PENGURUS_LAMA` |
+| Expression | R_NINDV_TEMPAT_PENDIRIAN_BARU | string(10) | `R_NINDV_TEMPAT_PENDIRIAN_BARU` |
+| Expression | R_NINDV_TGL_AKTA_BARU | string(10) | `R_NINDV_TGL_AKTA_BARU` |
+| Expression | R_NINDV_TGL_AKTA_LAMA | string(10) | `R_NINDV_TGL_AKTA_LAMA` |
+| Expression | R_NINDV_TGL_EXPIRED_BO_BARU | string(100) | `R_NINDV_TGL_EXPIRED_BO_BARU` |
+| Expression | R_NINDV_TGLTERBIT_SIUP_LEGALITAS_BARU | string(10) | `R_NINDV_TGLTERBIT_SIUP_LEGALITAS_BARU` |
+| Expression | R_NINDV_TGLTERBIT_SIUP_LEGALITAS_LAMA | string(10) | `R_NINDV_TGLTERBIT_SIUP_LEGALITAS_LAMA` |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `PRF_CUSTOMER360`
 
@@ -462,8 +462,9 @@ DB columns: 156, mapped: 156, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-10 | Medium | Profiling column R_INDV_NMR_IDENTITAS_PSNGN has no source in all 1 m_prf_* mappings |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-11 | Medium | Profiling column R_INDV_NMR_IDENTITAS_PSNGN has no source in 1 of 18 m_prf_* mappings |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-39 | Low | A profiling mapping holds 36 reference lookups |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

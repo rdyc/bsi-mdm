@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_sumber_dana |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -43,8 +43,23 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_SUMBER_DANA | 'IIF(ISNULL(SUMBER_DANA) OR LTRIM(SUMBER_DANA) = '', NULL, UPPER(SUMBER_DANA))' |
-| Expression | O_SUMBER_DANA_BO | 'IIF(ISNULL(SUMBER_DANA_BO) OR LTRIM(SUMBER_DANA_BO) = '', NULL, UPPER(SUMBER_DANA_BO))' |
+| Expression | O_SUMBER_DANA | `IIF(ISNULL(SUMBER_DANA) OR LTRIM(SUMBER_DANA) = '', NULL, UPPER(SUMBER_DANA))` |
+| Expression | O_SUMBER_DANA_BO | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    ISNULL(SUMBER_DANA_BO) OR LTRIM(SUMBER_DANA_BO) = '',
+    NULL,
+    UPPER(SUMBER_DANA_BO)
+)
+```
+
 
 ## Output lineage
 

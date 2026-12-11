@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nama_no_title |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,8 +46,33 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | NAMA_IBU_KANDUNG_NO_TITLE | 'IIF(ISNULL(NAMA_IBU_KANDUNG) OR LTRIM(NAMA_IBU_KANDUNG) = '', NULL, REG_REPLACE(NAMA_IBU_KANDUNG,'[\r\n\t\!@#$%&*()?/]',' '))' |
-| Expression1 | NAMA_IBU_KANDUNG_NO_TITLE | 'IIF(ISNULL(NAMA_IBU_KANDUNG) OR LTRIM(NAMA_IBU_KANDUNG) = '', NULL, REG_REPLACE(UPPER(NAMA_IBU_KANDUNG),'[!@,#$%&*()?/]',''))' |
+| Expression | NAMA_IBU_KANDUNG_NO_TITLE | see **E1** below |
+| Expression1 | NAMA_IBU_KANDUNG_NO_TITLE | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    ISNULL(NAMA_IBU_KANDUNG) OR LTRIM(NAMA_IBU_KANDUNG) = '',
+    NULL,
+    REG_REPLACE(NAMA_IBU_KANDUNG, '[\r\n\t\!@#$%&*()?/]', ' ')
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    ISNULL(NAMA_IBU_KANDUNG) OR LTRIM(NAMA_IBU_KANDUNG) = '',
+    NULL,
+    REG_REPLACE(UPPER(NAMA_IBU_KANDUNG), '[!@,#$%&*()?/]', '')
+)
+```
+
 
 ## Output lineage
 
@@ -59,7 +84,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-08 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
+| F-09 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

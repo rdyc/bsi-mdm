@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_cust_all_nvl_FCOS |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -53,14 +53,14 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CUSTOMER_ALL_BKP | Source | 'CUSTOMER_ALL_BKP' @ Stg_Connection, 115 ports; **SQL override** (FULL); filter 'SRC_SYSTEM = 'FCOS ASSCEND'' |
-| Write_CUSTOMER_ALL | Target | 'CUSTOMER_ALL' @ Stg_Connection; load=Normal |
+| Read_CUSTOMER_ALL_BKP | Source | `CUSTOMER_ALL_BKP` @ Stg_Connection, 115 ports; **SQL override** (FULL); filter `SRC_SYSTEM = 'FCOS ASSCEND'` |
+| Write_CUSTOMER_ALL | Target | `CUSTOMER_ALL` @ Stg_Connection; load=Normal |
 | Expression | Expression | 8 output expressions |
-| mpl_pendidikan | Mapplet | mapplet 'mpl_pendidikan' |
-| mpl_risk_profile | Mapplet | mapplet 'mpl_risk_profile' |
-| mpl_agama | Mapplet | mapplet 'mpl_agama' |
-| mpl_marital_status | Mapplet | mapplet 'mpl_marital_status' |
-| mpl_consent_nasabah | Mapplet | mapplet 'mpl_consent_nasabah' |
+| mpl_pendidikan | Mapplet | mapplet `mpl_pendidikan` |
+| mpl_risk_profile | Mapplet | mapplet `mpl_risk_profile` |
+| mpl_agama | Mapplet | mapplet `mpl_agama` |
+| mpl_marital_status | Mapplet | mapplet `mpl_marital_status` |
+| mpl_consent_nasabah | Mapplet | mapplet `mpl_consent_nasabah` |
 
 ## Source SQL overrides
 
@@ -76,14 +76,14 @@ AND EXISTS (SELECT 1 FROM HIST_HC_FCOS ZZ WHERE ZZ.CIF = A.CIF)
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | O_MAINCUS | string(255) | 'IIF(SRC_SYSTEM='CORE BANKING', IIF(ISNULL(MAINCUS),CIF,MAINCUS),MAINCUS)' |
-| Expression | O_LAST_UPDATE_DATE | date/time(29) | 'ADD_TO_DATE(LAST_UPDATE_DATE, 'SS', 1)' |
-| Expression | PENDIDIKAN | string(255) | 'PENDIDIKAN' |
-| Expression | RISK_PROFILE | string(255) | 'RISK_PROFILE' |
-| Expression | AGAMA | string(255) | 'AGAMA' |
-| Expression | STATUS_PERKAWINAN | string(50) | 'STATUS_PERKAWINAN' |
-| Expression | STATUS_PERNIKAHAN_BO | string(50) | 'STATUS_PERNIKAHAN_BO' |
-| Expression | CONSENT_NASABAH | string(255) | 'CONSENT_NASABAH' |
+| Expression | O_MAINCUS | string(255) | `IIF(SRC_SYSTEM='CORE BANKING', IIF(ISNULL(MAINCUS),CIF,MAINCUS),MAINCUS)` |
+| Expression | O_LAST_UPDATE_DATE | date/time(29) | `ADD_TO_DATE(LAST_UPDATE_DATE, 'SS', 1)` |
+| Expression | PENDIDIKAN | string(255) | `PENDIDIKAN` |
+| Expression | RISK_PROFILE | string(255) | `RISK_PROFILE` |
+| Expression | AGAMA | string(255) | `AGAMA` |
+| Expression | STATUS_PERKAWINAN | string(50) | `STATUS_PERKAWINAN` |
+| Expression | STATUS_PERNIKAHAN_BO | string(50) | `STATUS_PERNIKAHAN_BO` |
+| Expression | CONSENT_NASABAH | string(255) | `CONSENT_NASABAH` |
 
 ## Target `CUSTOMER_ALL`
 
@@ -214,8 +214,8 @@ DB columns: 115, mapped: 114, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-09 | Medium | NOT NULL ROWID_OBJECT is not mapped in 94 targets |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-10 | Medium | NOT NULL ROWID_OBJECT is not mapped in 79 targets (94 mapping/target pairs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

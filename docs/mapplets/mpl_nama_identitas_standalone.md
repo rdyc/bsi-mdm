@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nama_identitas_standalone |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,27 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | OUTPUT_NAMA_IDENTITAS | 'REG_REPLACE(REPLACESTR(1,REG_REPLACE(UPPER(NAMA_IDENTITAS),'[!@#$%&*()?/""]',''), '�', ''), CHR(39), '')' |
+| Expression | OUTPUT_NAMA_IDENTITAS | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REG_REPLACE(
+    REPLACESTR(
+        1,
+        REG_REPLACE(UPPER(NAMA_IDENTITAS), '[!@#$%&*()?/""]', ''),
+        '�',
+        ''
+    ),
+    CHR(39),
+    ''
+)
+```
+
 
 ## Output lineage
 

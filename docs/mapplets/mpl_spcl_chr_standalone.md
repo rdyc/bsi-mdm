@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_spcl_chr_standalone |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,23 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_TEMPAT_LAHIR | 'REPLACESTR(1,REG_REPLACE(UPPER(TEMPAT_LAHIR),'[!@#$%&*()_?/]',''), 'CIF TIDAK DIGUNAKAN', '')' |
+| Expression | O_TEMPAT_LAHIR | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REPLACESTR(
+    1,
+    REG_REPLACE(UPPER(TEMPAT_LAHIR), '[!@#$%&*()_?/]', ''),
+    'CIF TIDAK DIGUNAKAN',
+    ''
+)
+```
+
 
 ## Output lineage
 

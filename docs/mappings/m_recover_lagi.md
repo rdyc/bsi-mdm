@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_recover_lagi |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,10 +40,10 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| mpl_recover_lagi | Mapplet | mapplet 'mpl_recover_lagi' |
+| mpl_recover_lagi | Mapplet | mapplet `mpl_recover_lagi` |
 | Expression | Expression | 0 output expressions |
-| Read_CUSTOMER_ALL | Source | 'CUSTOMER_ALL' @ Stg_Connection, 115 ports; filter 'SRC_SYSTEM NOT IN ('FCOS','FCOS ASSCEND')' |
-| Write_CUSTOMER_ALL_BKP_LAGI | Target | 'CUSTOMER_ALL_BKP_LAGI' @ Stg_Connection; load=Normal; truncate |
+| Read_CUSTOMER_ALL | Source | `CUSTOMER_ALL` @ Stg_Connection, 115 ports; filter `SRC_SYSTEM NOT IN ('FCOS','FCOS ASSCEND')` |
+| Write_CUSTOMER_ALL_BKP_LAGI | Target | `CUSTOMER_ALL_BKP_LAGI` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `CUSTOMER_ALL_BKP_LAGI`
 
@@ -173,7 +173,7 @@ DB columns: 115, mapped: 115, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

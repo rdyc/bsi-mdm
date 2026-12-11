@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_nama_lengkap |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,10 +46,30 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | NAMA_LENGKAP | 'NAMA_LENGKAP' |
-| Expression | OUTPUT_NAMALENGKAP | 'REG_REPLACE(REPLACESTR(1,REG_REPLACE(NAMA_LENGKAP,'[\r\n\t\!@#$_%&*()?/""]',''), ' ', ''), CHR(39),'')' |
-| Expression1 | NAMA_LENGKAP | 'NAMA_LENGKAP' |
-| Expression1 | OUTPUT_NAMALENGKAP | 'REPLACESTR(1,REG_REPLACE(UPPER(NAMA_LENGKAP),'[,!@#$%&*()?/.]',''), '�', '')' |
+| Expression | NAMA_LENGKAP | `NAMA_LENGKAP` |
+| Expression | OUTPUT_NAMALENGKAP | see **E1** below |
+| Expression1 | NAMA_LENGKAP | `NAMA_LENGKAP` |
+| Expression1 | OUTPUT_NAMALENGKAP | `REPLACESTR(1,REG_REPLACE(UPPER(NAMA_LENGKAP),'[,!@#$%&*()?/.]',''), '�', '')` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REG_REPLACE(
+    REPLACESTR(
+        1,
+        REG_REPLACE(NAMA_LENGKAP, '[\r\n\t\!@#$_%&*()?/""]', ''),
+        ' ',
+        ''
+    ),
+    CHR(39),
+    ''
+)
+```
+
 
 ## Output lineage
 
@@ -61,7 +81,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-08 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
+| F-09 | Medium | Control character inside expressions (stray character in a cleansing regular expression) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

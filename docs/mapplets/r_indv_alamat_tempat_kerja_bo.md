@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_alamat_tempat_kerja_bo |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,7 +40,32 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_nasabah = 'R', IIF( (UPPER(STATUS_PEKERJAAN) = 'PELAJAR/MAHASISWA' OR UPPER(STATUS_PEKERJAAN) = 'IBU RUMAH TANGGA' OR UPPER(STATUS_PEKERJAAN) = 'ORANG TANPA PEKERJAAN' ) = 1 AND ISNULL(Alamat_Tempat_Kerja_Bo) = 0 AND ISNULL(LTRIM(RTRIM(Alamat_Tempat_Kerja_Bo))) =0, 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_nasabah = 'R',
+    IIF(
+        (
+            UPPER(STATUS_PEKERJAAN) = 'PELAJAR/MAHASISWA'
+            OR UPPER(STATUS_PEKERJAAN) = 'IBU RUMAH TANGGA'
+            OR UPPER(STATUS_PEKERJAAN) = 'ORANG TANPA PEKERJAAN'
+        ) = 1
+        AND ISNULL(Alamat_Tempat_Kerja_Bo) = 0
+        AND ISNULL(LTRIM(RTRIM(Alamat_Tempat_Kerja_Bo))) =0,
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 

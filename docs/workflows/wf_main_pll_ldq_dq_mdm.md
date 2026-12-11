@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_main_pll_ldq_dq_mdm |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Process |
 | Tasks | Start 1, End 2, Command 4, Mapping 2, Assignment 1, ExclusiveGateway 1 |
 | Sequence flows | 10 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | true |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 37 / 0 |
 
 ## Flow
 
@@ -94,15 +104,43 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| ct_ldg_dq_mdm | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_ldg_pt_dq_mdm -w' |
-| m_get_wf_status_ldg_dq_mdm | Mapping | runs mapping 'm_get_wf_status' |
-| at_status_dq_mdm | Assignment | 'IIF($var:v_status_ldg_dq_mdm=1,1,0)' |
+| ct_ldg_dq_mdm | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_ldg_pt_dq_mdm -w` |
+| m_get_wf_status_ldg_dq_mdm | Mapping | runs mapping `m_get_wf_status` |
+| at_status_dq_mdm | Assignment | `IIF($var:v_status_ldg_dq_mdm=1,1,0)` |
 | Exclusive_Gateway7 | ExclusiveGateway |  |
-| ct_failed_dq_mdm | Command | 'echo "wf_ldg_pt_dq_mdm FAILED" > /home/infadq_bsi/status_wf/wf_ldg_pt_dq_mdm.log' |
+| ct_failed_dq_mdm | Command | `echo "wf_ldg_pt_dq_mdm FAILED" > /home/infadq_bsi/status_wf/wf_ldg_pt_dq_mdm.log` |
 | Terminate_Event_Ldg_dq_mdm | End |  |
-| ct_run_job_mdm | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_run_job_mdm -w' |
-| m_prf_view_customer_360 | Mapping | runs mapping 'm_prf_view_customer_360' |
-| ct_profiling_customer360 | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_VIEW_CUSTOMER360" -w true' |
+| ct_run_job_mdm | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh wfs startWorkflow -sn ${var:v_service_name} -dn ${var:v_domain_name} -un ${var:v_user} -a ${var:v_apps_name} -wf wf_run_job_mdm -w` |
+| m_prf_view_customer_360 | Mapping | runs mapping `m_prf_view_customer_360` |
+| ct_profiling_customer360 | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh ps execute -dn ${var:v_domain_name} -un ${var:v_user} -msn ${var:v_mrs_name} -dsn ${var:v_service_name} -ot profile -opn "MDM_BSI/Profilings/PRF_VIEW_CUSTOMER360" -w true` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| Terminate_Event_Ldg_dq_mdm | End mode | TERMINATED |
+| (all 2 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 2 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (1 mapping tasks) | Session log name differs from the task name | m_get_wf_status_ldg_dq_mdm -> m_get_wf_status |
+| (all 4 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| ct_ldg_dq_mdm and 160 more | input | v_user | ${var:v_user} | Variable |
+| ct_ldg_dq_mdm and 153 more | input | v_service_name | ${var:v_service_name} | Variable |
+| ct_ldg_dq_mdm and 152 more | input | v_domain_name | ${var:v_domain_name} | Variable |
+| ct_ldg_dq_mdm and 119 more | input | v_apps_name | ${var:v_apps_name} | Variable |
+| m_get_wf_status_ldg_dq_mdm and 1 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_get_wf_status_ldg_dq_mdm | input | P_WF_NAME | wf_ldg_pt_dq_mdm | Literal |
+| m_get_wf_status_ldg_dq_mdm | output | o_wf_status | v_status_ldg_dq_mdm | mapping output |
+| at_status_dq_mdm | output | ExpressionName | v_at_status_ldg_dq_mdm | expression |
+| ct_profiling_customer360 and 10 more | input | v_mrs_name | ${var:v_mrs_name} | Variable |
 
 ## Sequence flows
 
@@ -118,6 +156,14 @@ flowchart TD
 | ct_run_job_mdm | m_prf_view_customer_360 |  |  |
 | m_prf_view_customer_360 | ct_profiling_customer360 |  |  |
 | ct_profiling_customer360 | End_Event |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_main_pll_ldq_dq_mdm | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

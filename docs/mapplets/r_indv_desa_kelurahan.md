@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-r_indv_desa_kelurahan |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -40,8 +40,45 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | Output | 'IIF( Tipe_nasabah = 'R', IIF( ISNULL(Desa_Kelurahan) = 1 OR LENGTH(LTRIM(RTRIM(Desa_Kelurahan))) < 2 OR UPPER(LTRIM(RTRIM(Desa_Kelurahan))) = 'KELURAHAN' OR REG_MATCH(UPPER(Desa_Kelurahan),'^[A-Za-z ]+$') = 0 , 'FALSE', 'TRUE' ), 'OTHERS' )' |
-| Expression | Output_Lama | 'IIF( Tipe_nasabah = 'R', IIF( ISNULL(Desa_Kelurahan) = 0 AND LENGTH(LTRIM(RTRIM(Desa_Kelurahan))) > 2, 'TRUE', 'FALSE' ), 'OTHERS' )' |
+| Expression | Output | see **E1** below |
+| Expression | Output_Lama | see **E2** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+IIF(
+    Tipe_nasabah = 'R',
+    IIF(
+        ISNULL(Desa_Kelurahan) = 1
+        OR LENGTH(LTRIM(RTRIM(Desa_Kelurahan))) < 2
+        OR UPPER(LTRIM(RTRIM(Desa_Kelurahan))) = 'KELURAHAN'
+        OR REG_MATCH(UPPER(Desa_Kelurahan), '^[A-Za-z ]+$') = 0,
+        'FALSE',
+        'TRUE'
+    ),
+    'OTHERS'
+)
+```
+
+**E2**
+
+```sql
+IIF(
+    Tipe_nasabah = 'R',
+    IIF(
+        ISNULL(Desa_Kelurahan) = 0
+        AND LENGTH(LTRIM(RTRIM(Desa_Kelurahan))) > 2,
+        'TRUE',
+        'FALSE'
+    ),
+    'OTHERS'
+)
+```
+
 
 ## Output lineage
 
@@ -54,7 +91,7 @@ flowchart LR
 
 | ID | Severity | Title |
 |---|---|---|
-| F-29 | Low | Mapplets that are never instantiated |
+| F-34 | Low | Mapplets that are never instantiated |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

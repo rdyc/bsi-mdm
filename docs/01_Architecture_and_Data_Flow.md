@@ -7,7 +7,7 @@
 | Document | MDM_BSI-DOC-01 |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -26,8 +26,8 @@ Project `MDM_BSI` (annotation: `INFA_BSI_MRS_PROD`) is an Informatica **Develope
 
 ```mermaid
 flowchart LR
-  SRC[("Source systems\n14 connections")] -->|"m_int_*  (L1)"| REPL[("REPL_* @Stg")]
-  DWH[("DWH_DEV core banking")] -->|"m_ds_* (L1)"| CL[("DS_*_CLONE")] --> REPL
+  SRC[("Source systems\n15 connections")] -->|"m_int_*  (L1)"| REPL[("REPL_* @Stg")]
+  DWH[("DWH core banking")] -->|"m_ds_* (L1)"| CL[("DS_*_CLONE")] --> REPL
   REPL -->|"m_repl_hist_* (L2)"| HIST[("HIST_*")]
   REPL -->|"m_<SOURCE> + cleansing mapplets (L3)"| STG[("STG_*")]
   STG -->|"m_cust_all (L4) union of 20"| CA[("CUSTOMER_ALL")]
@@ -66,7 +66,7 @@ flowchart LR
 
 | Source | Source mapping(s) | Connection | Workflow |
 |---|---|---|---|
-| Core banking (DWH clone) | m_ds_*, m_int_core_banking_sp, m_int_deposito, m_int_loan, m_int_tabungan, m_int_supercif | DWH_DEV | wf_core_banking / wf_clone_dwh_dev |
+| Core banking (DWH clone) | m_ds_*, m_int_core_banking_sp, m_int_deposito, m_int_loan, m_int_tabungan, m_int_supercif | DWH | wf_core_banking; wf_p_clone_* (App_p_clone_dwh) |
 | NOS Classic (Cilem, Gadai, Prapen, Migol, Migol Top-up, SLA Realtime) | m_int_nos_* | NOS_CLASSIC | wf_source_nos_* |
 | NOS Medina | m_int_nos_medina | NOS_MEDINA | wf_source_nos_medina |
 | HC Ascend / HC FCOS | m_int_hc_asscend / m_int_fcos | HASANAHCARD_ASCEND / HASANAH_CARD_FCOS | wf_source_hc_asscend / wf_source_fcos |

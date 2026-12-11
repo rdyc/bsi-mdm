@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_prov_not_null |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,13 +46,13 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression | O_PROVINSI | 'LTRIM(REPLACESTR(1,REG_REPLACE(PROVINSI, '[;\\|]', ''),'PROVINSI' , ''))' |
+| Expression | O_PROVINSI | `LTRIM(REPLACESTR(1,REG_REPLACE(PROVINSI, '[;\|]', ''),'PROVINSI' , ''))` |
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| O_PROVINSI | (from mapplet input ports) | Expression.O_PROVINSI = LTRIM(REPLACESTR(1,REG_REPLACE(PROVINSI, '[;\\|]', ''),'PROVINSI' , '')); Standardizer1.PROVINSI <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:nMGEnLVzEfG7z-AauAse1A; Standardizer.PROVINSI <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:nLGjzbVzEfG7z-AauAse1A |
+| O_PROVINSI | (from mapplet input ports) | Expression.O_PROVINSI = LTRIM(REPLACESTR(1,REG_REPLACE(PROVINSI, '[;\|]', ''),'PROVINSI' , '')); Standardizer1.PROVINSI <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:nMGEnLVzEfG7z-AauAse1A; Standardizer.PROVINSI <- Standardizer1 Replace Reference Table Matches with Valid Values,ref:U:nLGjzbVzEfG7z-AauAse1A |
 
 ---
 _MDM_BSI-MPL-mpl_prov_not_null | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

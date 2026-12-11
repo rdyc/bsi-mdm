@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_cust_all_to_ldg_exa |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,22 +49,22 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_CUSTOMER_ALL | Source | 'CUSTOMER_ALL' @ Stg_Connection, 115 ports; filter '"CUSTOMER_ALL"."SRC_SYSTEM"='EXA'' |
+| Read_CUSTOMER_ALL | Source | `CUSTOMER_ALL` @ Stg_Connection, 115 ports; filter `"CUSTOMER_ALL"."SRC_SYSTEM"='EXA'` |
 | Expression | Expression | 2 output expressions |
-| Write_C_LDG_BENEFICIAL_EXA_STG | Target | 'C_LDG_BENEFICIAL_EXA_STG' @ Stg_Connection; load=Normal; truncate |
-| Write_C_LDG_CONTACT_EXA_STG | Target | 'C_LDG_CONTACT_EXA_STG' @ Stg_Connection; load=Normal; truncate |
-| Write_C_LDG_CUSTOMER_EXA_STG | Target | 'C_LDG_CUSTOMER_EXA_STG' @ Stg_Connection; load=Normal; truncate |
-| Write_C_LDG_PASANGAN_EXA_STG | Target | 'C_LDG_PASANGAN_EXA_STG' @ Stg_Connection; load=Normal; truncate |
-| Write_C_LDG_PENGURUS_EXA_STG | Target | 'C_LDG_PENGURUS_EXA_STG' @ Stg_Connection; load=Normal; truncate |
-| Write_C_LDG_PERUSAHAAN_EXA_STG | Target | 'C_LDG_PERUSAHAAN_EXA_STG' @ Stg_Connection; load=Normal; truncate |
-| Write_C_LDG_SUPERCIF_EXA_STG | Target | 'C_LDG_SUPERCIF_EXA_STG' @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_BENEFICIAL_EXA_STG | Target | `C_LDG_BENEFICIAL_EXA_STG` @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_CONTACT_EXA_STG | Target | `C_LDG_CONTACT_EXA_STG` @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_CUSTOMER_EXA_STG | Target | `C_LDG_CUSTOMER_EXA_STG` @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_PASANGAN_EXA_STG | Target | `C_LDG_PASANGAN_EXA_STG` @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_PENGURUS_EXA_STG | Target | `C_LDG_PENGURUS_EXA_STG` @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_PERUSAHAAN_EXA_STG | Target | `C_LDG_PERUSAHAAN_EXA_STG` @ Stg_Connection; load=Normal; truncate |
+| Write_C_LDG_SUPERCIF_EXA_STG | Target | `C_LDG_SUPERCIF_EXA_STG` @ Stg_Connection; load=Normal; truncate |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | CIF_ID | string(255) | 'CIF_ID' |
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | CIF_ID | string(255) | `CIF_ID` |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `C_LDG_BENEFICIAL_EXA_STG`
 
@@ -287,9 +287,9 @@ DB columns: 7, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-09 | Medium | NOT NULL ROWID_OBJECT is not mapped in 94 targets |
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-10 | Medium | NOT NULL ROWID_OBJECT is not mapped in 79 targets (94 mapping/target pairs) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

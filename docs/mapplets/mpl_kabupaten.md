@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kabupaten |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -56,15 +56,31 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression1 | OUT_KABUPATEN | 'IIF(ISNULL(KABUPATEN) OR LTRIM(KABUPATEN) = '', UPPER(ALAMAT))' |
-| Expression | OUT_KABUPATEN | 'REPLACESTR(1,REG_REPLACE(UPPER(KABUPATEN),'[\\|;!@#$%&*()?/]',''),'KAB.','KABUPATEN ')' |
-| Expression | ALAMAT | 'LTRIM(REPLACESTR(1,Overflow, ';', ''))' |
+| Expression1 | OUT_KABUPATEN | `IIF(ISNULL(KABUPATEN) OR LTRIM(KABUPATEN) = '', UPPER(ALAMAT))` |
+| Expression | OUT_KABUPATEN | see **E1** below |
+| Expression | ALAMAT | `LTRIM(REPLACESTR(1,Overflow, ';', ''))` |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REPLACESTR(
+    1,
+    REG_REPLACE(UPPER(KABUPATEN), '[|;!@#$%&*()?/]', ''),
+    'KAB.',
+    'KABUPATEN '
+)
+```
+
 
 ## Output lineage
 
 | Output | Source inputs | Logic |
 |---|---|---|
-| OUT_KABUPATEN | (from mapplet input ports) | Expression.OUT_KABUPATEN = REPLACESTR(1,REG_REPLACE(UPPER(KABUPATEN),'[\\|;!@#$%&*()?/]',''),'KAB.','KABUPATEN ') |
+| OUT_KABUPATEN | (from mapplet input ports) | Expression.OUT_KABUPATEN = REPLACESTR(1,REG_REPLACE(UPPER(KABUPATEN),'[\|;!@#$%&*()?/]',''),'KAB.','KABUPATEN ') |
 | O_ALAMAT | (from mapplet input ports) |  |
 | ALAMAT | (from mapplet input ports) | Expression.ALAMAT = LTRIM(REPLACESTR(1,Overflow, ';', '')) |
 

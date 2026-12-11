@@ -21,3 +21,6 @@ docs/*.html
 Thumbs.db
 .vscode/
 .idea/
+
+# Local notes shared outside the repo (hand-written summaries and their PDFs)
+ask/

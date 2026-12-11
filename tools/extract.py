@@ -81,7 +81,7 @@ def tx_summary(g, tx):
                     drift.append(['not_in_mapping', n_, None, None])
         d['drift'] = drift
     elif ty == 'ExpressionTx':
-        d['exprs'] = [{'port': f['name'], 'expr': short(f['expression'], 900), 'type': f['type'], 'precision': f['precision']}
+        d['exprs'] = [{'port': f['name'], 'expr': short(f['expression'], 20000), 'type': f['type'], 'precision': f['precision']}
                       for f in flds if f.get('expression')]
         d['nports'] = len(flds)
     elif ty == 'FilterTx':
@@ -105,7 +105,7 @@ def tx_summary(g, tx):
     elif ty == 'UpdateStrategyTx':
         d['updateStrategy'] = a.get('updateStrategy'); d['rejectForwarding'] = a.get('rejectForwarding')
     elif ty == 'AggregatorTx':
-        d['aggs'] = [{'port': f['name'], 'expr': short(f['expression'], 300)} for f in flds if f.get('expression')]
+        d['aggs'] = [{'port': f['name'], 'expr': short(f['expression'], 20000)} for f in flds if f.get('expression')]
         d['groupByCount'] = len(tx.get('groupByRaw', []))
     elif ty == 'UnionTx':
         d['groups'] = len({f.get('group') for f in flds})
@@ -239,8 +239,10 @@ for mid, g in mg.items():
 
 # regular mappings, pass 2
 n = 0
+etypes = set()          # every distinct element name in the file (children end before their parent is cleared)
 for ev, el in ET.iterparse(SRC, events=('end',)):
     t = imx.L(el.tag)
+    etypes.add(t)
     if t == 'Mapping':
         if imx.gid(el) not in mg:
             g = imx.Graph(el)
@@ -268,5 +270,6 @@ for ev, el in ET.iterparse(SRC, events=('end',)):
     elif t in ('Table', 'Workflow'):
         el.clear()
 
+model['meta']['elementTypes'] = len(etypes)
 json.dump(model, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=list)
 print('mappings', n, 'mapplets', len(model['mapplets']), 'bytes', os.path.getsize(OUT))

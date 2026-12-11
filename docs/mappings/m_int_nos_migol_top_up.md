@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_nos_migol_top_up |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,10 +49,10 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Read_OSUSR_STE_MGT_TR_CUSTOMER_PROFILE | Source | 'OSUSR_STE_MGT_TR_CUSTOMER_PROFILE' @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
-| Write_REPL_NOS_MIGOL_TOPUP | Target | 'REPL_NOS_MIGOL_TOPUP' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_migol_top_up','m_int_nos_migol_t...' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Read_OSUSR_STE_MGT_TR_CUSTOMER_PROFILE | Source | `OSUSR_STE_MGT_TR_CUSTOMER_PROFILE` @ NOS_CLASSIC, 101 ports; **SQL override** (SEMI) |
+| Write_REPL_NOS_MIGOL_TOPUP | Target | `REPL_NOS_MIGOL_TOPUP` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_nos_migol_top_up','m_int_nos_migol_t...` |
 
 ## Source SQL overrides
 
@@ -179,12 +179,12 @@ AND COALESCE(CUS.MODIFIED_ON , CUS.CREATED_ON )
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''6'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''NOS Classic Migol Top Up'' |
-| Expression1 | TABLE_NAME | string(255) | ''OSUSR_STE_MGT_TR_CUSTOMER_PROFILE'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'6'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'NOS Classic Migol Top Up'` |
+| Expression1 | TABLE_NAME | string(255) | `'OSUSR_STE_MGT_TR_CUSTOMER_PROFILE'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -315,7 +315,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-21 | Low | Numeric/double port written to character column without explicit conversion |
+| F-25 | Low | Numeric/double port written to character column without explicit conversion |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ldg_supercif_nos |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_C_LDG_SUPERCIF_NOS_STG | Source | 'C_LDG_SUPERCIF_NOS_STG' @ Stg_Connection, 7 ports |
-| Write_C_LDG_SUPERCIF_NOS | Target | 'C_LDG_SUPERCIF_NOS' @ CMX_ORS; load=Normal; truncate |
+| Read_C_LDG_SUPERCIF_NOS_STG | Source | `C_LDG_SUPERCIF_NOS_STG` @ Stg_Connection, 7 ports |
+| Write_C_LDG_SUPERCIF_NOS | Target | `C_LDG_SUPERCIF_NOS` @ CMX_ORS; load=Normal; truncate |
 
 ## Target `C_LDG_SUPERCIF_NOS`
 

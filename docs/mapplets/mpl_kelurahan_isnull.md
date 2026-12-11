@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MPL-mpl_kelurahan_isnull |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -47,9 +47,55 @@ flowchart LR
 
 | Transformation | Port | Expression |
 |---|---|---|
-| Expression1 | OUTPUT_KELURAHAN | 'IIF(ISNULL(KELURAHAN) OR LTRIM(KELURAHAN)='',UPPER(ALAMAT))' |
-| Expression2 | OUTPUT_KELURAHAN | 'OUTPUT_KELURAHAN' |
-| Expression2 | kelurahan | 'REG_EXTRACT(OUTPUT_KELURAHAN, '.*KELURAHAN\s+([^,]+?)\s*,\s*.*', 1) --IIF(REG_match(UPPER(ALAMAT),'.*RT[^0-9]*([0-9]+).*')=1 OR REG_match(UPPER(ALAMAT),'.*RW[^0-9]*([0-9]+).*')=1,IIF(ISNULL(RT_RW) OR LTRIM(RT_RW)='',IIF(ISNULL(ALAMAT) OR LTRIM(ALAMAT)='',RT_RW,CONCAT(CONCAT(REG_EXTRACT(UPPER(ALAMAT),'.*RT[^0-9]*([0-9]+).*'),' / '),REG_EXTRACT(UPPER(ALAMAT),'.*RW[^0-9]*([0-9]+).*')))),IIF(REG_match(UPPER(ALAMAT),'.*/[^0-9]*([0-9]+).*')=1, CONCAT(CONCAT(IIF(ISNULL(RT_RW) OR LTRIM(RT_RW)='',IIF(ISNULL(ALAMAT) OR LTRIM(ALAMAT)='',RT_RW,REG_EXTRACT(UPPER(ALAMAT),'.*[^0-9]([0-9]+)[/].*'))),' / '),RE...' |
+| Expression1 | OUTPUT_KELURAHAN | `IIF(ISNULL(KELURAHAN) OR LTRIM(KELURAHAN)='',UPPER(ALAMAT))` |
+| Expression2 | OUTPUT_KELURAHAN | `OUTPUT_KELURAHAN` |
+| Expression2 | kelurahan | see **E1** below |
+
+### Long expressions
+
+Expressions over 80 characters are shown here with line breaks added. Only whitespace outside quoted text was changed.
+
+**E1**
+
+```sql
+REG_EXTRACT(OUTPUT_KELURAHAN, '.*KELURAHAN\s+([^,]+?)\s*,\s*.*', 1) --IIF(
+    REG_match(UPPER(ALAMAT), '.*RT[^0-9]*([0-9]+).*')=1
+    OR REG_match(UPPER(ALAMAT), '.*RW[^0-9]*([0-9]+).*')=1,
+    IIF(
+        ISNULL(RT_RW) OR LTRIM(RT_RW)='',
+        IIF(
+            ISNULL(ALAMAT) OR LTRIM(ALAMAT)='',
+            RT_RW,
+            CONCAT(
+                CONCAT(
+                    REG_EXTRACT(UPPER(ALAMAT), '.*RT[^0-9]*([0-9]+).*'),
+                    ' / '
+                ),
+                REG_EXTRACT(UPPER(ALAMAT), '.*RW[^0-9]*([0-9]+).*')
+            )
+        )
+    ),
+    IIF(
+        REG_match(UPPER(ALAMAT), '.*/[^0-9]*([0-9]+).*')=1,
+        CONCAT(
+            CONCAT(
+                IIF(
+                    ISNULL(RT_RW) OR LTRIM(RT_RW)='',
+                    IIF(
+                        ISNULL(ALAMAT) OR LTRIM(ALAMAT)='',
+                        RT_RW,
+                        REG_EXTRACT(UPPER(ALAMAT), '.*[^0-9]([0-9]+)[/].*')
+                    )
+                ),
+                ' / '
+            ),
+            REG_EXTRACT(UPPER(ALAMAT), '.*[/][^0-9]*([0-9]+).*')
+        ),
+        NULL
+    )
+) --REG_EXTRACT(OUTPUT_KELURAHAN, '(?i)kelurahan\s+([^,]+?)\s*,', 1) --REG_EXTRACT(OUTPUT_KELURAHAN, '.*KELURAHAN[ ]+([^,]+)[ ],*.', 1)
+```
+
 
 ## Output lineage
 

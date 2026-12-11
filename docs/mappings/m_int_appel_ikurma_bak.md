@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_appel_ikurma_bak |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -59,18 +59,18 @@ flowchart LR
 | Name | Type | Detail |
 |---|---|---|
 | Expression | Expression | 1 output expressions |
-| Write_REPL_APPEL | Target | 'REPL_APPEL' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_appik','m_int_appel_ikurma', 'IN PRO...' |
+| Write_REPL_APPEL | Target | `REPL_APPEL` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_appik','m_int_appel_ikurma', 'IN PRO...` |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 | Aggregator1 | Aggregator | 2 aggregate ports |
 | Expression2 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL1 | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy1 | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
+| Write_TABLE_REFRESH_CONTROL1 | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy1 | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
 | Union | Union | 2 input groups + output |
-| Read_LAS_T_APLIKASI_Individu | Source | 'LAS_T_APLIKASI' @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
-| Read_LAS_T_APLIKASI_Badan_Usaha | Source | 'LAS_T_APLIKASI' @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
+| Read_LAS_T_APLIKASI_Individu | Source | `LAS_T_APLIKASI` @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
+| Read_LAS_T_APLIKASI_Badan_Usaha | Source | `LAS_T_APLIKASI` @ iKurma_Appel, 101 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -346,17 +346,17 @@ SELECT
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''11A'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''IKURMA APPEL'' |
-| Expression1 | TABLE_NAME | string(255) | ''LAS_T_APLIKASI'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression2 | ID | string(10) | ''11B'' |
-| Expression2 | SRC_SYSTEM | string(255) | ''IKURMA APPEL'' |
-| Expression2 | TABLE_NAME | string(255) | ''LAS_T_APLIKASI'' |
-| Expression2 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression2 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'11A'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'IKURMA APPEL'` |
+| Expression1 | TABLE_NAME | string(255) | `'LAS_T_APLIKASI'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression2 | ID | string(10) | `'11B'` |
+| Expression2 | SRC_SYSTEM | string(255) | `'IKURMA APPEL'` |
+| Expression2 | TABLE_NAME | string(255) | `'LAS_T_APLIKASI'` |
+| Expression2 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression2 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `REPL_APPEL`
 
@@ -511,8 +511,8 @@ DB columns: 5, mapped: 5, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-11 | Medium | Source precision larger than target column precision (possible truncation) |
-| F-28 | Low | Mappings that no workflow runs (copies / stubs) |
+| F-12 | Medium | Source precision larger than target column precision (possible truncation) |
+| F-33 | Low | Mappings that no workflow runs (copies / stubs) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

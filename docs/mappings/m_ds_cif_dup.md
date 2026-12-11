@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_ds_cif_dup |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -35,8 +35,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_DS_CIF_DUP_SINGLE | Source | 'DS_CIF_DUP_SINGLE' @ DWH, 4 ports |
-| Write_DS_CIF_DUP_CLONE | Target | 'DS_CIF_DUP1' @ Stg_Connection; load=Normal; truncate |
+| Read_DS_CIF_DUP_SINGLE | Source | `DS_CIF_DUP_SINGLE` @ DWH, 4 ports |
+| Write_DS_CIF_DUP_CLONE | Target | `DS_CIF_DUP1` @ Stg_Connection; load=Normal; truncate |
 
 ## Target `DS_CIF_DUP1`
 

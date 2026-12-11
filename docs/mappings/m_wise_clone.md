@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_wise_clone |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -46,12 +46,12 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_TBL_APLIKASI | Source | 'TBL_APLIKASI' @ WISE_GRIYA, 11 ports; **SQL override** (SEMI) |
+| Read_TBL_APLIKASI | Source | `TBL_APLIKASI` @ WISE_GRIYA, 11 ports; **SQL override** (SEMI) |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Write_REPL_WISE_CLONE | Target | 'REPL_WISE_CLONE' @ Stg_Connection; load=Normal; truncate |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Write_REPL_WISE_CLONE | Target | `REPL_WISE_CLONE` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 1 output expressions |
 
 ## Source SQL overrides
@@ -83,12 +83,12 @@ AND LEAST(nvl(S.UPDATE_DATE,S.CREATE_DATE ) ,nvl( S.CREATE_DATE, S.UPDATE_DATE )
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression1 | ID | string(10) | ''13'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''WISE'' |
-| Expression1 | TABLE_NAME | string(255) | ''CUSTOMER'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression1 | ID | string(10) | `'13'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'WISE'` |
+| Expression1 | TABLE_NAME | string(255) | `'CUSTOMER'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -129,7 +129,7 @@ DB columns: 12, mapped: 12, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-19 | Low | Pushdown optimisation is set on 10 of 285 mappings and not on the rest |
+| F-23 | Low | Pushdown optimisation is set on 10 of 285 mappings and not on the rest |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

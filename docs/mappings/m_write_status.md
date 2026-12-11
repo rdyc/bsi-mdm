@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_write_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,20 +37,20 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_DUMMY_SOURCE | Source | 'DUMMY_SOURCE' @ Stg_Connection, 1 ports |
+| Read_DUMMY_SOURCE | Source | `DUMMY_SOURCE` @ Stg_Connection, 1 ports |
 | Expression | Expression | 6 output expressions |
-| Write_WORKFLOW_RUNNING_STATUS | Target | 'WORKFLOW_RUNNING_STATUS' @ Stg_Connection; load=Normal |
+| Write_WORKFLOW_RUNNING_STATUS | Target | `WORKFLOW_RUNNING_STATUS` @ Stg_Connection; load=Normal |
 
 ## Expressions
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | O_ID | string(255) | '$p_id' |
-| Expression | WORKFLOW_NAME | string(255) | '$p_workflow_name' |
-| Expression | STATUS | string(15000) | '$p_status' |
-| Expression | START_TIME | date/time(29) | '$p_start_date' |
-| Expression | END_TIME | date/time(29) | 'systimestamp()' |
-| Expression | OTHER_INFO | string(4000) | '$p_other_info' |
+| Expression | O_ID | string(255) | `$p_id` |
+| Expression | WORKFLOW_NAME | string(255) | `$p_workflow_name` |
+| Expression | STATUS | string(15000) | `$p_status` |
+| Expression | START_TIME | date/time(29) | `$p_start_date` |
+| Expression | END_TIME | date/time(29) | `systimestamp()` |
+| Expression | OTHER_INFO | string(4000) | `$p_other_info` |
 
 ## Target `WORKFLOW_RUNNING_STATUS`
 

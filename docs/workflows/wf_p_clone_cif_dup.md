@@ -7,7 +7,7 @@
 | Document | MDM_BSI-WF-wf_p_clone_cif_dup |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -18,6 +18,16 @@
 | In application(s) | App_Main_Process, App_p_clone_dwh |
 | Tasks | Start 1, End 4, Mapping 10, ExclusiveGateway 3, Assignment 1, Command 3 |
 | Sequence flows | 21 |
+
+## Workflow settings
+
+| Setting | Value |
+|---|---|
+| Recovery (enableRecovery) | true |
+| Auto-recovery (enableAutoRecovery) | (not set) |
+| Log level | INFO |
+| First task | Start_Event |
+| Variables / parameters | 10 / 0 |
 
 ## Flow
 
@@ -89,26 +99,64 @@ flowchart TD
 |---|---|---|
 | Start_Event | Start |  |
 | End_Event | End |  |
-| m_job_log_customer_status | Mapping | runs mapping 'm_job_log_status' |
-| m_clone_status | Mapping | runs mapping 'm_clone_status' |
+| m_job_log_customer_status | Mapping | runs mapping `m_job_log_status` |
+| m_clone_status | Mapping | runs mapping `m_clone_status` |
 | Exclusive_Gateway | ExclusiveGateway |  |
 | Terminate_Event | End |  |
 | Exclusive_Gateway1 | ExclusiveGateway |  |
 | Terminate_Event1 | End |  |
-| m_update_status_clone | Mapping | runs mapping 'm_update_status_clone' |
-| m_update_status_clone1 | Mapping | runs mapping 'm_update_status_clone' |
-| m_ds_cif_dup | Mapping | runs mapping 'm_ds_cif_dup' |
-| m_ds_cif_dup_exists | Mapping | runs mapping 'm_ds_cif_dup_exists' |
+| m_update_status_clone | Mapping | runs mapping `m_update_status_clone` |
+| m_update_status_clone1 | Mapping | runs mapping `m_update_status_clone` |
+| m_ds_cif_dup | Mapping | runs mapping `m_ds_cif_dup` |
+| m_ds_cif_dup_exists | Mapping | runs mapping `m_ds_cif_dup_exists` |
 | Exclusive_Gateway2 | ExclusiveGateway |  |
 | Terminate_Event2 | End |  |
-| Assignment_Task | Assignment | 'DECODE($var:v_mapping_status,0,'m_ds_cif_dup FAILED','m_ds_cif_dup SUCCESS')' |
-| m_write_status | Mapping | runs mapping 'm_write_status' |
-| ct_resume_sch_source_customer | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh sch ResumeSchedule -dn ${var:v_domain_name} -un ${var:v_user} -scn sch_source_customer' |
-| ct_pause_sch_clone_p_cif_dup | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh sch PauseSchedule -dn ${var:v_domain_name} -un ${var:v_user} -scn sch_clone_p_cif_dup' |
-| ct_pause_sch_clone_p_cif_dup_1 | Command | 'source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh sch PauseSchedule -dn ${var:v_domain_name} -un ${var:v_user} -scn sch_clone_p_cif_dup' |
-| m_write_status1 | Mapping | runs mapping 'm_write_status' |
-| m_write_status2 | Mapping | runs mapping 'm_write_status' |
-| m_write_status3 | Mapping | runs mapping 'm_write_status' |
+| Assignment_Task | Assignment | `DECODE($var:v_mapping_status,0,'m_ds_cif_dup FAILED','m_ds_cif_dup SUCCESS')` |
+| m_write_status | Mapping | runs mapping `m_write_status` |
+| ct_resume_sch_source_customer | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh sch ResumeSchedule -dn ${var:v_domain_name} -un ${var:v_user} -scn sch_source_customer` |
+| ct_pause_sch_clone_p_cif_dup | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh sch PauseSchedule -dn ${var:v_domain_name} -un ${var:v_user} -scn sch_clone_p_cif_dup` |
+| ct_pause_sch_clone_p_cif_dup_1 | Command | `source ~/.bash_profile;$INFA_HOME/isp/bin/infacmd.sh sch PauseSchedule -dn ${var:v_domain_name} -un ${var:v_user} -scn sch_clone_p_cif_dup` |
+| m_write_status1 | Mapping | runs mapping `m_write_status` |
+| m_write_status2 | Mapping | runs mapping `m_write_status` |
+| m_write_status3 | Mapping | runs mapping `m_write_status` |
+
+## Task settings
+
+Settings stored on each task: how the task ends, whether it may be restarted, the session settings of mapping tasks and the settings of command tasks.
+
+| Task | Setting | Value |
+|---|---|---|
+| Terminate_Event | End mode | TERMINATED |
+| Terminate_Event1 | End mode | TERMINATED |
+| Terminate_Event2 | End mode | TERMINATED |
+| (all 10 mapping tasks) | Session settings | dateFormat=MM/DD/YYYY HH24:MI:SS; highPrecisionEnabled=true; optimizationLevel=-1; overrideTracingLevel=normal; sessionLogSaveRunCount=1; sessionLogSaveType=TIMESTAMP; sortOrder=binary |
+| (all 10 mapping tasks) | Empty session boxes | clusterIdentifier, javaClasspath, sessionLogFileDirectory(receiving) |
+| (1 mapping tasks) | Session log name differs from the task name | m_job_log_customer_status -> m_job_log_status |
+| (all 3 command tasks) | Command settings | stdErrorLength=1024; stdOutLength=1024; workingDirectory=(empty) |
+
+## Parameter and variable bindings
+
+What each task receives (input) and where it stores its results (output). A password variable is shown by name only.
+
+| Task | Direction | Name | Value / target | Kind |
+|---|---|---|---|---|
+| m_job_log_customer_status and 9 more | input | sessionLogFileDirectory | ${par:LogDir} | Parameter |
+| m_job_log_customer_status | input | p_job_cm | DS_CIF_DUP_SINGLE | Literal |
+| m_job_log_customer_status | output | o_status | v_status_dwh | mapping output |
+| m_clone_status and 2 more | input | p_table_name | ${var:v_table_name} | Variable |
+| m_clone_status | output | o_clone_status | v_status_clone | mapping output |
+| m_update_status_clone | input | p_status | 1 | Literal |
+| m_update_status_clone1 | input | p_status | 2 | Literal |
+| m_ds_cif_dup | output | taskStatus | v_mapping_status | taskStatus |
+| m_ds_cif_dup_exists | output | o_status_clone_cif_dup | v_status_cif_dup | mapping output |
+| Assignment_Task | output | ExpressionName | v_status | expression |
+| m_write_status | input | p_status | ${var:v_status} | Variable |
+| m_write_status and 3 more | input | p_workflow_name | ${var:seedContainer/WF_SYS_WorkflowName} | Variable |
+| m_write_status and 3 more | input | p_id | ${var:seedContainer/WF_SYS_InstanceID} | Variable |
+| m_write_status and 3 more | input | p_start_date | ${var:seedContainer/WF_SYS_StartTime} | Variable |
+| ct_resume_sch_source_customer and 4 more | input | v_domain_name | ${var:v_domain_name} | Variable |
+| ct_resume_sch_source_customer and 4 more | input | v_user | ${var:v_user} | Variable |
+| m_write_status1 and 2 more | input | p_status | ABORTED | Literal |
 
 ## Sequence flows
 
@@ -135,6 +183,14 @@ flowchart TD
 | m_write_status1 | Terminate_Event2 |  |  |
 | m_write_status2 | Terminate_Event |  |  |
 | m_write_status3 | Terminate_Event1 |  |  |
+
+## Findings that touch this object
+
+| ID | Severity | Title |
+|---|---|---|
+| F-32 | Low | 289 workflow variables are declared but never read or written |
+
+See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 
 ---
 _MDM_BSI-WF-wf_p_clone_cif_dup | v1.0 | Internal use | Generated from the Informatica export by `run_all.py`. Static analysis only; nothing was run against a database or a domain. Edit the scripts in `tools/`, not this file._

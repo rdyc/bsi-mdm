@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_int_exa |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -49,10 +49,10 @@ flowchart LR
 | Expression | Expression | 1 output expressions |
 | Aggregator | Aggregator | 2 aggregate ports |
 | Expression1 | Expression | 5 output expressions |
-| Write_TABLE_REFRESH_CONTROL | Target | 'TABLE_REFRESH_CONTROL' @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
-| Update_Strategy | UpdateStrategy | 'IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)' |
-| Write_REPL_EXA | Target | 'REPL_EXA' @ Stg_Connection; load=Normal; truncate; preSQL 'CALL SP_REPL_SURROUNDING_STATUS ('wf_source_exa','m_int_exa', 'IN PROGRESS');' |
-| Read_REG_CIF_ACCOUNT | Source | 'REG_CIF_ACCOUNT' @ EXA, 101 ports; **SQL override** (SEMI) |
+| Write_TABLE_REFRESH_CONTROL | Target | `TABLE_REFRESH_CONTROL` @ Stg_Connection; load=Normal; update strategy=UpdateElseInsert |
+| Update_Strategy | UpdateStrategy | `IIF(ISNULL(ID), DD_INSERT, DD_UPDATE)` |
+| Write_REPL_EXA | Target | `REPL_EXA` @ Stg_Connection; load=Normal; truncate; preSQL `CALL SP_REPL_SURROUNDING_STATUS ('wf_source_exa','m_int_exa', 'IN PROGRESS');` |
+| Read_REG_CIF_ACCOUNT | Source | `REG_CIF_ACCOUNT` @ EXA, 101 ports; **SQL override** (SEMI) |
 
 ## Source SQL overrides
 
@@ -171,12 +171,12 @@ SELECT CAST(RCA.CIFNO AS VARCHAR2(255)) AS CIF
 
 | Transformation | Port | Type | Expression |
 |---|---|---|---|
-| Expression | PROCESSED_DATE | date/time(29) | 'SYSTIMESTAMP()' |
-| Expression1 | ID | string(10) | ''14'' |
-| Expression1 | SRC_SYSTEM | string(255) | ''EXA'' |
-| Expression1 | TABLE_NAME | string(255) | ''REG_CIF_ACCOUNT'' |
-| Expression1 | LAST_UPDATE_DATE | date/time(29) | 'LAST_UPDATE_DATE' |
-| Expression1 | PROCESS_DATE | date/time(29) | 'SYSTIMESTAMP()' |
+| Expression | PROCESSED_DATE | date/time(29) | `SYSTIMESTAMP()` |
+| Expression1 | ID | string(10) | `'14'` |
+| Expression1 | SRC_SYSTEM | string(255) | `'EXA'` |
+| Expression1 | TABLE_NAME | string(255) | `'REG_CIF_ACCOUNT'` |
+| Expression1 | LAST_UPDATE_DATE | date/time(29) | `LAST_UPDATE_DATE` |
+| Expression1 | PROCESS_DATE | date/time(29) | `SYSTIMESTAMP()` |
 
 ## Target `TABLE_REFRESH_CONTROL`
 
@@ -307,7 +307,7 @@ DB columns: 102, mapped: 102, primary key: **none defined**
 
 | ID | Severity | Title |
 |---|---|---|
-| F-12 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
+| F-13 | Medium | String assigned to DATE column without an explicit TO_DATE (implicit conversion) |
 
 See [08_Findings_and_Recommendations.md](../08_Findings_and_Recommendations.md).
 

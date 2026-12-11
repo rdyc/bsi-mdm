@@ -7,7 +7,7 @@
 | Document | MDM_BSI-MAP-m_get_wf_clone_status |
 | Version | 1.0 |
 | Status | Generated |
-| Generated | 2026-12-10 |
+| Generated | 2026-12-11 |
 | Source | MDM_BSI.xml |
 | Audience | MDM / ETL / data-quality developers and team leads |
 | Classification | Internal use |
@@ -37,8 +37,8 @@ flowchart LR
 
 | Name | Type | Detail |
 |---|---|---|
-| Read_V_WORKFLOW_STATUS | Source | 'V_WORKFLOW_STATUS' @ Stg_Connection, 3 ports; **SQL override** (SEMI) |
-| Write_DUMMY_TARGET | Target | 'DUMMY_TARGET' @ Stg_Connection; load=Normal; truncate |
+| Read_V_WORKFLOW_STATUS | Source | `V_WORKFLOW_STATUS` @ Stg_Connection, 3 ports; **SQL override** (SEMI) |
+| Write_DUMMY_TARGET | Target | `DUMMY_TARGET` @ Stg_Connection; load=Normal; truncate |
 | Expression | Expression | 0 output expressions |
 
 ## Source SQL overrides
